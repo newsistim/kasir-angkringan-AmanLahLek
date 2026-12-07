@@ -2556,8 +2556,8 @@ function kembaliKeMenuPelanggan() {
 }
 function prosesLogin() {
   aktifkanAudioNotifikasi();
-  var u = document.getElementById("admin-user").value.trim(),
-    p = document.getElementById("admin-pass").value.trim();
+  var u = String(document.getElementById("admin-user").value || "").trim().replace(/[<>&"]/g, "");
+  var p = String(document.getElementById("admin-pass").value || "").trim();
   var btn = document.getElementById("login-btn"),
     err = document.getElementById("login-error");
   if (!u || !p) {
@@ -2580,7 +2580,7 @@ function prosesLogin() {
       return res.json();
     }).then(function (data) {
       if (data.success) {
-        var role = data.role || "Admin Biasa";
+        var role = String(data.role || "Admin Biasa").replace(/[<>&"]/g, "");
         simpanSession("adminAngkringan", u);
         simpanSession("adminAngkringanRole", role);
         bukaHalamanKasir(u, role);
