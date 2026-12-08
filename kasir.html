@@ -1720,10 +1720,10 @@ function formatItemOrderText(i, tagSuhu) {
     var jmlTelur = getJmlTelurItem(i);
     var normalQty = i.qty - jmlTelur;
     if (jmlTelur > 0 && normalQty > 0) {
-      return i.nama + " (" + normalQty + "x), " + i.nama + " [+1 Telur] (" + jmlTelur + "x)";
+      return i.nama + " (" + normalQty + "x), " + i.nama + " [Double Telur (2 Telur)] (" + jmlTelur + "x)";
     }
     if (jmlTelur > 0) {
-      return i.nama + " [+1 Telur] (" + jmlTelur + "x)";
+      return i.nama + " [Double Telur (2 Telur)] (" + jmlTelur + "x)";
     }
   }
   return "".concat(i.nama).concat(tagSuhu, " (").concat(i.qty, "x)");
@@ -3190,7 +3190,8 @@ function parseDetailItemsKeKeranjangEdit(detailStr, fallbackTotal) {
     } else if (/\[\s*hot\s*\]|\+\s*hot\b/i.test(sisa)) {
       pakaiHot = true;
     }
-    var namaBersih = sisa.replace(/\[\s*Cat\s*:[^\]]*\]/gi, "").replace(/\[\s*(hot|ice)\s*\]/gi, "").replace(/\+\s*(ice|hot)\b/gi, "").trim();
+    var pakaiTelur = /\[\s*\+?\s*1?\s*telur\s*\]|\[\s*double\s+telur[^\]]*\]|\+?\s*1?\s*telur\b/i.test(sisa);
+    var namaBersih = sisa.replace(/\[\s*Cat\s*:[^\]]*\]/gi, "").replace(/\[\s*double\s+telur[^\]]*\]/gi, "").replace(/\[\s*\+?\s*1?\s*telur\s*\]/gi, "").replace(/\[\s*(hot|ice)\s*\]/gi, "").replace(/\+\s*(ice|hot|1?\s*telur)\b/gi, "").trim();
     if (!namaBersih) return;
     var menuMatch = listMenuSumber.find(function (m) {
       return bersihkanNamaMenu(m.nama).toLowerCase() === namaBersih.toLowerCase();
@@ -5118,10 +5119,11 @@ window.addEventListener("DOMContentLoaded", function () {
 
       var isIce = /\[\s*ice\s*\]|\+\s*ice\b/i.test(sisa);
       var isHot = /\[\s*hot\s*\]|\+\s*hot\b/i.test(sisa);
-      var isTelur = /\[\s*\+?\s*1?\s*telur\s*\]|\+\s*1?\s*telur\b/i.test(sisa);
+      var isTelur = /\[\s*\+?\s*1?\s*telur\s*\]|\[\s*double\s+telur[^\]]*\]|\+\s*1?\s*telur\b/i.test(sisa);
 
       var cleanName = sisa
         .replace(/\[\s*(hot|ice)\s*\]/gi, "")
+        .replace(/\[\s*double\s+telur[^\]]*\]/gi, "")
         .replace(/\[\s*\+?\s*1?\s*telur\s*\]/gi, "")
         .replace(/\+\s*(ice|hot|1?\s*telur)\b/gi, "")
         .replace(/\s+/g, " ")
@@ -5176,7 +5178,7 @@ window.addEventListener("DOMContentLoaded", function () {
     var tags = "";
     if (it.isIce) tags += " [ICE]";
     else if (it.isHot) tags += " [HOT]";
-    if (it.isTelur) tags += " [+1 Telur]";
+    if (it.isTelur) tags += " [Double Telur (2 Telur)]";
     return it.nama + tags + " (" + countQty + "x)";
   }
 

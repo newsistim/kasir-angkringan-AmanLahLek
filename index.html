@@ -888,10 +888,10 @@ function formatItemOrderText(i, tagSuhu) {
     var jmlTelur = getJmlTelurItem(i);
     var normalQty = i.qty - jmlTelur;
     if (jmlTelur > 0 && normalQty > 0) {
-      return i.nama + tagCat + " (" + normalQty + "x), " + i.nama + " [+1 Telur]" + tagCat + " (" + jmlTelur + "x)";
+      return i.nama + tagCat + " (" + normalQty + "x), " + i.nama + " [Double Telur (2 Telur)]" + tagCat + " (" + jmlTelur + "x)";
     }
     if (jmlTelur > 0) {
-      return i.nama + " [+1 Telur]" + tagCat + " (" + jmlTelur + "x)";
+      return i.nama + " [Double Telur (2 Telur)]" + tagCat + " (" + jmlTelur + "x)";
     }
   }
   return "".concat(i.nama).concat(tagSuhu, tagCat, " (").concat(i.qty, "x)");
