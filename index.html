@@ -1264,9 +1264,9 @@ function ubahTabAuth(m) {
   document.getElementById("auth-submit-btn").innerText = m === "register" ? "Daftar & Masuk" : "Masuk ke Akun Member";
 }
 function prosesAuthPelanggan() {
-  var nama = document.getElementById("member-name").value.trim(),
-    noHp = document.getElementById("member-phone").value.trim(),
-    pin = document.getElementById("member-pin").value.trim();
+  var nama = String(document.getElementById("member-name").value || "").trim().replace(/[<>&"]/g, "");
+  var noHp = String(document.getElementById("member-phone").value || "").trim().replace(/[^0-9+]/g, "");
+  var pin = String(document.getElementById("member-pin").value || "").trim();
   var msg = document.getElementById("member-auth-msg"),
     btn = document.getElementById("auth-submit-btn");
   if (!noHp || pin.length < 4 || modeAuth === "register" && !nama) {
@@ -2346,7 +2346,7 @@ function kirimPesanLiveChat() {
   var inp = document.getElementById("lc-input");
   var btn = document.getElementById("lc-send-btn");
   if (!inp) return;
-  var teks = inp.value.trim();
+  var teks = String(inp.value || "").trim().replace(/[<>&"]/g, "");
   if (!teks) return;
   inp.value = "";
   if (btn) {

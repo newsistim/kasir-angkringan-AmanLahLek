@@ -1324,6 +1324,10 @@ function hapusBoardGameKasir(id) {
     return b.id === id;
   });
   if (!target) return;
+  if (!isKepalaAdmin()) {
+    tampilkanToast("🔒 Hanya Kepala Admin yang dapat menghapus Board Game.");
+    return;
+  }
   bukaModalKonfirmasi({
     icon: "🎲",
     variant: "danger",
@@ -1364,6 +1368,10 @@ function eksekusiResetSemuaBoardGame() {
   tampilkanToast("✅ Semua board game diubah ke status TERSEDIA.");
 }
 function resetSemuaBoardGameKasir() {
+  if (!isKepalaAdmin()) {
+    tampilkanToast("🔒 Hanya Kepala Admin yang dapat mereset status Board Game.");
+    return;
+  }
   var dipakaiCount = daftarBoardGame.filter(function (b) {
     return String(b.status || "").toLowerCase().indexOf("pakai") !== -1;
   }).length;
@@ -1934,6 +1942,10 @@ function toggleStatusStokItem(nb) {
     return bersihkanNamaMenu(m.nama) === nb;
   });
   if (!item) return;
+  if (!isKepalaAdmin()) {
+    tampilkanToast("🔒 Hanya Kepala Admin yang dapat mengubah status stok.");
+    return;
+  }
   var baru = !apakahStokHabis(item);
   if (baru) {
     bukaModalKonfirmasi({
@@ -1979,6 +1991,10 @@ function toggleBestSellerItem(nb) {
     return bersihkanNamaMenu(m.nama) === nb;
   });
   if (!item) return;
+  if (!isKepalaAdmin()) {
+    tampilkanToast("🔒 Hanya Kepala Admin yang dapat mengelola Best Seller.");
+    return;
+  }
   var baru = !apakahBestSeller(item);
   var detailStr = "<strong>Menu:</strong> " + nb + "<br><strong>Kategori:</strong> " + (item.kategori || "-") + " • Rp " + Number(item.harga || 0).toLocaleString("id-ID");
   if (baru) {
@@ -2030,6 +2046,10 @@ function eksekusiResetSemuaBestSeller() {
   tampilkanToast("✓ Semua tanda Best Seller direset");
 }
 function resetSemuaBestSeller() {
+  if (!isKepalaAdmin()) {
+    tampilkanToast("🔒 Hanya Kepala Admin yang dapat mereset semua Best Seller.");
+    return;
+  }
   var aktifCount = daftarMenu.filter(function (i) {
     return apakahBestSeller(i);
   }).length;
@@ -2556,8 +2576,8 @@ function kembaliKeMenuPelanggan() {
 }
 function prosesLogin() {
   aktifkanAudioNotifikasi();
-  var u = document.getElementById("admin-user").value.trim(),
-    p = document.getElementById("admin-pass").value.trim();
+  var u = String(document.getElementById("admin-user").value || "").trim().replace(/[<>&"]/g, "");
+  var p = String(document.getElementById("admin-pass").value || "").trim();
   var btn = document.getElementById("login-btn"),
     err = document.getElementById("login-error");
   if (!u || !p) {
@@ -2580,7 +2600,7 @@ function prosesLogin() {
       return res.json();
     }).then(function (data) {
       if (data.success) {
-        var role = data.role || "Admin Biasa";
+        var role = String(data.role || "Admin Biasa").replace(/[<>&"]/g, "");
         simpanSession("adminAngkringan", u);
         simpanSession("adminAngkringanRole", role);
         bukaHalamanKasir(u, role);
@@ -3477,6 +3497,10 @@ function renderDaftarItemEdit() {
 }
 function simpanPerubahanEditPesanan() {
   if (!pesananSedangDiedit) return;
+  if (normStatus(pesananSedangDiedit.status) === "Selesai" && !isKepalaAdmin()) {
+    tampilkanToast("🔒 Hanya Kepala Admin yang dapat mengedit pesanan berstatus Selesai.");
+    return;
+  }
   if (keranjangEdit.length === 0) {
     tampilkanToast("Pesanan harus memiliki minimal 1 menu.");
     return;
@@ -3759,6 +3783,10 @@ function ubahStatusPesanan(id, statusBaru) {
   }).catch(function () {});
 }
 function tandaiSudahDibayar(id) {
+  if (!isKepalaAdmin()) {
+    tampilkanToast("🔒 Hanya Kepala Admin yang dapat mengonfirmasi pembayaran.");
+    return;
+  }
   var idx = riwayatPesanan.findIndex(function (p) {
     return p.id === id;
   });
@@ -4473,7 +4501,7 @@ function kirimBalasanKasir() {
   var inp = document.getElementById("klc-reply-input");
   var btn = document.getElementById("klc-send-btn");
   if (!inp) return;
-  var teks = inp.value.trim();
+  var teks = String(inp.value || "").trim().replace(/[<>&"]/g, "");
   if (!teks) return;
   var s = cariSesiChatById(klcActiveSessionId);
   var kasirNama = ambilSession("adminAngkringan") || "Kasir AmanLahLek";
@@ -5751,6 +5779,10 @@ window.addEventListener("DOMContentLoaded", function () {
     }
   };
   window.resetKasLaci = function() {
+    if (!isKepalaAdmin()) {
+      if (typeof tampilkanToast === "function") tampilkanToast("🔒 Hanya Kepala Admin yang dapat mereset Kas Laci.");
+      return;
+    }
     var ids = ["kas-modal-awal", "kas-pengeluaran", "kas-uang-fisik"];
     for (var i = 0; i < ids.length; i++) {
       var el = document.getElementById(ids[i]);
@@ -6285,11 +6317,20 @@ window.addEventListener("DOMContentLoaded", function () {
   };
 
   window.pilihModeStatusToko = function (mode) {
+    if (!cekKepalaAdmin()) {
+      if (typeof tampilkanToast === "function") tampilkanToast("🔒 Hanya Kepala Admin yang dapat mengubah mode status toko.");
+      syncFormAndUI(); // reset UI to actual state
+      return;
+    }
     storeCfg.mode = mode || "auto";
     syncFormAndUI();
   };
 
   window.simpanStatusTokoKasir = function () {
+    if (!cekKepalaAdmin()) {
+      if (typeof tampilkanToast === "function") tampilkanToast("🔒 Hanya Kepala Admin yang dapat menyimpan pengaturan status toko.");
+      return;
+    }
     var oEl = document.getElementById("ss-open-time");
     var cEl = document.getElementById("ss-close-time");
     var nEl = document.getElementById("ss-closed-note");
@@ -6487,6 +6528,11 @@ window.addEventListener("DOMContentLoaded", function () {
   };
 
   window.setCollabAktifAdmin = function (isOn) {
+    if (!cekKepalaAdmin()) {
+      if (typeof tampilkanToast === "function") tampilkanToast("🔒 Hanya Kepala Admin yang dapat mengubah status Popup Kolaborasi.");
+      renderFormCollab(); // reset UI to actual state
+      return;
+    }
     collabState.aktif = !!isOn;
     renderFormCollab();
   };
