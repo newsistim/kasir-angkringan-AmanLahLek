@@ -4131,7 +4131,7 @@ function prosesBayar() {
   var mejaLabel = formatLabelMeja(rawMeja);
   var detailItems = keranjang.map(function (i) {
     var tagSuhu = isMinuman(i.kategori) && i.suhu ? " [".concat(i.suhu, "]") : "";
-    return "".concat(i.nama).concat(tagSuhu, " (").concat(i.qty, "x)");
+    return formatItemOrderText(i, tagSuhu);
   }).join(", ");
   var metode = document.getElementById("payment-method").value;
   var uang = statusBayarKasir === "Sudah Dibayar" ? metode === "Tunai" ? parseFloat(document.getElementById("cash-received").value) || totalBelanja : totalBelanja : 0;
