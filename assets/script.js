@@ -728,6 +728,92 @@ window.addEventListener("DOMContentLoaded", function () {
     if (!document.hidden) muatDataMenuDariServer();
   }, 30000);
 });
+
+// Enhanced 3-Layer Parallax Effect
+(function() {
+  var pTick = false;
+  var scrollY = 0;
+  
+  function applyParallax() {
+    var header = document.querySelector('header');
+    if (!header) {
+      pTick = false;
+      return;
+    }
+    
+    scrollY = window.pageYOffset || document.documentElement.scrollTop;
+    
+    // Layer 1: Main background glow (slow - 0.15x)
+    var bgLayer = document.querySelector('#hero-parallax-bg');
+    if (bgLayer) {
+      var bgSpeed = 0.15;
+      bgLayer.style.transform = 'translateY(' + (scrollY * bgSpeed) + 'px)';
+    }
+    
+    // Layer 2: Decorative circle (medium - 0.3x)
+    var decLayer = document.querySelector('#hero-parallax-bg::before');
+    if (decLayer) {
+      var decSpeed = 0.3;
+      decLayer.style.transform = 'translateY(' + (scrollY * decSpeed) + 'px) translateX(' + (scrollY * 0.1) + 'px)';
+    }
+    
+    // Layer 3: Pattern overlay (fast - 0.5x)
+    var patLayer = document.querySelector('#hero-parallax-bg::after');
+    if (patLayer) {
+      var patSpeed = 0.5;
+      patLayer.style.transform = 'translateY(' + (scrollY * patSpeed) + 'px)';
+    }
+    
+    // Subtle tilt on header for desktop only
+    if (!window.matchMedia('(pointer: coarse)').matches) {
+      var tilt = scrollY * 0.002;
+      header.style.transform = 'perspective(1000px) rotateX(' + tilt + 'deg)';
+    }
+    
+    pTick = false;
+  }
+  
+  function onParallaxScroll() {
+    if (!pTick) {
+      pTick = true;
+      if (window.requestAnimationFrame) {
+        window.requestAnimationFrame(function() {
+          applyParallax();
+        });
+      } else {
+        setTimeout(applyParallax, 16);
+      }
+    }
+  }
+  
+  // Initialize getY equivalent
+  function getY() {
+    return window.pageYOffset || document.documentElement.scrollTop;
+  }
+  
+  // Scroll events - passive for better performance
+  window.addEventListener('scroll', onParallaxScroll, { passive: true });
+  document.addEventListener('scroll', onParallaxScroll, { passive: true });
+  window.addEventListener('touchmove', onParallaxScroll, { passive: true });
+  window.addEventListener('load', applyParallax);
+  
+  // Reduced motion support - disable parallax if user prefers it
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    window.removeEventListener('scroll', onParallaxScroll, { passive: true });
+    document.removeEventListener('scroll', onParallaxScroll, { passive: true });
+  }
+  
+  // Hover pause on desktop - pause animation when user hovers over header
+  var header = document.querySelector('header');
+  if (header) {
+    header.addEventListener('mouseenter', function() {
+      pTick = true; // Pause animation on hover
+    });
+    header.addEventListener('mouseleave', function() {
+      pTick = false; // Resume after leave
+    });
+  }
+})();
 function perbaruiUIMember() {
   var hb = document.getElementById("member-header-btn"),
     mvb = document.getElementById("my-vouchers-btn");
@@ -2202,7 +2288,7 @@ window.addEventListener("DOMContentLoaded", function () {
 /* --- Inline Script #6 --- */
 
 
-/* === SMOOTH LAYERED PARALLAX ENGINE (PURE ES5, iOS 9+ & ANDROID 5+ SAFE) === */
+/* === ENHANCED 3-LAYER PARALLAX ENGINE (with reduced-motion support) === */
 (function() {
   var pTick = false;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
