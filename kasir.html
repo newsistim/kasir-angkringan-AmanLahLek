@@ -6727,6 +6727,28 @@ window.addEventListener("DOMContentLoaded", function () {
     initCollabAdmin();
   }
 })();
+<!-- Script Login Loading & Touch Target Cek -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Cari tombol login
+    const loginBtn = document.querySelector('button[type="submit"]') || 
+                     Array.from(document.querySelectorAll('button')).find(b => b.innerText.includes('Login') || b.innerText.includes('Masuk'));
+
+    if (loginBtn) {
+      loginBtn.addEventListener('click', function() {
+        // Tambahkan kelas loading dan tampilkan spinner
+        this.classList.add('loading');
+        
+        // Buat elemen spinner jika belum ada
+        if (!this.querySelector('.loader')) {
+          const spinner = document.createElement('div');
+          spinner.className = 'loader';
+          spinner.setAttribute('aria-hidden', 'true');
+          this.appendChild(spinner);
+        }
+      });
+    }
+  });
 </script>
 <!--COLLAB-ADMIN-JS-END-->
 </body>
