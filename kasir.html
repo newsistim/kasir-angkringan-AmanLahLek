@@ -410,6 +410,45 @@
   </div>
 </div>
 
+<script>
+  // Fungsi Bantuan Search
+  document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('search-menu');
+    const toastContainer = document.getElementById('toast-notice');
+    
+    // Fungsi tampilkan toast hint
+    function tampilkanHintSearch() {
+      if (!searchInput.value) {
+        tampilkanToast('💡 Ketik nama minuman (contoh: kopi, teh, nasi) untuk mencari');
+      }
+    }
+    
+    // Fungsi sembunyikan toast
+    function sembunyikanHint() {
+      sembunyikanToast();
+    }
+    
+    // Event listener fokus
+    searchInput.addEventListener('focus', tampilkanHintSearch);
+    
+    // Event listener input
+    searchInput.addEventListener('input', sembunyikanHint);
+    
+    // Event listener blur (kiedy klik di luar)
+    searchInput.addEventListener('blur', function() {
+      setTimeout(sembunyikanHint, 300);
+    });
+  });
+</script>
+
+<!-- Panduan Penggunaan Search (akan tampil sebagai toast) -->
+<div id="search-hint-toast" class="toast-notice" style="display: none; top: 80px; z-index: 100; min-width: 280px;">
+  <div style="padding: 10px 14px; font-size: 0.82rem; color: var(--espresso-600);">
+    💡 <strong>Cara Mencari:</strong> Ketik nama minuman/minuman: <em>kopi, teh, nasi</em><br>
+    Tekan <span style="color: var(--accent-primary);">✕</span> untuk bersihkan pencarian. Hasil akan muncul otomatis.
+  </div>
+</div>
+
 <!-- Modal Konfirmasi Peringatan (Hapus Pesanan & Habiskan Stok) -->
 <div id="confirm-action-modal" class="modal-backdrop confirm-modal-backdrop">
   <div class="confirm-modal-card">
@@ -531,7 +570,12 @@
     <div class="menu-toolbar">
       <div class="search-wrap">
         <span class="search-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.8"/><path d="M16.1 16.1L20.5 20.5"/><path d="M8.5 8.8c.7-.8 1.6-1.2 2.6-1.2" opacity="0.55"/></svg></span>
-        <input type="text" id="search-menu" placeholder="Cari kopi, teh, minuman, camilan..." oninput="filterCariMenu()">
+        <input type="text" 
+  id="search-menu" 
+  placeholder="⌘ Cari menu..."
+  title="Ketik nama minuman/minuman: kopi, teh, nasi, dll. Tekan ✕ untuk bersihkan"
+  oninput="filterCariMenu()"
+  autocomplete="off">
         <button type="button" id="clear-search" class="clear-search-btn" onclick="resetPencarian()" aria-label="Hapus pencarian"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
       </div>
       <div class="filter-bar-row">

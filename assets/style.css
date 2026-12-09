@@ -9714,6 +9714,30 @@ input[type="password"] * {
   pointer-events: none;
 }
 
+/* --- Styling Search Field --- */
+#search-menu {
+  /* Placeholder yang lebih terlihat */
+  &::placeholder {
+    color: var(--espresso-600) !important;
+    font-style: italic;
+    font-size: 0.82rem;
+  }
+  
+  /* Border dan shadow saat fokus */
+  &:focus {
+    border-color: var(--accent-primary) !important;
+    box-shadow: 0 0 0 4px rgba(200, 75, 23, 0.12) !important;
+  }
+  
+  /* Transisi animasi */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  
+  /* Minimal height untuk sentruk sentuh */
+  min-height: 44px;
+  padding: 10px 16px;
+  box-sizing: border-box;
+}
+
 /* --- Spinner Loading untuk Login --- */
 @keyframes spin {
   to { transform: rotate(360deg); }
