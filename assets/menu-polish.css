@@ -186,9 +186,7 @@ body {
   font-size: 0.76rem !important;
   font-weight: 800 !important;
   cursor: pointer !important;
-  display: none !important;
-  z-index: 3 !important;
-}
+  display: none;
 
 .clear-search-btn:hover, #clear-search:hover {
   background: #c84b17 !important;
