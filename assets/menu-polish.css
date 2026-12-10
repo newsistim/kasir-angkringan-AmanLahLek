@@ -1,6 +1,8 @@
 /* ==========================================================================
    MENU-POLISH.CSS — PRO MAX WARM AMBER LUXURY OVERHAUL
    Loaded LAST so it always wins over style.css / kasir.css.
+   Covers index.html (.filter-panel / .search-wrapper / #search-input)
+        and kasir.html (.menu-toolbar / .search-wrap / #search-menu).
    ========================================================================== */
 
 /* --- Page & Section Background --- */
@@ -20,11 +22,13 @@ body {
   box-shadow: 0 16px 40px -10px rgba(42, 32, 22, 0.08), 0 4px 16px rgba(199, 163, 93, 0.08) !important;
   padding: 24px !important;
   margin-bottom: 24px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
 }
 
-/* --- Section Headers & Medallions --- */
-.bestseller-header,
-.category-header {
+/* --- Section Headers --- */
+.bestseller-header, .category-header {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
@@ -33,10 +37,7 @@ body {
   border-bottom: 1.5px dashed rgba(199, 163, 93, 0.3) !important;
 }
 
-.bestseller-title,
-.category-title,
-.bestseller-section h2,
-.category-section h2 {
+.bestseller-title, .category-title, .category-section h2, .bestseller-section h2 {
   font-family: 'Plus Jakarta Sans', sans-serif !important;
   font-size: 1.3rem !important;
   font-weight: 800 !important;
@@ -58,6 +59,7 @@ body {
   color: #241C13 !important;
   border-radius: 10px !important;
   box-shadow: 0 3px 10px rgba(212, 161, 70, 0.3) !important;
+  flex: 0 0 auto !important;
 }
 
 .category-count {
@@ -69,52 +71,15 @@ body {
   border-radius: 999px !important;
   border: 1px solid rgba(199, 163, 93, 0.25) !important;
   white-space: nowrap !important;
+  flex: 0 0 auto !important;
 }
 
-/* --- Luxury Menu Grid & Mobile Layout Harmonization --- */
+
+/* --- Luxury Menu Grid & Responsive Layout --- */
 #menu-container, .menu-section, .pos-menu-area, .menu-scroll-area {
   width: 100% !important;
   max-width: 100% !important;
   box-sizing: border-box !important;
-}
-
-.filter-panel, .menu-toolbar {
-  background: rgba(255, 253, 249, 0.98) !important;
-  border: 1.5px solid rgba(199, 163, 93, 0.4) !important;
-  border-radius: 20px !important;
-  padding: 14px !important;
-  box-shadow: 0 10px 30px -10px rgba(42, 32, 22, 0.12) !important;
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 12px !important;
-  margin-bottom: 16px !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  box-sizing: border-box !important;
-  overflow: hidden !important;
-}
-
-#search-menu, .search-box {
-  width: 100% !important;
-  max-width: 100% !important;
-  min-height: 48px !important;
-  height: 48px !important;
-  padding: 10px 16px 10px 44px !important;
-  background: #FFFFFF !important;
-  border: 2px solid rgba(199, 163, 93, 0.38) !important;
-  border-radius: 999px !important;
-  font-family: 'Plus Jakarta Sans', sans-serif !important;
-  font-size: 0.95rem !important;
-  font-weight: 600 !important;
-  color: #241C13 !important;
-  box-sizing: border-box !important;
-  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.03) !important;
-}
-
-#search-menu:focus, .search-box:focus {
-  border-color: #D4A146 !important;
-  box-shadow: 0 0 0 4px rgba(212, 161, 70, 0.18) !important;
-  outline: none !important;
 }
 
 .grid {
@@ -136,7 +101,166 @@ body {
   .grid { grid-template-columns: minmax(0, 1fr) !important; gap: 14px !important; }
 }
 
+/* --- Search & Toolbar Bar (index & kasir) --- */
+.menu-toolbar, .filter-panel {
+  background: rgba(255, 253, 249, 0.98) !important;
+  border: 1.5px solid rgba(199, 163, 93, 0.4) !important;
+  border-radius: 20px !important;
+  padding: 14px !important;
+  box-shadow: 0 10px 30px -10px rgba(42, 32, 22, 0.12) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  margin-bottom: 16px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
 
+#search-input, #search-menu, .search-box {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 52px !important;
+  padding: 12px 16px 12px 48px !important;
+  background: #FFFFFF !important;
+  border: 2px solid rgba(199, 163, 93, 0.38) !important;
+  border-radius: 999px !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 0.98rem !important;
+  font-weight: 600 !important;
+  color: #241C13 !important;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.03) !important;
+  box-sizing: border-box !important;
+}
+
+#search-input:focus, #search-menu:focus, .search-box:focus {
+  border-color: #D4A146 !important;
+  outline: none !important;
+  box-shadow: 0 0 0 4px rgba(212, 161, 70, 0.18) !important;
+}
+
+.search-wrap, .search-wrapper {
+  width: 100% !important;
+  max-width: 100% !important;
+  position: relative !important;
+  box-sizing: border-box !important;
+  border-radius: 16px !important;
+  background: linear-gradient(180deg,#FFFDF9 0%,#F7F0E4 100%) !important;
+  border: 1.5px solid rgba(199,163,93,0.45) !important;
+  box-shadow: 0 5px 16px rgba(24,18,12,0.08) !important;
+  display: flex !important;
+  align-items: center !important;
+  min-height: 52px !important;
+  padding-left: 48px !important;
+  padding-right: 48px !important;
+}
+
+.search-icon {
+  left: 16px !important;
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 10px !important;
+  background: linear-gradient(135deg, rgba(212, 161, 70, 0.16) 0%, rgba(199, 163, 93, 0.08) 100%) !important;
+  border: 1px solid rgba(199, 163, 93, 0.28) !important;
+  color: #9A712A !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+  flex: 0 0 auto !important;
+}
+
+.clear-search-btn, #clear-search {
+  position: absolute !important;
+  right: 12px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 50% !important;
+  border: none !important;
+  background: #e6dccf !important;
+  color: #361e15 !important;
+  font-size: 0.76rem !important;
+  font-weight: 800 !important;
+  cursor: pointer !important;
+  display: none !important;
+  z-index: 3 !important;
+}
+
+.clear-search-btn:hover, #clear-search:hover {
+  background: #c84b17 !important;
+  color: #ffffff !important;
+
+/* ==========================================================
+   KASIR HTML POS LAYOUT OVERRIDES (stack cart below menu)
+   ========================================================== */
+@media (max-width: 900px) {
+  #pos-section.container {
+    flex-direction: column !important;
+    gap: 16px !important;
+  }
+  #pos-section .cart-section {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    position: static !important;
+    top: auto !important;
+    padding: 16px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+  #pos-section .menu-section {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .filter-bar-row {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .filter-bar {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    overflow-x: visible !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .cat-btn {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 10px 8px !important;
+    font-size: 0.82rem !important;
+    white-space: nowrap !important;
+  }
+  .toolbar-actions-group {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .toolbar-best-btn, .toolbar-stock-btn, .toolbar-boardgame-btn {
+    flex: 1 1 auto !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+}
+@media (min-width: 901px) {
+  .cat-btn { flex: 0 1 auto !important; min-width: auto !important; }
+}
+
+}
 
 /* --- Menu Card Polish (main visible overhaul) --- */
 .card {
@@ -225,21 +349,17 @@ body {
   box-shadow: 0 3px 10px rgba(36, 28, 19, 0.2) !important;
 }
 
-
-/* --- Card Tag & Price Footer --- */
 .card-cat-tag {
   font-size: 0.78rem !important;
   font-weight: 600 !important;
   color: #8E7D6A !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 4px !important;
   background: #F8F2E8 !important;
   padding: 3px 9px !important;
   border-radius: 999px !important;
   border: 1px solid rgba(199, 163, 93, 0.22) !important;
-  margin-top: 4px !important;
+  display: inline-flex !important;
 }
+
 
 .card-bottom, .card-price-row {
   display: flex !important;
@@ -250,7 +370,6 @@ body {
   border-top: 1px solid rgba(199, 163, 93, 0.2) !important;
   width: 100% !important;
 }
-
 .price {
   font-family: 'Plus Jakarta Sans', sans-serif !important;
   font-size: 1.2rem !important;
@@ -269,15 +388,14 @@ body {
   height: 40px !important;
   border-radius: 50% !important;
   font-size: 1.3rem !important;
-  font-weight: 700 !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   cursor: pointer !important;
+  flex: 0 0 auto !important;
   box-shadow: 0 4px 14px rgba(36, 28, 19, 0.25) !important;
   transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, box-shadow 0.2s ease !important;
 }
-
 .pick-btn:hover, .card-add-icon:hover, .step-plus-btn:hover, .card-step-plus:hover {
   transform: scale(1.12) rotate(90deg) !important;
   background: linear-gradient(135deg, #C84B17 0%, #E65100) !important;
@@ -293,29 +411,22 @@ body {
   align-items: center !important;
   padding: 3px 8px !important;
   gap: 10px !important;
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.04) !important;
+  flex: 0 0 auto !important;
 }
-
 .step-minus-btn, .card-step-minus {
   background: transparent !important;
   border: none !important;
   color: #5C4630 !important;
   font-size: 1.1rem !important;
   font-weight: 800 !important;
-  cursor: pointer !important;
   width: 24px !important;
   height: 24px !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   border-radius: 50% !important;
+  cursor: pointer !important;
 }
-
-.step-minus-btn:hover, .card-step-minus:hover {
-  background: rgba(200, 75, 23, 0.15) !important;
-  color: #C84B17 !important;
-}
-
 .step-qty-val, .card-step-qty {
   font-size: 0.95rem !important;
   font-weight: 800 !important;
@@ -324,35 +435,7 @@ body {
   text-align: center !important;
 }
 
-/* --- Search & Category Pills --- */
-.filter-panel, .menu-toolbar {
-  background: rgba(255, 253, 249, 0.96) !important;
-  border: 1.5px solid rgba(199, 163, 93, 0.4) !important;
-  border-radius: 22px !important;
-  padding: 16px !important;
-  box-shadow: 0 14px 34px -10px rgba(42, 32, 22, 0.1) !important;
-}
-
-#search-menu, .search-box {
-  width: 100% !important;
-  min-height: 52px !important;
-  padding: 12px 50px 12px 48px !important;
-  background: #FFFFFF !important;
-  border: 2px solid rgba(199, 163, 93, 0.38) !important;
-  border-radius: 999px !important;
-  font-family: 'Plus Jakarta Sans', sans-serif !important;
-  font-size: 0.98rem !important;
-  font-weight: 600 !important;
-  color: #241C13 !important;
-  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.03) !important;
-}
-
-#search-menu:focus, .search-box:focus {
-  border-color: #D4A146 !important;
-  box-shadow: 0 0 0 4px rgba(212, 161, 70, 0.18) !important;
-  outline: none !important;
-}
-
+/* --- Category & Toolbar Buttons --- */
 .cat-btn {
   background: #FFFFFF !important;
   border: 1.5px solid rgba(199, 163, 93, 0.35) !important;
@@ -363,26 +446,16 @@ body {
   font-size: 0.88rem !important;
   color: #5C4630 !important;
   cursor: pointer !important;
-  transition: all 0.22s ease !important;
   display: inline-flex !important;
   align-items: center !important;
   gap: 7px !important;
 }
-
-.cat-btn:hover {
-  border-color: #D4A146 !important;
-  background: #FFFBF5 !important;
-  color: #241C13 !important;
-  transform: translateY(-2px) !important;
-}
-
 .cat-btn.active {
   background: linear-gradient(135deg, #241C13 0%, #3D2D1E) !important;
   color: #FBE6B2 !important;
   border-color: #241C13 !important;
   box-shadow: 0 6px 18px rgba(36, 28, 19, 0.22) !important;
 }
-
 .toolbar-best-btn, .toolbar-stock-btn, .toolbar-boardgame-btn {
   background: #FFFFFF !important;
   border: 1.5px solid rgba(199, 163, 93, 0.35) !important;
@@ -392,16 +465,7 @@ body {
   font-size: 0.88rem !important;
   color: #5C4630 !important;
   cursor: pointer !important;
-  transition: all 0.22s ease !important;
   display: inline-flex !important;
-  align-items: center !important;
   gap: 6px !important;
-}
-
-.toolbar-best-btn:hover, .toolbar-stock-btn:hover, .toolbar-boardgame-btn:hover {
-  background: #FFFBF5 !important;
-  border-color: #D4A146 !important;
-  color: #B45309 !important;
-  transform: translateY(-2px) !important;
 }
 
