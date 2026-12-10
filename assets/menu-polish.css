@@ -682,3 +682,652 @@ header {
   }
 }
 
+
+/* ==========================================================================
+   FLEXBOX ENHANCEMENT SUITE — Index & Kasir POS
+   Memberikan struktur tata letak fleksibel, rapi, dan adaptif untuk semua elemen
+   ========================================================================== */
+
+/* Header & Top Bar Layouts */
+header {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 16px !important;
+}
+
+.header-top-row, .header-row {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+  width: 100% !important;
+}
+
+.header-action-group, .header-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+}
+
+.header-nav-dock {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+}
+
+/* Store Status & Announcement Banners */
+.store-banner, #store-status-banner {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+}
+
+.sb-left, .store-banner-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+/* Collab Banner & Promos */
+.collab-mini-bar {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+.collab-mini-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+/* Order Tracker Header */
+.ot-head {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex-wrap: wrap !important;
+}
+
+.ot-title-wrap {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+/* Menu Filter & Categories Bar */
+.filter-panel, .menu-toolbar {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+}
+
+.cat-tabs, .categories-scroll {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  padding: 4px 0 !important;
+}
+
+/* POS Screen Main Split (Kasir Menu + Keranjang) */
+.pos-wrapper, .pos-container {
+  display: flex !important;
+  gap: 24px !important;
+  align-items: flex-start !important;
+  width: 100% !important;
+}
+
+/* Split Bill Modals & Detail Cards */
+.split-modal-head, .modal-head {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+.split-mode-tabs {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+}
+
+.split-mode-tab {
+  flex: 1 1 auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+}
+
+.split-items-toolbar {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+}
+
+.split-equal-pills {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+}
+
+.split-summary-box {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+.split-sum-row {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+
+/* Card Actions & Stepper Controls */
+.item-card-footer, .card-footer, .menu-card-bottom {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+}
+
+.item-qty-control, .card-stepper, .step-control {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+}
+
+/* Mobile Responsiveness for Flex Layouts */
+@media (max-width: 768px) {
+  .header-top-row, .header-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+  
+  .header-action-group, .header-actions {
+    justify-content: center !important;
+    width: 100% !important;
+  }
+  
+  .header-nav-dock {
+    justify-content: flex-start !important;
+    overflow-x: auto !important;
+    padding-bottom: 4px !important;
+    width: 100% !important;
+  }
+  
+  .store-banner, #store-status-banner {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+}
+/* ==========================================================================
+   KASIR CHECKOUT POLISH — Input Kasir Langsung (kasir.html .cart-section)
+   Tampilan pembayaran kasir yang lebih modern, rapi, dan mudah dioperasi
+   ========================================================================== */
+
+/* --- Cart Section Wrapper --- */
+.cart-section {
+  background: var(--bg-surface) !important;
+  border: 1.5px solid rgba(199,163,93,0.35) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-lg) !important;
+  padding: 24px !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+/* --- Header Title & Item Pill --- */
+.cart-header-title h3 {
+  font-family: 'EB Garamond', Georgia, serif !important;
+  font-size: 1.35rem !important;
+  font-weight: 800 !important;
+  color: var(--espresso-900) !important;
+  margin: 0 !important;
+  letter-spacing: -0.01em !important;
+}
+.cart-count-pill {
+  background: linear-gradient(135deg,#c84b17 0%,#e65100 100%) !important;
+  color: #fff !important;
+  font-size: 0.8rem !important;
+  font-weight: 800 !important;
+  padding: 4px 12px !important;
+  border-radius: 999px !important;
+  box-shadow: 0 4px 12px rgba(200,75,23,0.3) !important;
+}
+
+/* --- Table / Meja Input Box --- */
+.table-box-header {
+  justify-content: space-between !important;
+  align-items: center !important;
+  margin-bottom: 6px !important;
+}
+.table-box-header label {
+  font-size: 0.85rem !important;
+  font-weight: 800 !important;
+  color: var(--espresso-700) !important;
+  margin-bottom: 0 !important;
+}
+.table-badge-preview {
+  font-size: 0.72rem !important;
+  font-weight: 800 !important;
+  padding: 3px 10px !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--accent-primary) !important;
+  color: var(--accent-primary) !important;
+  background: rgba(200,75,23,0.08) !important;
+}
+.table-box input {
+  width: 100% !important;
+  padding: 10px 14px !important;
+  border: 1.5px solid var(--espresso-200) !important;
+  border-radius: 10px !important;
+  background: #fff !important;
+  font-family: inherit !important;
+  font-size: 0.9rem !important;
+  margin-bottom: 8px !important;
+  transition: border-color 0.2s, box-shadow 0.2s !important;
+}
+.table-box input:focus {
+  outline: none !important;
+  border-color: var(--accent-primary) !important;
+  box-shadow: 0 0 0 4px rgba(200,75,23,0.12) !important;
+}
+.table-box input::placeholder {
+  color: #9a8a76 !important;
+}
+
+/* --- Quick Table Chips (Meja 1-6 / Bungkus) --- */
+.quick-table-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 7px !important;
+  margin-top: 6px !important;
+}
+.table-chip {
+  border: 1.5px solid var(--espresso-200) !important;
+  background: #fff !important;
+  color: var(--espresso-700) !important;
+  border-radius: 10px !important;
+  padding: 9px 4px !important;
+  font-family: inherit !important;
+  font-size: 0.82rem !important;
+  font-weight: 800 !important;
+  cursor: pointer !important;
+  transition: all 0.18s ease !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+}
+.table-chip:hover {
+  border-color: var(--accent-primary) !important;
+  background: rgba(200,75,23,0.06) !important;
+  transform: translateY(-1px) !important;
+}
+.table-chip.active,
+.table-chip[data-meja].selected {
+  background: linear-gradient(135deg,var(--espresso-900) 0%,var(--accent-primary) 100%) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+  box-shadow: 0 4px 14px rgba(200,75,23,0.24) !important;
+}
+/* --- Uang Diterima / Cash Box --- */
+.cash-box {
+  background: var(--bg-subtle) !important;
+  border: 1.5px solid var(--espresso-200) !important;
+  padding: 16px !important;
+  border-radius: 14px !important;
+  margin-top: 12px !important;
+}
+.cash-box .field-label {
+  font-size: 0.85rem !important;
+  font-weight: 800 !important;
+  color: var(--espresso-700) !important;
+  margin-bottom: 8px !important;
+  display: block !important;
+}
+.cash-box input {
+  width: 100% !important;
+  padding: 11px 14px !important;
+  border: 1.5px solid var(--espresso-200) !important;
+  border-radius: 10px !important;
+  background: #fff !important;
+  font-family: inherit !important;
+  font-size: 0.95rem !important;
+  font-variant-numeric: tabular-nums !important;
+  margin-bottom: 10px !important;
+  transition: border-color 0.2s, box-shadow 0.2s !important;
+}
+.cash-box input:focus {
+  outline: none !important;
+  border-color: var(--accent-primary) !important;
+  box-shadow: 0 0 0 4px rgba(200,75,23,0.12) !important;
+}
+.cash-box input::placeholder {
+  color: #9a8a76 !important;
+}
+.quick-cash {
+  display: grid !important;
+  grid-template-columns: repeat(5, 1fr) !important;
+  gap: 6px !important;
+  margin-top: 6px !important;
+}
+.quick-btn {
+  border: 1px solid var(--espresso-200) !important;
+  background: #fff !important;
+  color: var(--espresso-700) !important;
+  padding: 8px 4px !important;
+  border-radius: 9px !important;
+  font-family: inherit !important;
+  font-size: 0.8rem !important;
+  font-weight: 800 !important;
+  cursor: pointer !important;
+  transition: all 0.18s !important;
+}
+.quick-btn:hover {
+  border-color: var(--accent-primary) !important;
+  background: rgba(200,75,23,0.06) !important;
+  transform: translateY(-1px) !important;
+}
+.change-row {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  margin-top: 12px !important;
+  padding: 10px 12px !important;
+  border-radius: 10px !important;
+  background: #fff !important;
+  border: 1px solid var(--espresso-200) !important;
+  font-weight: 800 !important;
+}
+.change-row span:first-child {
+  color: var(--espresso-700) !important;
+  font-size: 0.85rem !important;
+}
+.change-row span:last-child {
+  color: #2e7d32 !important;
+  font-size: 1rem !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+/* --- Final Pay Button --- */
+.pay-btn {
+  width: 100% !important;
+  padding: 14px 18px !important;
+  border-radius: 12px !important;
+  font-family: inherit !important;
+  font-size: 0.98rem !important;
+  font-weight: 900 !important;
+  background: linear-gradient(135deg,#e65100 0%,#c84b17 100%) !important;
+  color: #fff !important;
+  border: none !important;
+  cursor: pointer !important;
+  margin-top: 16px !important;
+  box-shadow: 0 8px 20px rgba(200,75,23,0.3) !important;
+  letter-spacing: 0.3px !important;
+  transition: transform 0.15s, filter 0.15s, box-shadow 0.15s !important;
+}
+.pay-btn:hover:not(:disabled) {
+  filter: brightness(1.1) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 12px 26px rgba(200,75,23,0.36) !important;
+}
+.pay-btn:active:not(:disabled) {
+  transform: translateY(0) !important;
+}
+.pay-btn:disabled {
+  opacity: 0.55 !important;
+  cursor: not-allowed !important;
+  filter: grayscale(0.4) !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* --- Mobile tweaks --- */
+@media (max-width: 480px) {
+  .cart-section { padding: 16px !important; }
+  .quick-table-grid { grid-template-columns: repeat(3, 1fr) !important; }
+  .quick-cash { grid-template-columns: repeat(3, 1fr) !important; }
+  .total-box { padding: 14px 16px !important; }
+  .total-box span:last-child { font-size: 1.15rem !important; }
+}
+/* --- Status Pembayaran Pills --- */
+.pay-status-pills {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 8px !important;
+  margin-top: 6px !important;
+  margin-bottom: 12px !important;
+}
+.pay-status-pill {
+  background: var(--bg-subtle) !important;
+  border: 1.5px solid var(--espresso-200) !important;
+  border-radius: 10px !important;
+  padding: 9px 4px !important;
+  font-family: inherit !important;
+  font-size: 0.82rem !important;
+  font-weight: 800 !important;
+  cursor: pointer !important;
+  transition: all 0.18s ease !important;
+  color: var(--espresso-700) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+}
+.pay-status-pill:hover {
+  border-color: var(--accent-primary) !important;
+  background: rgba(200,75,23,0.08) !important;
+  transform: translateY(-1px) !important;
+}
+.pay-status-pill.paid.active {
+  background: linear-gradient(135deg,#2e7d32 0%,#43a047 100%) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+  box-shadow: 0 4px 12px rgba(46,125,50,0.3) !important;
+}
+.pay-status-pill.unpaid.active {
+  background: linear-gradient(135deg,#c84b17 0%,#e65100 100%) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+  box-shadow: 0 4px 12px rgba(200,75,23,0.3) !important;
+}
+
+/* --- Metode Pembayaran Pills --- */
+.payment-pills {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 8px !important;
+  margin-bottom: 10px !important;
+}
+.pay-method-pill {
+  background: #fff !important;
+  border: 1.5px solid var(--espresso-200) !important;
+  border-radius: 10px !important;
+  padding: 10px 6px !important;
+  font-family: inherit !important;
+  font-size: 0.82rem !important;
+  font-weight: 800 !important;
+  cursor: pointer !important;
+  transition: all 0.18s ease !important;
+  color: var(--espresso-700) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+}
+.pay-method-pill:hover {
+  border-color: var(--accent-primary) !important;
+  background: rgba(200,75,23,0.06) !important;
+  transform: translateY(-1px) !important;
+}
+.pay-method-pill.active {
+  background: linear-gradient(135deg,#160c08 0%,#361e15 100%) !important;
+  color: #fbe6b2 !important;
+  border-color: transparent !important;
+  box-shadow: 0 4px 14px rgba(22,12,8,0.28) !important;
+}
+/* --- Temp Shortcut Bar (Semua HOT / ICE) --- */
+.temp-shortcut-bar {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin: 14px 0 4px !important;
+  padding: 8px 12px !important;
+  background: rgba(250,246,240,0.6) !important;
+  border: 1px solid var(--espresso-100) !important;
+  border-radius: 10px !important;
+}
+.temp-shortcut-label {
+  font-size: 0.75rem !important;
+  font-weight: 800 !important;
+  color: var(--espresso-600) !important;
+  white-space: nowrap !important;
+}
+.temp-shortcut-btns {
+  display: flex !important;
+  gap: 8px !important;
+  flex: 1 !important;
+}
+.temp-shortcut-btn {
+  flex: 1 !important;
+  border: 1.5px solid var(--espresso-200) !important;
+  background: #fff !important;
+  color: var(--espresso-700) !important;
+  border-radius: 9px !important;
+  padding: 8px !important;
+  font-family: inherit !important;
+  font-size: 0.8rem !important;
+  font-weight: 800 !important;
+  cursor: pointer !important;
+  transition: all 0.18s !important;
+}
+.temp-shortcut-btn.hot {
+  border-left: 4px solid var(--terracotta) !important;
+}
+.temp-shortcut-btn.ice {
+  border-left: 4px solid #0ea5e9 !important;
+}
+.temp-shortcut-btn:hover {
+  background: var(--bg-subtle) !important;
+  border-color: var(--accent-primary) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* --- Empty Cart State --- */
+.empty-cart-medallion {
+  width: 56px !important;
+  height: 56px !important;
+  border-radius: 50% !important;
+  background: #faf6f0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: var(--espresso-400) !important;
+  margin-bottom: 8px !important;
+}
+
+/* --- Voucher / Member Box --- */
+.voucher-kasir-box {
+  background: var(--bg-subtle) !important;
+  border: 1.5px solid rgba(199,163,93,0.3) !important;
+  border-radius: 14px !important;
+  padding: 16px !important;
+  margin-top: 16px !important;
+}
+.voucher-row-inputs {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 8px !important;
+  margin-bottom: 10px !important;
+}
+.voucher-row-inputs input {
+  width: 100% !important;
+  padding: 10px 14px !important;
+  border: 1.5px solid var(--espresso-200) !important;
+  border-radius: 10px !important;
+  background: #fff !important;
+  font-family: inherit !important;
+  font-size: 0.9rem !important;
+}
+.voucher-apply-btn {
+  width: 100% !important;
+  padding: 10px !important;
+  border-radius: 10px !important;
+  border: none !important;
+  background: linear-gradient(135deg,#c84b17 0%,#e65100 100%) !important;
+  color: #fff !important;
+  font-family: inherit !important;
+  font-size: 0.85rem !important;
+  font-weight: 800 !important;
+  cursor: pointer !important;
+  transition: transform 0.15s, filter 0.15s !important;
+}
+.voucher-apply-btn:hover:not(:disabled) {
+  filter: brightness(1.1) !important;
+  transform: translateY(-1px) !important;
+}
+.voucher-apply-btn:disabled {
+  opacity: 0.55 !important;
+  cursor: not-allowed !important;
+}
+.voucher-applied-pill {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin-top: 10px !important;
+  padding: 8px 12px !important;
+  background: rgba(46,125,50,0.08) !important;
+  border: 1px solid rgba(46,125,50,0.18) !important;
+  border-radius: 10px !important;
+  color: #2e7d32 !important;
+  font-size: 0.78rem !important;
+  font-weight: 800 !important;
+}
+
+/* --- Total Tagihan Box --- */
+.total-box {
+  background: linear-gradient(135deg,#160c08 0%,#361e15 100%) !important;
+  color: #fff !important;
+  padding: 16px 18px !important;
+  border-radius: 14px !important;
+  margin: 16px 0 4px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 12px !important;
+  box-shadow: 0 6px 18px rgba(22,12,8,0.28) !important;
+  border: 1px solid rgba(255,255,255,0.06) !important;
+}
+.total-box span:first-child {
+  font-size: 0.9rem !important;
+  font-weight: 800 !important;
+  color: #e9dcd3 !important;
+}
+.total-box span:last-child {
+  font-size: 1.35rem !important;
+  font-weight: 900 !important;
+  color: #fbe6b2 !important;
+  font-variant-numeric: tabular-nums !important;
+  letter-spacing: 0.5px !important;
+}
