@@ -1439,3 +1439,64 @@ header {
     font-size: 0.9rem !important;
   }
 }
+
+/* ==========================================================================
+   FORCE REAL GRID LAYOUT — override legacy flex-based .grid/.card rules
+   that come from style.css/kasir.css loaded earlier (they carry !important
+   and turn the menu grid into flex, shrinking cards to ~70px).
+   ========================================================================== */
+#menu-container, .category-section, .menu-section {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+#menu-container .grid,
+.category-section .grid,
+.menu-section .grid,
+.grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+  width: 100% !important;
+  max-width: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 1024px) {
+  #menu-container .grid,
+  .category-section .grid,
+  .menu-section .grid,
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  #menu-container .grid,
+  .category-section .grid,
+  .menu-section .grid,
+  .grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px !important;
+  }
+}
+
+.grid > .card {
+  width: auto !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  flex: none !important;
+  flex-basis: auto !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 520px) {
+  .card h3 { font-size: 0.95rem !important; line-height: 1.25 !important; }
+  .card { min-height: 148px !important; }
+}
+
