@@ -1331,3 +1331,106 @@ header {
   font-variant-numeric: tabular-nums !important;
   letter-spacing: 0.5px !important;
 }
+
+
+/* ==========================================================================
+   TOOLBAR ACTIONS — Kasir Toolbar Buttons (Best Seller / Stok / Board Game)
+   Tampilan tombol aksi kasir yang modern, rapi, dan memiliki identitas warna
+   ========================================================================== */
+
+/* Layout grup tombol */
+.toolbar-actions-group {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Base style untuk semua toolbar btn */
+.toolbar-best-btn, .toolbar-stock-btn, .toolbar-boardgame-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  padding: 11px 14px !important;
+  border-radius: 12px !important;
+  border: 1.5px solid transparent !important;
+  font-family: inherit !important;
+  font-weight: 800 !important;
+  font-size: 0.86rem !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  position: relative !important;
+  overflow: hidden !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04) !important;
+}
+
+/* Icon & Label typography */
+.tb-icon { flex: 0 0 auto !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; }
+.tb-label { font-weight: 800 !important; font-size: 0.86rem !important; letter-spacing: -0.01em !important; }
+.tb-chev { margin-left: auto !important; font-size: 0.75rem !important; font-weight: 800 !important; opacity: 0.55 !important; }
+
+/* --- Atur Best Seller (Emas) --- */
+.toolbar-best-btn {
+  background: linear-gradient(135deg, #fff8e6 0%, #fef3c7 100%) !important;
+  border: 1.5px solid #f0c265 !important;
+  color: #9c6200 !important;
+}
+.toolbar-best-btn:hover {
+  background: linear-gradient(135deg, #f0c265 0%, #d49a35 100%) !important;
+  color: #fff !important;
+  border-color: #d49a35 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 16px rgba(200,75,23,0.28) !important;
+}
+.toolbar-best-btn:active { transform: translateY(0) !important; box-shadow: 0 2px 6px rgba(200,75,23,0.2) !important; }
+
+/* --- Atur Stok Habis (Terracotta) --- */
+.toolbar-stock-btn {
+  background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%) !important;
+  border: 1.5px solid #c84b17 !important;
+  color: #b45309 !important;
+}
+.toolbar-stock-btn:hover {
+  background: linear-gradient(135deg, #c84b17 0%, #b45309 100%) !important;
+  color: #fff !important;
+  border-color: #c84b17 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 16px rgba(200,75,23,0.3) !important;
+}
+.toolbar-stock-btn:active { transform: translateY(0) !important; box-shadow: 0 2px 6px rgba(200,75,23,0.2) !important; }
+
+/* --- Atur Board Game (Biru) --- */
+.toolbar-boardgame-btn {
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%) !important;
+  border: 1.5px solid #90caf9 !important;
+  color: #1d4ed8 !important;
+}
+.toolbar-boardgame-btn:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%) !important;
+  color: #fff !important;
+  border-color: #1d4ed8 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 16px rgba(30,64,175,0.3) !important;
+}
+.toolbar-boardgame-btn:active { transform: translateY(0) !important; box-shadow: 0 2px 6px rgba(30,64,175,0.2) !important; }
+
+/* Focus ring untuk aksesibilitas */
+.toolbar-best-btn:focus-visible,
+.toolbar-stock-btn:focus-visible,
+.toolbar-boardgame-btn:focus-visible {
+  outline: 3px solid rgba(200,75,23,0.35) !important;
+  outline-offset: 2px !important;
+}
+
+/* Mobile responsiveness: stack 1 kolom di layar kecil */
+@media (max-width: 520px) {
+  .toolbar-actions-group {
+    grid-template-columns: 1fr !important;
+  }
+  .toolbar-best-btn, .toolbar-stock-btn, .toolbar-boardgame-btn {
+    padding: 12px 16px !important;
+    font-size: 0.9rem !important;
+  }
+}
