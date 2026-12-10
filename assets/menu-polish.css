@@ -1,0 +1,348 @@
+/* ==========================================================================
+   MENU-POLISH.CSS — PRO MAX WARM AMBER LUXURY OVERHAUL
+   Loaded LAST so it always wins over style.css / kasir.css.
+   ========================================================================== */
+
+/* --- Page & Section Background --- */
+body {
+  background-color: #F7F0E8 !important;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(212, 154, 53, 0.16) 0%, transparent 42%),
+    radial-gradient(circle at 88% 85%, rgba(200, 75, 23, 0.12) 0%, transparent 48%);
+}
+
+.container, #pos-section {
+  background: rgba(255, 253, 249, 0.9) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(199, 163, 93, 0.35) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 16px 40px -10px rgba(42, 32, 22, 0.08), 0 4px 16px rgba(199, 163, 93, 0.08) !important;
+  padding: 24px !important;
+  margin-bottom: 24px !important;
+}
+
+/* --- Section Headers & Medallions --- */
+.bestseller-header,
+.category-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-bottom: 16px !important;
+  padding-bottom: 10px !important;
+  border-bottom: 1.5px dashed rgba(199, 163, 93, 0.3) !important;
+}
+
+.bestseller-title,
+.category-title,
+.bestseller-section h2,
+.category-section h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 1.25rem !important;
+  font-weight: 800 !important;
+  color: #241C13 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  letter-spacing: -0.01em !important;
+  margin: 0 !important;
+}
+
+.cat-icon-medallion {
+  width: 34px !important;
+  height: 34px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: linear-gradient(135deg, #FBE6B2 0%, #D4A146 100%) !important;
+  color: #241C13 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 3px 10px rgba(212, 161, 70, 0.3) !important;
+}
+
+.category-count {
+  font-size: 0.8rem !important;
+  font-weight: 700 !important;
+  color: #8E7D6A !important;
+  background: #F1E8DA !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(199, 163, 93, 0.25) !important;
+  white-space: nowrap !important;
+}
+
+/* --- Luxury Menu Grid --- */
+.grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)) !important;
+  gap: 16px !important;
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+  }
+}
+
+/* --- Menu Card Polish (main visible overhaul) --- */
+.card {
+  background: linear-gradient(145deg, #FFFFFF 0%, #FFFBF5 100%) !important;
+  border: 1.5px solid rgba(199, 163, 93, 0.35) !important;
+  border-radius: 20px !important;
+  padding: 16px !important;
+  box-shadow: 0 8px 24px -6px rgba(42, 32, 22, 0.10), 0 2px 8px rgba(199, 163, 93, 0.06) !important;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, border-color 0.25s ease !important;
+  display: flex !important;
+  flex-direction: column !important;
+  position: relative !important;
+  overflow: hidden !important;
+  cursor: pointer !important;
+}
+
+.card::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 4px !important;
+  background: linear-gradient(90deg, #D4A146 0%, #C84B17 100%) !important;
+  opacity: 0 !important;
+  transition: opacity 0.25s ease !important;
+}
+
+.card:hover:not(.out-of-stock) {
+  transform: translateY(-5px) scale(1.01) !important;
+  border-color: #D4A146 !important;
+  box-shadow: 0 18px 34px -8px rgba(42, 32, 22, 0.18), 0 6px 16px -4px rgba(212, 161, 70, 0.25) !important;
+}
+
+.card:hover:not(.out-of-stock)::before { opacity: 1 !important; }
+
+.card.selected-card,
+.card.in-cart {
+  border: 2px solid #C84B17 !important;
+  background: linear-gradient(145deg, #FFFDFB 0%, #FFF3EC 100%) !important;
+  box-shadow: 0 14px 30px -8px rgba(200, 75, 23, 0.28) !important;
+}
+.selected-card::before,
+.in-cart::before { opacity: 1 !important; }
+
+.card.out-of-stock {
+  opacity: 0.72 !important;
+  background: linear-gradient(145deg, #FBF6EE 0%, #F5EDE0 100%) !important;
+  border-color: rgba(199, 163, 93, 0.22) !important;
+  filter: saturate(0.55) !important;
+  cursor: not-allowed !important;
+}
+
+.card-top {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+  margin-bottom: 8px !important;
+}
+
+.card h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 1.02rem !important;
+  font-weight: 800 !important;
+  color: #241C13 !important;
+  margin: 4px 0 6px 0 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.01em !important;
+}
+
+.bestseller-pill, .bestseller-tag {
+  background: linear-gradient(135deg, #241C13 0%, #3D2D1E) !important;
+  color: #FBE6B2 !important;
+  font-size: 0.68rem !important;
+  font-weight: 800 !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  box-shadow: 0 3px 10px rgba(36, 28, 19, 0.22) !important;
+  letter-spacing: 0.04em !important;
+}
+
+/* --- Card Tag & Price Footer --- */
+.card-cat-tag {
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  color: #8E7D6A !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  background: #F8F2E8 !important;
+  padding: 3px 9px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(199, 163, 93, 0.22) !important;
+  margin-top: 4px !important;
+}
+
+.card-bottom, .card-price-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-top: 14px !important;
+  padding-top: 10px !important;
+  border-top: 1px solid rgba(199, 163, 93, 0.22) !important;
+}
+
+.price {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 1.15rem !important;
+  font-weight: 800 !important;
+  color: #B45309 !important;
+  letter-spacing: -0.02em !important;
+}
+
+/* --- Interactive Stepper & Add Button --- */
+.pick-btn, .card-add-icon, .step-plus-btn, .card-step-plus {
+  background: linear-gradient(135deg, #241C13 0%, #3D2D1E) !important;
+  color: #FBE6B2 !important;
+  border: none !important;
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 50% !important;
+  font-size: 1.25rem !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  box-shadow: 0 4px 14px rgba(36, 28, 19, 0.25) !important;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.pick-btn:hover, .card-add-icon:hover, .step-plus-btn:hover, .card-step-plus:hover {
+  transform: scale(1.12) rotate(90deg) !important;
+  background: linear-gradient(135deg, #C84B17 0%, #E65100) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 18px rgba(200, 75, 23, 0.4) !important;
+}
+
+.menu-stepper, .card-stepper {
+  background: #F1E8DA !important;
+  border: 1.5px solid rgba(199, 163, 93, 0.4) !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 3px 8px !important;
+  gap: 10px !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.04) !important;
+}
+
+.step-minus-btn, .card-step-minus {
+  background: transparent !important;
+  border: none !important;
+  color: #5C4630 !important;
+  font-size: 1.1rem !important;
+  font-weight: 800 !important;
+  cursor: pointer !important;
+  width: 24px !important;
+  height: 24px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 50% !important;
+}
+
+.step-minus-btn:hover, .card-step-minus:hover {
+  background: rgba(200, 75, 23, 0.15) !important;
+  color: #C84B17 !important;
+}
+
+.step-qty-val, .card-step-qty {
+  font-size: 0.95rem !important;
+  font-weight: 800 !important;
+  color: #241C13 !important;
+  min-width: 16px !important;
+  text-align: center !important;
+}
+
+/* --- Search & Category Pills --- */
+.filter-panel, .menu-toolbar {
+  background: rgba(255, 253, 249, 0.96) !important;
+  border: 1.5px solid rgba(199, 163, 93, 0.4) !important;
+  border-radius: 22px !important;
+  padding: 16px !important;
+  box-shadow: 0 14px 34px -10px rgba(42, 32, 22, 0.1) !important;
+}
+
+#search-menu, .search-box {
+  width: 100% !important;
+  min-height: 52px !important;
+  padding: 12px 50px 12px 48px !important;
+  background: #FFFFFF !important;
+  border: 2px solid rgba(199, 163, 93, 0.38) !important;
+  border-radius: 999px !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 0.98rem !important;
+  font-weight: 600 !important;
+  color: #241C13 !important;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.03) !important;
+}
+
+#search-menu:focus, .search-box:focus {
+  border-color: #D4A146 !important;
+  box-shadow: 0 0 0 4px rgba(212, 161, 70, 0.18) !important;
+  outline: none !important;
+}
+
+.cat-btn {
+  background: #FFFFFF !important;
+  border: 1.5px solid rgba(199, 163, 93, 0.35) !important;
+  border-radius: 14px !important;
+  padding: 9px 16px !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 0.88rem !important;
+  color: #5C4630 !important;
+  cursor: pointer !important;
+  transition: all 0.22s ease !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+}
+
+.cat-btn:hover {
+  border-color: #D4A146 !important;
+  background: #FFFBF5 !important;
+  color: #241C13 !important;
+  transform: translateY(-2px) !important;
+}
+
+.cat-btn.active {
+  background: linear-gradient(135deg, #241C13 0%, #3D2D1E) !important;
+  color: #FBE6B2 !important;
+  border-color: #241C13 !important;
+  box-shadow: 0 6px 18px rgba(36, 28, 19, 0.22) !important;
+}
+
+.toolbar-best-btn, .toolbar-stock-btn, .toolbar-boardgame-btn {
+  background: #FFFFFF !important;
+  border: 1.5px solid rgba(199, 163, 93, 0.35) !important;
+  border-radius: 14px !important;
+  padding: 9px 16px !important;
+  font-weight: 700 !important;
+  font-size: 0.88rem !important;
+  color: #5C4630 !important;
+  cursor: pointer !important;
+  transition: all 0.22s ease !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.toolbar-best-btn:hover, .toolbar-stock-btn:hover, .toolbar-boardgame-btn:hover {
+  background: #FFFBF5 !important;
+  border-color: #D4A146 !important;
+  color: #B45309 !important;
+  transform: translateY(-2px) !important;
+}
+
