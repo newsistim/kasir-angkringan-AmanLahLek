@@ -1500,3 +1500,9 @@ header {
   .card { min-height: 148px !important; }
 }
 
+
+/* Force Grid & Cards Layout */
+.grid { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 16px !important; width: 100% !important; max-width: none !important; float: none !important; clear: both !important; }
+.grid > .card { width: 100% !important; max-width: none !important; min-width: 0 !important; flex: unset !important; flex-basis: unset !important; float: none !important; }
+@media(max-width: 1024px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+@media(max-width: 600px) { .grid { grid-template-columns: minmax(0, 1fr) !important; } }
