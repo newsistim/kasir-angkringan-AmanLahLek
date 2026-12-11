@@ -202,6 +202,7 @@ body {
   font-weight: 800 !important;
   cursor: pointer !important;
   display: none;
+}
 
 .clear-search-btn:hover, #clear-search:hover {
   background: #c84b17 !important;
@@ -272,8 +273,6 @@ body {
 }
 @media (min-width: 901px) {
   .cat-btn { flex: 0 1 auto !important; min-width: auto !important; }
-}
-
 }
 
 /* --- Menu Card Polish (main visible overhaul) --- */
@@ -685,206 +684,6 @@ header {
     flex-direction: column !important;
     align-items: flex-start !important;
   }
-}
-
-
-/* ==========================================================================
-   FLEXBOX ENHANCEMENT SUITE — Index & Kasir POS
-   Memberikan struktur tata letak fleksibel, rapi, dan adaptif untuk semua elemen
-   ========================================================================== */
-
-/* Header & Top Bar Layouts */
-header {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 16px !important;
-}
-
-.header-top-row, .header-row {
-  display: flex !important;
-  justify-content: space-between !important;
-  align-items: center !important;
-  flex-wrap: wrap !important;
-  gap: 12px !important;
-  width: 100% !important;
-}
-
-.header-action-group, .header-actions {
-  display: flex !important;
-  align-items: center !important;
-  gap: 8px !important;
-  flex-wrap: wrap !important;
-}
-
-.header-nav-dock {
-  display: flex !important;
-  align-items: center !important;
-  gap: 8px !important;
-  flex-wrap: wrap !important;
-}
-
-/* Store Status & Announcement Banners */
-.store-banner, #store-status-banner {
-  display: flex !important;
-  justify-content: space-between !important;
-  align-items: center !important;
-  flex-wrap: wrap !important;
-  gap: 12px !important;
-}
-
-.sb-left, .store-banner-left {
-  display: flex !important;
-  align-items: center !important;
-  gap: 12px !important;
-}
-
-/* Collab Banner & Promos */
-.collab-mini-bar {
-  display: flex !important;
-  justify-content: space-between !important;
-  align-items: center !important;
-  gap: 12px !important;
-}
-
-.collab-mini-left {
-  display: flex !important;
-  align-items: center !important;
-  gap: 10px !important;
-}
-
-/* Order Tracker Header */
-.ot-head {
-  display: flex !important;
-  justify-content: space-between !important;
-  align-items: center !important;
-  gap: 10px !important;
-  flex-wrap: wrap !important;
-}
-
-.ot-title-wrap {
-  display: flex !important;
-  align-items: center !important;
-  gap: 8px !important;
-}
-
-/* Menu Filter & Categories Bar */
-.filter-panel, .menu-toolbar {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 14px !important;
-}
-
-.cat-tabs, .categories-scroll {
-  display: flex !important;
-  align-items: center !important;
-  gap: 8px !important;
-  flex-wrap: nowrap !important;
-  overflow-x: auto !important;
-  -webkit-overflow-scrolling: touch !important;
-  padding: 4px 0 !important;
-}
-
-/* POS Screen Main Split (Kasir Menu + Keranjang) */
-.pos-wrapper, .pos-container {
-  display: flex !important;
-  gap: 24px !important;
-  align-items: flex-start !important;
-  width: 100% !important;
-}
-
-/* Split Bill Modals & Detail Cards */
-.split-modal-head, .modal-head {
-  display: flex !important;
-  justify-content: space-between !important;
-  align-items: center !important;
-  gap: 12px !important;
-}
-
-.split-mode-tabs {
-  display: flex !important;
-  align-items: center !important;
-  gap: 8px !important;
-  width: 100% !important;
-}
-
-.split-mode-tab {
-  flex: 1 1 auto !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 6px !important;
-}
-
-.split-items-toolbar {
-  display: flex !important;
-  justify-content: space-between !important;
-  align-items: center !important;
-  gap: 8px !important;
-  flex-wrap: wrap !important;
-}
-
-.split-equal-pills {
-  display: flex !important;
-  align-items: center !important;
-  gap: 8px !important;
-  flex-wrap: wrap !important;
-}
-
-.split-summary-box {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 8px !important;
-}
-
-.split-sum-row {
-  display: flex !important;
-  justify-content: space-between !important;
-  align-items: center !important;
-}
-
-/* Card Actions & Stepper Controls */
-.item-card-footer, .card-footer, .menu-card-bottom {
-  display: flex !important;
-  justify-content: space-between !important;
-  align-items: center !important;
-  gap: 10px !important;
-  width: 100% !important;
-}
-
-.item-qty-control, .card-stepper, .step-control {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 6px !important;
-}
-
-/* Mobile Responsiveness for Flex Layouts */
-@media (max-width: 768px) {
-  .header-top-row, .header-row {
-    flex-direction: column !important;
-    align-items: stretch !important;
-    gap: 12px !important;
-  }
-  
-  .header-action-group, .header-actions {
-    justify-content: center !important;
-    width: 100% !important;
-  }
-  
-  .header-nav-dock {
-    justify-content: flex-start !important;
-    overflow-x: auto !important;
-    padding-bottom: 4px !important;
-    width: 100% !important;
-  }
-  
-  .store-banner, #store-status-banner {
-    flex-direction: column !important;
-    align-items: flex-start !important;
-  }
-}
 /* ==========================================================================
    KASIR CHECKOUT POLISH — Input Kasir Langsung (kasir.html .cart-section)
    Tampilan pembayaran kasir yang lebih modern, rapi, dan mudah dioperasi
@@ -1506,3 +1305,12 @@ header {
 .grid > .card { width: 100% !important; max-width: none !important; min-width: 0 !important; flex: unset !important; flex-basis: unset !important; float: none !important; }
 @media(max-width: 1024px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
 @media(max-width: 600px) { .grid { grid-template-columns: minmax(0, 1fr) !important; } }
+
+/* --- FINAL RESPONSIVE & LAYOUT OVERRIDES --- */
+html, body { overflow-x: clip !important; }
+#hero-parallax-bg { left: 0 !important; width: 100% !important; }
+canvas.hero-particle-canvas, canvas.kasir-particle-canvas { max-width: 100% !important; }
+.grid { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 16px !important; }
+@media(max-width: 1024px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+@media(max-width: 600px) { .grid { grid-template-columns: minmax(0, 1fr) !important; gap: 14px !important; } }
+.grid > .card { width: 100% !important; max-width: none !important; min-width: 0 !important; }
