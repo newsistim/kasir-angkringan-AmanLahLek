@@ -4106,7 +4106,7 @@ function renderRiwayatPesanan() {
     }
     var payBadgeHTML = sb === "Sudah Dibayar" ? "<span class=\"pay-badge-paid\">\u2705 Sudah Dibayar</span>" : sb === "Menunggu Cek Kasir" ? "<span class=\"pay-badge-check\">\uD83D\uDD0E Cek Mutasi / Bukti</span>" : "<span class=\"pay-badge-unpaid\">\u23F3 Belum Dibayar</span>";
     var markPaidBtnHTML = sb !== "Sudah Dibayar" && st !== "Sedang Ditinjau" ? "<button type=\"button\" class=\"btn-pay-toggle\" data-action=\"lunas\">\u2713 Konfirmasi Uang Masuk</button>" : "";
-    var splitBtnHTML = sb !== "Sudah Dibayar" ? "<button type=\"button\" class=\"btn-order-split\" data-action=\"split\" title=\"Pisah Bayar / Split Bill\">&#9986;&#65039; Pisah Bayar</button>" : "";
+    var splitBtnHTML = sb !== "Sudah Dibayar" ? "<button type=\"button\" class=\"btn-order-split\" data-action=\"split\" title=\"Pisah Bayar / Split Bill\">&#9986;&#65039; Pisah Bayar</button>" : "<button type=\"button\" class=\"btn-order-split\" data-action=\"split\" title=\"Pisah Bayar / Split Bill\" disabled style=\"opacity:.55;filter:grayscale(45%);cursor:not-allowed\">&#9986;&#65039; Pisah Bayar</button>";
     var bolehEditDanHapus = st !== "Selesai" || isKepalaAdmin();
     var editBtnHTML = bolehEditDanHapus ? "<button type=\"button\" class=\"btn-order-edit\" data-action=\"edit\" title=\"Edit Pesanan\">\u270F\uFE0F Edit</button>" : "";
     var deleteBtnHTML = bolehEditDanHapus ? "<button type=\"button\" class=\"btn-order-delete\" data-action=\"hapus\" title=\"Hapus Pesanan\">\uD83D\uDDD1\uFE0F</button>" : "";
@@ -5368,6 +5368,10 @@ window.addEventListener("DOMContentLoaded", function () {
       }
     }
     if (!order) return;
+    if (typeof normStatusBayar === "function" && normStatusBayar(order.statusBayar) === "Sudah Dibayar") {
+      tampilkanToast("Pesanan ini sudah lunas, Pisah Bayar tidak dapat digunakan.");
+      return;
+    }
     splitOrderAktif = order;
     splitItemsState = parseItemsUntukSplit(order.detailItems, order.total);
     splitMode = "item";
@@ -5493,6 +5497,10 @@ window.addEventListener("DOMContentLoaded", function () {
 
   window.prosesKonfirmasiSplitBill = function() {
     if (!splitOrderAktif) return;
+    if (typeof normStatusBayar === "function" && normStatusBayar(splitOrderAktif.statusBayar) === "Sudah Dibayar") {
+      tampilkanToast("Pesanan ini sudah lunas, Pisah Bayar tidak dapat digunakan.");
+      return;
+    }
     var calc = hitungTotalSplitAktif();
     if (calc.payNow <= 0) {
       tampilkanToast("Pilih minimal 1 item untuk dibayar.");
