@@ -684,6 +684,8 @@ header {
     flex-direction: column !important;
     align-items: flex-start !important;
   }
+}
+
 /* ==========================================================================
    KASIR CHECKOUT POLISH — Input Kasir Langsung (kasir.html .cart-section)
    Tampilan pembayaran kasir yang lebih modern, rapi, dan mudah dioperasi
@@ -1307,20 +1309,67 @@ header {
 @media(max-width: 600px) { .grid { grid-template-columns: minmax(0, 1fr) !important; } }
 
 
-/* --- FINAL CLEAN GRID & CARD LAYOUT --- */
-#menu-container .grid {
+/* --- FINAL DEFINITIVE MENU GRID ---
+   Must win over legacy flex rules in style.css / kasir.css, e.g.
+   .grid > .card { flex: 0 0 calc(25% - 10.5px) !important;
+                   max-width: calc(25% - 10.5px) !important; }
+   Those percentages resolve against the grid column width, shrinking
+   every card to ~88px inside a ~394px column. The ID selectors below
+   outrank those class-only rules regardless of source order. */
+#menu-container .grid,
+#pos-section .grid,
+.menu-section .grid,
+.category-section .grid {
   display: grid !important;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   gap: 16px !important;
   width: 100% !important;
-  max-width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  float: none !important;
+  clear: both !important;
+}
+#menu-container .grid > .card,
+#pos-section .grid > .card,
+.menu-section .grid > .card,
+.category-section .grid > .card,
+.grid > .card {
+  width: auto !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  flex: none !important;
+  flex-basis: auto !important;
+  justify-self: stretch !important;
+  margin: 0 !important;
+  float: none !important;
+  box-sizing: border-box !important;
 }
 .card {
-  width: 100% !important;
   min-height: 140px !important;
-  margin: 0 !important;
-  flex: none !important;
   display: flex !important;
   flex-direction: column !important;
 }
 .category-section { margin-bottom: 24px !important; }
+@media (max-width: 1024px) {
+  #menu-container .grid,
+  #pos-section .grid,
+  .menu-section .grid,
+  .category-section .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+}
+@media (max-width: 600px) {
+  #menu-container .grid,
+  #pos-section .grid,
+  .menu-section .grid,
+  .category-section .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .card { padding: 12px 11px !important; min-height: 124px !important; }
+  .card h3 { font-size: 0.92rem !important; }
+}
