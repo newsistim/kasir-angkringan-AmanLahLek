@@ -1314,3 +1314,15 @@ canvas.hero-particle-canvas, canvas.kasir-particle-canvas { max-width: 100% !imp
 @media(max-width: 1024px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
 @media(max-width: 600px) { .grid { grid-template-columns: minmax(0, 1fr) !important; gap: 14px !important; } }
 .grid > .card { width: 100% !important; max-width: none !important; min-width: 0 !important; }
+
+/* --- POLISHED CARD PROPORTIONS & AESTHETICS --- */
+.card { min-height: 132px !important; border-radius: 20px !important; padding: 16px 18px !important; background: linear-gradient(145deg, #FFFFFF 0%, #FFFDF9 100%) !important; box-shadow: 0 8px 24px -6px rgba(42, 32, 22, 0.08) !important; }
+.card h3 { font-size: 1.08rem !important; margin: 0 0 4px 0 !important; color: #241C13 !important; font-weight: 800 !important; }
+.bestseller-pill, .bestseller-tag { font-size: 0.68rem !important; padding: 4px 10px !important; margin-bottom: 6px !important; }
+.card-bottom, .card-price-row { margin-top: 10px !important; padding-top: 10px !important; border-top: 1px dashed rgba(199, 163, 93, 0.25) !important; }
+.price { font-size: 1.18rem !important; color: #C84B17 !important; font-weight: 800 !important; }
+.pick-btn, .card-add-icon { width: 36px !important; height: 36px !important; font-size: 1.15rem !important; }
+.card-admin-bar { display: flex !important; gap: 6px !important; margin-top: 8px !important; padding-top: 6px !important; border-top: 1px solid rgba(199, 163, 93, 0.15) !important; align-items: center !important; }
+.card-stock-quick-btn, .card-best-quick-btn { font-size: 0.7rem !important; font-weight: 700 !important; padding: 3px 8px !important; border-radius: 8px !important; border: 1px solid rgba(199, 163, 93, 0.3) !important; background: #FAF5EC !important; color: #5C4630 !important; cursor: pointer !important; }
+.card-stock-quick-btn.restore { background: #E8F5E9 !important; color: #2E7D32 !important; border-color: #A5D6A7 !important; }
+.card-best-quick-btn.active { background: #FFF3E0 !important; color: #E65100 !important; border-color: #FFCC80 !important; }
