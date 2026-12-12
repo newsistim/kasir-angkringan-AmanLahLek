@@ -37,7 +37,7 @@
 
   
 <link rel="stylesheet" href="assets/style.css">
-  <link rel="stylesheet" href="assets/menu-polish.css?v=3.9">
+  <link rel="stylesheet" href="assets/menu-polish.css?v=3.8">
 </head>
 <body>
 <a href="#menu-container" class="taste-skip-link">Langsung ke daftar menu</a>
@@ -54,10 +54,10 @@
 <header>
   <div id="hero-parallax-bg" aria-hidden="true"></div>
   <div class="header-top-row">
-    <div class="hero-badge"><span class="hero-dot"></span><span>Buka â€¢ Pesan &amp; Bayar dari Meja</span></div>
+    <div class="hero-badge"><span class="hero-dot"></span><span>Buka • Pesan &amp; Bayar dari Meja</span></div>
     <div class="header-action-group">
-      <button type="button" id="pwa-install-btn" class="pwa-chip-btn" onclick="triggerInstallPWA()">ðŸ“² Install App</button>
-      <button type="button" id="pwa-push-btn" class="pwa-chip-btn" onclick="aktifkanPushNotifikasi()">ðŸ”” Aktifkan Notif</button>
+      <button type="button" id="pwa-install-btn" class="pwa-chip-btn" onclick="triggerInstallPWA()">📲 Install App</button>
+      <button type="button" id="pwa-push-btn" class="pwa-chip-btn" onclick="aktifkanPushNotifikasi()">🔔 Aktifkan Notif</button>
       <button type="button" id="member-header-btn" class="member-header-btn" onclick="bukaModalMember()"><span class="mhb-avatar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="mhb-text">Masuk / Daftar Member</span><svg class="mhb-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
     </div>
   </div>
@@ -76,7 +76,7 @@
   <div class="filter-panel">
     <div class="search-wrapper">
       <span class="search-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.8"/><path d="M16.1 16.1L20.5 20.5"/><path d="M8.5 8.8c.7-.8 1.6-1.2 2.6-1.2" opacity="0.55"/></svg></span>
-      <input type="text" id="search-input" class="search-box" placeholder="Cari menu favorit â€” kopi, matcha, teh..." oninput="terapkanFilter()">
+      <input type="text" id="search-input" class="search-box" placeholder="Cari menu favorit — kopi, matcha, teh..." oninput="terapkanFilter()">
       <button type="button" id="clear-search-btn" class="clear-search-btn" onclick="resetCari()" aria-label="Hapus pencarian"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
     </div>
     <div class="cat-tabs">
@@ -96,7 +96,7 @@
         <div id="sb-sub" class="sb-sub">Silakan pilih menu favorit Anda</div>
       </div>
     </div>
-    <span id="sb-hours-pill" class="sb-hours-pill">17:00 â€“ 23:30 WIB</span>
+    <span id="sb-hours-pill" class="sb-hours-pill">17:00 – 23:30 WIB</span>
   </div>
 <!--COLLAB-BAR-START--><div id="collab-mini-bar" class="collab-mini-bar" role="button" tabindex="0" onclick="window.bukaPopupCollab && window.bukaPopupCollab(true)"><div class="collab-mini-left"><span class="collab-mini-dot" aria-hidden="true"></span><div class="collab-mini-copy"><div id="collab-mini-eyebrow" class="collab-mini-eyebrow">OFFICIAL MERCH COLLAB</div><div id="collab-mini-title" class="collab-mini-title">AmanLahLek &times; SUMEE &mdash; Lighter Case</div></div></div><span class="collab-mini-cta">Lihat Promo</span></div><!--COLLAB-BAR-END-->
 
@@ -209,7 +209,7 @@
 
   <div id="lc-chat-view" class="lc-chat-view">
     <div class="lc-identity-bar">
-      <span id="lc-identity-text">Pelanggan â€¢ -</span>
+      <span id="lc-identity-text">Pelanggan • -</span>
       <button type="button" class="lc-edit-id-btn" onclick="ubahIdentitasLiveChat()">Ubah</button>
     </div>
     <div id="lc-messages" class="lc-messages"></div>
@@ -232,7 +232,7 @@
     <span id="estimator-total" class="estimator-total">Rp 0</span>
   </div>
   <div class="estimator-actions">
-    <button type="button" class="btn-detail-est" onclick="bukaModalEstimasi()">Pesan &amp; Bayar â†’</button>
+    <button type="button" class="btn-detail-est" onclick="bukaModalEstimasi()">Pesan &amp; Bayar →</button>
     <button type="button" class="btn-reset-est" onclick="resetEstimasi()">Reset</button>
   </div>
 </div>
@@ -266,8 +266,8 @@
 
       <div class="form-field">
         <label for="cust-table-number" class="atelier-field-lbl"><svg class="ui-svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2.5px;margin-right:6px;"><path d="M3 10h18M5 10v9M19 10v9M8 10V6a4 4 0 0 1 8 0v4"/></svg><span>Nomor / Angka Meja *</span></label>
-        <input type="text" id="cust-table-number" placeholder="Ketik angka meja (1â€“6 atau Bungkus)..." oninput="sinkronMejaPelanggan(); bersihkanPetunjukCheckout('table')">
-        <div id="hint-cust-table" class="field-guide-hint">Pilih salah satu tombol Meja 1â€“6 atau Bungkus di bawah ini.</div>
+        <input type="text" id="cust-table-number" placeholder="Ketik angka meja (1–6 atau Bungkus)..." oninput="sinkronMejaPelanggan(); bersihkanPetunjukCheckout('table')">
+        <div id="hint-cust-table" class="field-guide-hint">Pilih salah satu tombol Meja 1–6 atau Bungkus di bawah ini.</div>
         <div class="quick-table-grid">
           <button type="button" class="table-chip" data-meja="1" onclick="pilihMejaPelanggan('1')">Meja 1</button>
           <button type="button" class="table-chip" data-meja="2" onclick="pilihMejaPelanggan('2')">Meja 2</button>
@@ -280,7 +280,7 @@
       </div>
 
       <div id="est-voucher-box" class="est-voucher-box" style="display:none;">
-        <label for="est-voucher-select" style="display:block; font-size:0.8rem; font-weight:800; margin-bottom:6px;">ðŸŽŸï¸ Pakai Voucher Member:</label>
+        <label for="est-voucher-select" style="display:block; font-size:0.8rem; font-weight:800; margin-bottom:6px;">🎟️ Pakai Voucher Member:</label>
         <select id="est-voucher-select" class="est-voucher-select" onchange="renderIsiModalEstimasi()"></select>
         <div id="est-discount-line" style="display:none; justify-content:space-between; font-size:0.84rem; color:var(--success-text); font-weight:700; margin-top:8px;">
           <span>Potongan Voucher</span><span id="est-discount-val">-Rp 0</span>
@@ -349,8 +349,8 @@
         <div id="proof-preview-wrap" class="proof-preview-wrap">
           <img id="proof-preview-img" class="proof-preview-img" alt="Preview Bukti Transfer">
           <div class="proof-meta-row">
-            <span id="proof-status-text">âœ“ Bukti pembayaran siap dikirim</span>
-            <button type="button" class="proof-clear-btn" onclick="hapusBuktiTransfer()">âœ• Hapus</button>
+            <span id="proof-status-text">✓ Bukti pembayaran siap dikirim</span>
+            <button type="button" class="proof-clear-btn" onclick="hapusBuktiTransfer()">✕ Hapus</button>
           </div>
         </div>
       </div>
@@ -360,9 +360,9 @@
     </div>
 
     <div id="order-sent-view" class="order-sent-card" style="display:none;">
-      <div style="font-size:2.2rem;">ðŸ“©</div>
+      <div style="font-size:2.2rem;">📩</div>
       <h3 style="margin:6px 0 4px;">Pesanan Terkirim ke Kasir!</h3>
-      <div id="sent-status-pill" class="review-status-pill">ðŸ” Status: Menunggu Cek Kasir</div>
+      <div id="sent-status-pill" class="review-status-pill">🔍 Status: Menunggu Cek Kasir</div>
       <div id="sent-summary-box" class="sent-summary-box"></div>
       <p id="sent-instruction-text" style="font-size:0.82rem; color:var(--espresso-600); line-height:1.45; margin:0 0 14px;"></p>
       <button type="button" class="primary-btn" onclick="selesaiKirimPesanan()">Tutup &amp; Kembali ke Menu</button>
@@ -441,13 +441,13 @@
 <div id="ios-install-modal" class="modal-backdrop" onclick="if(event.target===this){tutupModalInstallIOS();}">
   <div class="modal-card" style="max-width:410px; text-align:center;">
     <div class="modal-header">
-      <h3>ðŸ“² Pasang di Layar Utama iOS</h3>
-      <button type="button" class="close-modal-btn" onclick="tutupModalInstallIOS()">âœ•</button>
+      <h3>📲 Pasang di Layar Utama iOS</h3>
+      <button type="button" class="close-modal-btn" onclick="tutupModalInstallIOS()">✕</button>
     </div>
     <p style="margin:0; font-size:0.85rem; color:var(--espresso-600); line-height:1.45;">Pasang aplikasi ini di iPhone/iPad agar tampil full-screen seperti aplikasi asli dan mendukung Push Notification (iOS 16.4+):</p>
     <div class="ios-guide-steps">
       1. Pastikan dibuka menggunakan browser <strong>Safari</strong>.<br>
-      2. Ketuk ikon <strong>Share</strong> (kotak dengan panah ke atas â¬†ï¸) di bagian bawah/atas Safari.<br>
+      2. Ketuk ikon <strong>Share</strong> (kotak dengan panah ke atas ⬆️) di bagian bawah/atas Safari.<br>
       3. Gulir ke bawah lalu pilih <strong>Add to Home Screen</strong> (Tambahkan ke Layar Utama).<br>
       4. Ketuk <strong>Add / Tambah</strong> di pojok kanan atas.
     </div>
@@ -512,4 +512,3 @@
 <!--COLLAB-MODAL-END-->
 </body>
 </html>
-
