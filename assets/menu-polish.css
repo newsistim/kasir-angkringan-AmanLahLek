@@ -1852,3 +1852,57 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
   .quick-cash { grid-template-columns: repeat(3, 1fr) !important; }
   .pay-btn { min-height: 56px !important; font-size: 1rem !important; }
 }
+
+/* --------------------------------------------------------------------------
+   AMANLAHLEK JS POLISH — CSS Helpers
+   -------------------------------------------------------------------------- */
+.toast-notice {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  min-width: 320px;
+  background: var(--espresso-950) !important;
+  color: #fbe6b2 !important;
+  padding: 12px 18px !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3) !important;
+  overflow: hidden;
+}
+.toast-notice::before { display: none !important; }
+.toast-success { border-left: 4px solid #2e7d32 !important; }
+.toast-error { border-left: 4px solid #c62828 !important; }
+.toast-warning { border-left: 4px solid #d4a359 !important; }
+.toast-icon { font-size: 1.2rem; font-weight: 800; }
+.toast-msg { font-size: 0.86rem; font-weight: 700; flex: 1; }
+.toast-progress {
+  position: absolute;
+  bottom: 0; left: 0;
+  height: 3px;
+  background: var(--accent-gold);
+  width: 0%;
+}
+.ripple {
+  position: absolute;
+  background: rgba(255,255,255,0.3);
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple-anim 0.45s linear;
+  pointer-events: none;
+}
+@keyframes ripple-anim {
+  to { transform: scale(4); opacity: 0; }
+}
+.card-pulse { animation: card-pulse-anim 0.6s ease; }
+@keyframes card-pulse-anim {
+  0% { transform: scale(1); }
+  50% { transform: scale(0.96); box-shadow: 0 4px 12px rgba(200,75,23,0.2); }
+  100% { transform: scale(1); }
+}
+.estimator-pulse { animation: est-pulse-anim 0.5s ease; }
+@keyframes est-pulse-anim {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+button { overflow: hidden; position: relative; }
+
