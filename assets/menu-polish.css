@@ -1653,3 +1653,175 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
   box-shadow: 0 8px 20px rgba(200,75,23,0.3) !important;
 }
 .pay-btn:disabled { opacity: 0.5 !important; }
+
+/* ==========================================================================
+   8. REDESIGN v3.10 — KASIR POS MODERN (Input Kasir Langsung)
+   Tampilan kasir yang bersih, fokus, dan profesional.
+   ========================================================================== */
+
+/* 1. Cart Section Wrapper */
+.cart-section {
+  background: #ffffff !important;
+  border: 1px solid #e2dcd3 !important;
+  border-radius: 24px !important;
+  padding: 24px !important;
+  box-shadow: 0 10px 40px rgba(42,32,22,0.05) !important;
+  margin-bottom: 32px !important;
+}
+
+/* 2. Header Panel */
+.cart-header {
+  border-bottom: 2px solid #f2ece1 !important;
+  padding-bottom: 16px !important;
+  margin-bottom: 20px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+.cart-header-title h3 {
+  font-family: 'EB Garamond', serif !important;
+  font-size: 1.4rem !important;
+  font-weight: 800 !important;
+  color: var(--espresso-900) !important;
+  margin: 0 !important;
+}
+
+/* 3. Unified Input: Nama & Meja */
+.table-box {
+  background: #fdfaf6 !important;
+  border: 1px solid #efeae3 !important;
+  padding: 16px !important;
+  border-radius: 16px !important;
+  margin-bottom: 20px !important;
+}
+.table-box input {
+  width: 100% !important;
+  padding: 14px 18px !important;
+  border: 1.5px solid #dcd3c9 !important;
+  border-radius: 12px !important;
+  background: #fff !important;
+  font-size: 1rem !important;
+  min-height: 52px !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+/* 4. Meja Chips */
+.quick-table-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 8px !important;
+  margin-top: 12px !important;
+}
+.pos-table-chip {
+  background: #fff !important;
+  border: 1px solid #dcd3c9 !important;
+  border-radius: 8px !important;
+  min-height: 48px !important;
+  font-weight: 700 !important;
+  color: var(--espresso-800) !important;
+}
+.pos-table-chip.selected {
+  background: var(--espresso-900) !important;
+  color: #fbe6b2 !important;
+  border: none !important;
+}
+
+/* 5. Voucher Box */
+.voucher-kasir-box {
+  background: #fdfaf6 !important;
+  border: 1px dashed #dcd3c9 !important;
+  padding: 16px !important;
+  border-radius: 16px !important;
+}
+.voucher-apply-btn {
+  background: var(--espresso-900) !important;
+  color: #fbe6b2 !important;
+  min-height: 44px !important;
+  border-radius: 10px !important;
+}
+
+/* 6. Status & Metode Bayar */
+.pay-status-pills, .payment-pills {
+  gap: 12px !important;
+}
+.pay-status-pill, .pay-method-pill {
+  border: 1.5px solid #dcd3c9 !important;
+  border-radius: 12px !important;
+  background: #fff !important;
+  font-weight: 800 !important;
+  min-height: 52px !important;
+}
+.pay-status-pill.active, .pay-method-pill.active {
+  background: var(--espresso-900) !important;
+  color: #fbe6b2 !important;
+  border-color: var(--espresso-900) !important;
+}
+
+/* 7. Total Box */
+.total-box {
+  background: #160c08 !important;
+  color: #fbe6b2 !important;
+  padding: 20px !important;
+  border-radius: 16px !important;
+  margin: 24px 0 !important;
+  min-height: 72px !important;
+}
+#total-price {
+  font-size: 1.8rem !important;
+  font-weight: 900 !important;
+}
+
+/* 8. Cash Box & Kembalian */
+.cash-box {
+  background: #faf6f0 !important;
+  border: 1px solid #efeae3 !important;
+  padding: 18px !important;
+  border-radius: 16px !important;
+  margin-top: 12px !important;
+}
+.change-row {
+  background: #fff !important;
+  border: 1px solid #dcd3c9 !important;
+  border-radius: 12px !important;
+  padding: 12px 16px !important;
+  min-height: 48px !important;
+}
+.change-row span:last-child {
+  color: #2e7d32 !important;
+  font-size: 1.2rem !important;
+  font-weight: 900 !important;
+}
+
+/* 9. Quick Cash */
+.quick-cash {
+  grid-template-columns: repeat(5, 1fr) !important;
+  gap: 8px !important;
+}
+.quick-btn {
+  min-height: 48px !important;
+  border-radius: 10px !important;
+  font-weight: 800 !important;
+}
+
+/* 10. Pay Button */
+.pay-btn {
+  width: 100% !important;
+  min-height: 60px !important;
+  border-radius: 16px !important;
+  background: linear-gradient(135deg,#e65100 0%,#c84b17 100%) !important;
+  font-size: 1.1rem !important;
+  font-weight: 900 !important;
+  color: #fff !important;
+  border: none !important;
+  box-shadow: 0 8px 20px rgba(200,75,23,0.3) !important;
+}
+
+/* 11. Mobile ≤900px */
+@media (max-width: 900px) {
+  .cart-section { padding: 16px !important; margin-bottom: 24px !important; }
+  .quick-table-grid { grid-template-columns: repeat(3, 1fr) !important; }
+  .payment-pills { grid-template-columns: repeat(2, 1fr) !important; }
+  .pay-status-pills { grid-template-columns: 1fr !important; }
+  .quick-cash { grid-template-columns: repeat(3, 1fr) !important; }
+  .pay-btn { min-height: 56px !important; font-size: 1rem !important; }
+}
