@@ -3,7 +3,7 @@
    Support Android Chrome/Edge & iOS 16.4+ Safari PWA (Add to Home Screen)
    ========================================================================== */
 
-var CACHE_VERSION = "amanlahlek-pwa-v13";
+var CACHE_VERSION = "amanlahlek-pwa-v14";
 var CORE_ASSETS = [
   "./",
   "./manifest.json",

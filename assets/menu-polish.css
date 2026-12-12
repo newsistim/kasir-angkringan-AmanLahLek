@@ -1039,6 +1039,33 @@ header {
   transform: translateY(-1px) !important;
 }
 
+/* Active state: tombol yang sedang dipilih (HOT / ICE) */
+.temp-shortcut-btn.hot.active {
+  background: #c84b17 !important;
+  color: #fff !important;
+  border-color: #c84b17 !important;
+  border-left: 4px solid #8b3a10 !important;
+  box-shadow: 0 2px 8px rgba(200,75,23,0.3) !important;
+}
+.temp-shortcut-btn.ice.active {
+  background: #0ea5e9 !important;
+  color: #fff !important;
+  border-color: #0ea5e9 !important;
+  border-left: 4px solid #0369a1 !important;
+  box-shadow: 0 2px 8px rgba(14,165,233,0.3) !important;
+}
+/* Inactive state: tetap lembut & mudah dibedain */
+.temp-shortcut-btn.hot:not(.active) {
+  background: #fff8f5 !important;
+  color: #d84315 !important;
+  border-color: #ffccbc !important;
+}
+.temp-shortcut-btn.ice:not(.active) {
+  background: #f3faff !important;
+  color: #0277bd !important;
+  border-color: #b3e5fc !important;
+}
+
 /* --- Empty Cart State --- */
 .empty-cart-medallion {
   width: 56px !important;
@@ -1596,7 +1623,7 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
   border: 1.5px solid var(--espresso-200) !important;
   transition: all 0.2s !important;
 }
-.pos-table-chip.selected {
+.pos-table-chip.active {
   background: var(--espresso-900) !important;
   color: #fff !important;
   border-color: transparent !important;
@@ -1720,7 +1747,7 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
   font-weight: 700 !important;
   color: var(--espresso-800) !important;
 }
-.pos-table-chip.selected {
+.pos-table-chip.active {
   background: var(--espresso-900) !important;
   color: #fbe6b2 !important;
   border: none !important;
