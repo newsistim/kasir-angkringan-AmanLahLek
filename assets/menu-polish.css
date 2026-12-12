@@ -1557,3 +1557,99 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
   .order-actions { flex-direction: column !important; align-items: stretch !important; gap: 6px !important; }
   .order-actions button { width: 100% !important; justify-content: center !important; }
 }
+
+
+/* ==========================================================================
+   7. KASIR POS POLISH — Input Kasir Langsung, Total, Metode Bayar, & Laci Kas
+   ========================================================================== */
+
+/* Cart Section Wrapper */
+.cart-section {
+  background: #fff !important;
+  border: 1.5px solid rgba(199,163,93,0.3) !important;
+  border-radius: 20px !important;
+  padding: 24px !important;
+  box-shadow: 0 10px 30px rgba(42,32,22,0.06) !important;
+  margin-bottom: 24px !important;
+}
+
+/* Header */
+.cart-header-title h3 {
+  font-family: 'EB Garamond', serif !important;
+  font-size: 1.4rem !important;
+  font-weight: 800 !important;
+  color: var(--espresso-900) !important;
+  margin: 0 0 12px 0 !important;
+}
+
+/* Meja Chips (Touch >= 48px) */
+.quick-table-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 8px !important;
+  margin-top: 8px !important;
+}
+.pos-table-chip {
+  min-height: 48px !important;
+  border-radius: 12px !important;
+  font-weight: 800 !important;
+  border: 1.5px solid var(--espresso-200) !important;
+  transition: all 0.2s !important;
+}
+.pos-table-chip.selected {
+  background: var(--espresso-900) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+}
+
+/* Cart Item Rows (Rendered JS) */
+.cart-item {
+  background: #faf6f0 !important;
+  border-radius: 12px !important;
+  padding: 12px !important;
+  margin-bottom: 8px !important;
+  display: flex !important;
+  align-items: center !important;
+  min-height: 56px !important;
+}
+.qty-btn {
+  min-width: 44px !important;
+  min-height: 44px !important;
+  border-radius: 10px !important;
+  font-size: 1.1rem !important;
+  background: #fff !important;
+}
+
+/* Total Box (Sticky Feel) */
+.total-box {
+  background: var(--espresso-950) !important;
+  color: #fff !important;
+  padding: 20px !important;
+  border-radius: 16px !important;
+  margin: 20px 0 !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  min-height: 64px !important;
+}
+#total-price {
+  font-size: 1.6rem !important;
+  font-weight: 900 !important;
+  color: #fbe6b2 !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+/* Pay Button (Pro Max Mobile Style) */
+.pay-btn {
+  width: 100% !important;
+  min-height: 56px !important;
+  border-radius: 16px !important;
+  background: linear-gradient(135deg,#e65100 0%,#c84b17 100%) !important;
+  font-size: 1.1rem !important;
+  font-weight: 900 !important;
+  color: #fff !important;
+  cursor: pointer !important;
+  border: none !important;
+  box-shadow: 0 8px 20px rgba(200,75,23,0.3) !important;
+}
+.pay-btn:disabled { opacity: 0.5 !important; }
