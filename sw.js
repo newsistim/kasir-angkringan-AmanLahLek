@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    AMANLAHLEK UNIFIED SERVICE WORKER (PWA CACHE + FIREBASE PUSH NOTIFICATIONS)
    Support Android Chrome/Edge & iOS 16.4+ Safari PWA (Add to Home Screen)
    ========================================================================== */
