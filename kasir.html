@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id" data-type="software">
 <head>
   <meta charset="UTF-8">
@@ -11,13 +11,13 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AmanLahLek Coffee Angkringan">
   <meta property="og:locale" content="id_ID">
-  <meta property="og:title" content="Kasir Angkringan AmanLahLek — POS System">
+  <meta property="og:title" content="Kasir Angkringan AmanLahLek â€” POS System">
   <meta property="og:description" content="Sistem Kasir POS, manajemen antrean, dan Pisah Bayar Angkringan AmanLahLek.">
   <meta property="og:url" content="https://newsistim.github.io/kasir-angkringan-AmanLahLek/kasir.html">
   <meta property="og:image" content="https://newsistim.github.io/kasir-angkringan-AmanLahLek/logo.jpg">
   <meta property="og:image:alt" content="Logo AmanLahLek Coffee Angkringan">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Kasir Angkringan AmanLahLek — POS System">
+  <meta name="twitter:title" content="Kasir Angkringan AmanLahLek â€” POS System">
   <meta name="twitter:description" content="Sistem Kasir POS, manajemen antrean, dan Pisah Bayar Angkringan AmanLahLek.">
   <meta name="twitter:image" content="https://newsistim.github.io/kasir-angkringan-AmanLahLek/logo.jpg">
   <meta name="mobile-web-app-capable" content="yes">
@@ -25,7 +25,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Kasir AmanLahLek">
   <meta name="format-detection" content="telephone=no">
-  <title>Kasir Angkringan AmanLahLek — POS System</title>
+  <title>Kasir Angkringan AmanLahLek â€” POS System</title>
   <link rel="manifest" href="./manifest-kasir.json">
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -35,7 +35,7 @@
 
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/kasir.css">
-  <link rel="stylesheet" href="assets/menu-polish.css?v=3.8">
+  <link rel="stylesheet" href="assets/menu-polish.css?v=3.9">
 </head>
 <body>
 <a href="#pos-section" class="taste-skip-link">Langsung ke kasir POS</a>
@@ -66,7 +66,7 @@
     </div>
     <button id="login-btn" class="pay-btn" onclick="prosesLogin()">Masuk ke Kasir</button>
     <p id="login-error"></p>
-    <div class="back-link-wrap"><button type="button" class="back-link-btn" onclick="kembaliKeMenuPelanggan()">← Kembali ke Menu Pelanggan</button></div>
+    <div class="back-link-wrap"><button type="button" class="back-link-btn" onclick="kembaliKeMenuPelanggan()">â† Kembali ke Menu Pelanggan</button></div>
   </div>
 </div>
 
@@ -76,19 +76,19 @@
   <div class="split-modal-card">
     <div class="split-modal-head">
       <div>
-        <h3>✂️ Pisah Bayar (Split Bill)</h3>
-        <div id="split-modal-sub" class="split-modal-sub">Meja • Atas Nama</div>
+        <h3>âœ‚ï¸ Pisah Bayar (Split Bill)</h3>
+        <div id="split-modal-sub" class="split-modal-sub">Meja â€¢ Atas Nama</div>
       </div>
-      <button type="button" class="close-modal-btn" onclick="tutupModalSplitBill()">✕</button>
+      <button type="button" class="close-modal-btn" onclick="tutupModalSplitBill()">âœ•</button>
     </div>
 
     <div class="split-mode-tabs">
-      <button type="button" id="split-tab-item" class="split-mode-tab active" onclick="gantiModeSplit('item')">🧾 Pilih Per Item</button>
-      <button type="button" id="split-tab-equal" class="split-mode-tab" onclick="gantiModeSplit('equal')">➗ Bagi Rata</button>
+      <button type="button" id="split-tab-item" class="split-mode-tab active" onclick="gantiModeSplit('item')">ðŸ§¾ Pilih Per Item</button>
+      <button type="button" id="split-tab-equal" class="split-mode-tab" onclick="gantiModeSplit('equal')">âž— Bagi Rata</button>
     </div>
 
     <div class="split-field-row">
-      <label for="split-buyer-name">👤 Nama Pembayar Bagian Ini (Opsional)</label>
+      <label for="split-buyer-name">ðŸ‘¤ Nama Pembayar Bagian Ini (Opsional)</label>
       <input type="text" id="split-buyer-name" placeholder="Contoh: Budi (Split 1)...">
     </div>
 
@@ -107,13 +107,13 @@
     <!-- Mode 2: Bagi Rata -->
     <div id="split-mode-equal-wrap" style="display:none;">
       <div class="split-field-row">
-        <label>➗ Bagi Tagihan Meja Jadi Berapa Orang?</label>
+        <label>âž— Bagi Tagihan Meja Jadi Berapa Orang?</label>
         <div class="split-equal-pills">
-          <button type="button" class="split-equal-pill active" data-div="2" onclick="setBagiRataSplit(2)">÷ 2</button>
-          <button type="button" class="split-equal-pill" data-div="3" onclick="setBagiRataSplit(3)">÷ 3</button>
-          <button type="button" class="split-equal-pill" data-div="4" onclick="setBagiRataSplit(4)">÷ 4</button>
-          <button type="button" class="split-equal-pill" data-div="5" onclick="setBagiRataSplit(5)">÷ 5</button>
-          <button type="button" class="split-equal-pill" data-div="6" onclick="setBagiRataSplit(6)">÷ 6</button>
+          <button type="button" class="split-equal-pill active" data-div="2" onclick="setBagiRataSplit(2)">Ã· 2</button>
+          <button type="button" class="split-equal-pill" data-div="3" onclick="setBagiRataSplit(3)">Ã· 3</button>
+          <button type="button" class="split-equal-pill" data-div="4" onclick="setBagiRataSplit(4)">Ã· 4</button>
+          <button type="button" class="split-equal-pill" data-div="5" onclick="setBagiRataSplit(5)">Ã· 5</button>
+          <button type="button" class="split-equal-pill" data-div="6" onclick="setBagiRataSplit(6)">Ã· 6</button>
         </div>
         <div id="split-equal-info" style="font-size:0.78rem; color:#5C4D3C; font-weight:600; background:#FAF5EC; border:1px solid #E6D9C3; border-radius:10px; padding:9px 11px;"></div>
       </div>
@@ -131,7 +131,7 @@
     </div>
 
     <div class="split-field-row" style="margin-bottom:8px;">
-      <label>💳 Metode Pembayaran Orang Ini</label>
+      <label>ðŸ’³ Metode Pembayaran Orang Ini</label>
       <div class="split-pay-methods">
         <button type="button" class="split-pay-pill active" data-smethod="Tunai" onclick="pilihMetodeSplit('Tunai')"><svg class="ui-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;margin-right:5px;"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>Tunai</button>
         <button type="button" class="split-pay-pill" data-smethod="QRIS" onclick="pilihMetodeSplit('QRIS')"><svg class="ui-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;margin-right:5px;"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M20 20h.01M14 20h3"/></svg>QRIS</button>
@@ -157,7 +157,7 @@
       </div>
     </div>
 
-    <button type="button" id="split-confirm-btn" onclick="prosesKonfirmasiSplitBill()" disabled>✓ Bayar Bagian Ini</button>
+    <button type="button" id="split-confirm-btn" onclick="prosesKonfirmasiSplitBill()" disabled>âœ“ Bayar Bagian Ini</button>
   </div>
 </div>
 
@@ -165,8 +165,8 @@
 <div id="proof-viewer-modal" class="modal-backdrop">
   <div class="stock-modal-card" style="text-align:center;">
     <div class="modal-header-row">
-      <h3>🖼️ Bukti Pembayaran Pelanggan</h3>
-      <button type="button" class="close-modal-btn" onclick="tutupModalBukti()">✕</button>
+      <h3>ðŸ–¼ï¸ Bukti Pembayaran Pelanggan</h3>
+      <button type="button" class="close-modal-btn" onclick="tutupModalBukti()">âœ•</button>
     </div>
     <div id="proof-viewer-meta" style="font-size:0.82rem; color:var(--espresso-700); font-weight:700; margin-bottom:10px;"></div>
     <img id="proof-viewer-img" src="" alt="Bukti Transfer" style="width:100%; max-height:65vh; object-fit:contain; border-radius:12px; border:1px solid var(--espresso-200); background:#fff;">
@@ -177,7 +177,7 @@
 <!-- Modal Struk -->
 <div id="receipt-modal" class="modal-backdrop">
   <div class="receipt-card">
-    <div id="receipt-icon" class="receipt-badge">✓</div>
+    <div id="receipt-icon" class="receipt-badge">âœ“</div>
     <h3 id="receipt-title">Transaksi Berhasil!</h3>
     <div id="receipt-subtitle" style="font-size:0.82rem; color:var(--espresso-600);">Tersimpan ke Google Spreadsheet</div>
     <div id="receipt-body" class="receipt-details"></div>
@@ -199,8 +199,8 @@
 <div id="edit-order-modal" class="modal-backdrop">
   <div class="edit-modal-card">
     <div class="modal-header-row">
-      <h3 style="margin:0;">✏️ Edit Pesanan</h3>
-      <button type="button" class="close-modal-btn" onclick="tutupModalEditPesanan()">✕</button>
+      <h3 style="margin:0;">âœï¸ Edit Pesanan</h3>
+      <button type="button" class="close-modal-btn" onclick="tutupModalEditPesanan()">âœ•</button>
     </div>
 
     <div id="edit-order-meta-banner" class="edit-meta-banner">
@@ -210,11 +210,11 @@
 
     <div class="edit-form-grid">
       <div>
-        <label class="field-label" for="edit-order-name">👤 Atas Nama Pemesan *</label>
+        <label class="field-label" for="edit-order-name">ðŸ‘¤ Atas Nama Pemesan *</label>
         <input type="text" id="edit-order-name" placeholder="Nama pelanggan...">
       </div>
       <div>
-        <label class="field-label" for="edit-order-table">🪑 Nomor Meja / Bungkus *</label>
+        <label class="field-label" for="edit-order-table">ðŸª‘ Nomor Meja / Bungkus *</label>
         <input type="text" id="edit-order-table" placeholder="Misal: 3 atau Bungkus..." oninput="sinkronChipMejaEdit()">
       </div>
     </div>
@@ -229,7 +229,7 @@
       <button type="button" class="table-chip edit-table-chip" data-emeja="Bungkus" onclick="pilihMejaEdit('Bungkus')"><svg class="ui-svg" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;margin-right:5px;"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Bungkus</button>
     </div>
 
-    <label class="field-label">🍽️ Daftar Menu Pesanan (Ubah Qty / Suhu / Hapus):</label>
+    <label class="field-label">ðŸ½ï¸ Daftar Menu Pesanan (Ubah Qty / Suhu / Hapus):</label>
     <div id="edit-temp-shortcut" class="temp-shortcut-bar">
       <span class="temp-shortcut-label"><svg class="ui-svg" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;margin-right:4px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Semua Minuman:</span>
       <div class="temp-shortcut-btns">
@@ -240,8 +240,8 @@
     <div id="edit-order-items-list" class="edit-items-list"></div>
 
     <div class="edit-add-menu-box">
-      <label class="field-label" for="edit-add-menu-select" style="margin-bottom:4px;">➕ Tambah Menu Baru ke Pesanan Ini:</label>
-      <input type="text" id="edit-filter-menu-input" placeholder="🔍 Ketik untuk cari menu yang ingin ditambah..." oninput="isiDropdownTambahMenuEdit()" style="margin-bottom:6px; padding:8px 10px; font-size:0.84rem;">
+      <label class="field-label" for="edit-add-menu-select" style="margin-bottom:4px;">âž• Tambah Menu Baru ke Pesanan Ini:</label>
+      <input type="text" id="edit-filter-menu-input" placeholder="ðŸ” Ketik untuk cari menu yang ingin ditambah..." oninput="isiDropdownTambahMenuEdit()" style="margin-bottom:6px; padding:8px 10px; font-size:0.84rem;">
       <div class="edit-add-row">
         <select id="edit-add-menu-select"></select>
         <button type="button" class="edit-add-btn" onclick="tambahMenuKeEditPesanan()">+ Tambah</button>
@@ -254,10 +254,10 @@
         <strong id="edit-subtotal-label">Rp 0</strong>
       </div>
       <div id="edit-voucher-row" class="edit-summary-row" style="display:none; color:var(--success-text); font-weight:700;">
-        <span id="edit-voucher-label">🎟️ Diskon Voucher</span>
+        <span id="edit-voucher-label">ðŸŽŸï¸ Diskon Voucher</span>
         <div>
           <span id="edit-discount-label">-Rp 0</span>
-          <button type="button" onclick="hapusVoucherDiEdit()" style="background:none; border:none; color:var(--danger-text); font-weight:800; cursor:pointer; margin-left:6px; font-size:0.75rem;">✕ Hapus</button>
+          <button type="button" onclick="hapusVoucherDiEdit()" style="background:none; border:none; color:var(--danger-text); font-weight:800; cursor:pointer; margin-left:6px; font-size:0.75rem;">âœ• Hapus</button>
         </div>
       </div>
       <div class="edit-summary-row total">
@@ -266,23 +266,23 @@
       </div>
     </div>
 
-    <label class="field-label">💳 Metode Pembayaran:</label>
+    <label class="field-label">ðŸ’³ Metode Pembayaran:</label>
     <div class="payment-pills">
       <button type="button" class="pay-method-pill edit-method-pill active" data-emethod="Tunai" onclick="pilihMetodeEdit('Tunai')"><svg class="ui-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;margin-right:5px;"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>Tunai</button>
       <button type="button" class="pay-method-pill edit-method-pill" data-emethod="QRIS" onclick="pilihMetodeEdit('QRIS')"><svg class="ui-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;margin-right:5px;"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M20 20h.01M14 20h3"/></svg>QRIS</button>
       <button type="button" class="pay-method-pill edit-method-pill" data-emethod="Transfer" onclick="pilihMetodeEdit('Transfer')"><svg class="ui-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;margin-right:5px;"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"/></svg>Bank JAGO</button>
     </div>
 
-    <label class="field-label">📌 Status Pembayaran:</label>
+    <label class="field-label">ðŸ“Œ Status Pembayaran:</label>
     <div class="pay-status-pills-3">
       <button type="button" class="pay-status-pill edit-paid-pill paid" data-epaid="Sudah Dibayar" onclick="pilihStatusBayarEdit('Sudah Dibayar')"><svg class="ui-svg" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;margin-right:5px;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Sudah Dibayar</button>
-      <button type="button" class="pay-status-pill edit-paid-pill" data-epaid="Menunggu Cek Kasir" onclick="pilihStatusBayarEdit('Menunggu Cek Kasir')">🔎 Cek Bukti</button>
+      <button type="button" class="pay-status-pill edit-paid-pill" data-epaid="Menunggu Cek Kasir" onclick="pilihStatusBayarEdit('Menunggu Cek Kasir')">ðŸ”Ž Cek Bukti</button>
       <button type="button" class="pay-status-pill edit-paid-pill unpaid" data-epaid="Belum Dibayar" onclick="pilihStatusBayarEdit('Belum Dibayar')"><svg class="ui-svg" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;margin-right:5px;"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Belum Dibayar</button>
     </div>
 
     <div class="edit-footer-btns">
       <button type="button" class="reset-stock-btn" onclick="tutupModalEditPesanan()">Batal</button>
-      <button type="button" id="save-edit-order-btn" class="pay-btn" style="margin-top:0;" onclick="simpanPerubahanEditPesanan()">💾 Simpan Perubahan</button>
+      <button type="button" id="save-edit-order-btn" class="pay-btn" style="margin-top:0;" onclick="simpanPerubahanEditPesanan()">ðŸ’¾ Simpan Perubahan</button>
     </div>
   </div>
 </div>
@@ -291,18 +291,18 @@
 <div id="review-order-modal" class="modal-backdrop">
   <div class="stock-modal-card">
     <div class="modal-header-row">
-      <h3>🔍 Tinjau &amp; Konfirmasi Pembayaran</h3>
-      <button type="button" class="close-modal-btn" onclick="tutupModalTinjau()">✕</button>
+      <h3>ðŸ” Tinjau &amp; Konfirmasi Pembayaran</h3>
+      <button type="button" class="close-modal-btn" onclick="tutupModalTinjau()">âœ•</button>
     </div>
     <div id="review-order-summary" class="receipt-details" style="margin-top:0; margin-bottom:10px;"></div>
     <div style="text-align:right; margin-bottom:12px;">
-      <button type="button" class="btn-order-edit" onclick="bukaEditDariModalTinjau()">✏️ Edit Item / Meja Pesanan Ini</button>
+      <button type="button" class="btn-order-edit" onclick="bukaEditDariModalTinjau()">âœï¸ Edit Item / Meja Pesanan Ini</button>
     </div>
 
     <label class="field-label">Verifikasi Pembayaran (Cek Mutasi / Uang Masuk):</label>
     <div class="pay-status-pills">
-      <button type="button" class="pay-status-pill paid active" data-rpaid="Sudah Dibayar" onclick="pilihStatusBayarTinjau('Sudah Dibayar')">✅ Uang Masuk (Lunas)</button>
-      <button type="button" class="pay-status-pill unpaid" data-rpaid="Belum Dibayar" onclick="pilihStatusBayarTinjau('Belum Dibayar')">⏳ Belum Masuk / Cek</button>
+      <button type="button" class="pay-status-pill paid active" data-rpaid="Sudah Dibayar" onclick="pilihStatusBayarTinjau('Sudah Dibayar')">âœ… Uang Masuk (Lunas)</button>
+      <button type="button" class="pay-status-pill unpaid" data-rpaid="Belum Dibayar" onclick="pilihStatusBayarTinjau('Belum Dibayar')">â³ Belum Masuk / Cek</button>
     </div>
 
     <label class="field-label" for="review-payment-method">Metode Pembayaran (QRIS / Bank JAGO / Tunai):</label>
@@ -362,14 +362,14 @@
       <div id="review-proof-preview" class="kasir-proof-preview">
         <img id="review-proof-img" alt="Preview Bukti Transfer">
         <div class="kasir-proof-meta">
-          <span>✓ Foto bukti siap dilampirkan</span>
-          <button type="button" class="proof-clear-btn" onclick="hapusBuktiKasir('review')">✕ Hapus</button>
+          <span>âœ“ Foto bukti siap dilampirkan</span>
+          <button type="button" class="proof-clear-btn" onclick="hapusBuktiKasir('review')">âœ• Hapus</button>
         </div>
       </div>
     </div>
 
     <button type="button" id="confirm-review-btn" class="pay-btn" onclick="konfirmasiPesananKeProses()" disabled>
-      ✓ Konfirmasi &amp; Masuk Sedang Diproses
+      âœ“ Konfirmasi &amp; Masuk Sedang Diproses
     </button>
   </div>
 </div>
@@ -377,11 +377,11 @@
 <!-- Modal Stok Habis -->
 <div id="stock-modal" class="modal-backdrop">
   <div class="stock-modal-card">
-    <div class="modal-header-row"><h3>📦 Atur / Uji Stok Habis Menu</h3><button type="button" class="close-modal-btn" onclick="tutupModalStok()">✕</button></div>
+    <div class="modal-header-row"><h3>ðŸ“¦ Atur / Uji Stok Habis Menu</h3><button type="button" class="close-modal-btn" onclick="tutupModalStok()">âœ•</button></div>
     <input type="text" id="search-stock-modal" placeholder="Cari nama menu untuk atur stok..." oninput="renderDaftarPengaturanStok()">
     <div id="stock-list-container" class="stock-list-scroll"></div>
     <div class="stock-modal-footer">
-      <button type="button" class="reset-stock-btn" onclick="resetSemuaStokTersedia()">↺ Aktifkan Semua Stok</button>
+      <button type="button" class="reset-stock-btn" onclick="resetSemuaStokTersedia()">â†º Aktifkan Semua Stok</button>
       <button type="button" class="pay-btn" style="margin-top:0; width:auto; padding:10px 22px;" onclick="tutupModalStok()">Selesai</button>
     </div>
   </div>
@@ -390,10 +390,10 @@
 <!-- Modal Kelola Board Game -->
 <div id="boardgame-modal" class="modal-backdrop">
   <div class="stock-modal-card">
-    <div class="modal-header-row"><h3>🎲 Kelola Daftar Board Game</h3><button type="button" class="close-modal-btn" onclick="tutupModalBoardGame()">✕</button></div>
+    <div class="modal-header-row"><h3>ðŸŽ² Kelola Daftar Board Game</h3><button type="button" class="close-modal-btn" onclick="tutupModalBoardGame()">âœ•</button></div>
     <p style="margin:0 0 10px; font-size:0.8rem; color:var(--espresso-600);">Tambah permainan board game dan ubah status <strong>Tersedia</strong> / <strong>Sedang Dipakai</strong> agar langsung tampil di halaman pelanggan.</p>
     <div class="bg-add-form">
-      <div style="font-size:0.78rem; font-weight:800; color:var(--espresso-800);">➕ Tambah Board Game Baru</div>
+      <div style="font-size:0.78rem; font-weight:800; color:var(--espresso-800);">âž• Tambah Board Game Baru</div>
       <div class="bg-add-grid">
         <input type="text" id="bg-new-name" placeholder="Nama game (misal: Uno, Catur) *">
         <input type="text" id="bg-new-players" placeholder="Pemain (misal: 2-6 Orang)">
@@ -404,7 +404,7 @@
     <input type="text" id="search-boardgame-modal" placeholder="Cari nama board game..." oninput="renderDaftarBoardGameKasir()">
     <div id="boardgame-list-container" class="stock-list-scroll"></div>
     <div class="stock-modal-footer">
-      <button type="button" class="reset-stock-btn" onclick="resetSemuaBoardGameKasir()">↺ Semua Tersedia</button>
+      <button type="button" class="reset-stock-btn" onclick="resetSemuaBoardGameKasir()">â†º Semua Tersedia</button>
       <button type="button" class="pay-btn" style="margin-top:0; width:auto; padding:10px 22px;" onclick="tutupModalBoardGame()">Selesai</button>
     </div>
   </div>
@@ -413,12 +413,12 @@
 <!-- Modal Menu Best Seller -->
 <div id="bestseller-modal" class="modal-backdrop">
   <div class="stock-modal-card">
-    <div class="modal-header-row"><h3>⭐ Atur Menu Best Seller</h3><button type="button" class="close-modal-btn" onclick="tutupModalBestSeller()">✕</button></div>
+    <div class="modal-header-row"><h3>â­ Atur Menu Best Seller</h3><button type="button" class="close-modal-btn" onclick="tutupModalBestSeller()">âœ•</button></div>
     <p style="margin:0 0 10px; font-size:0.8rem; color:var(--espresso-600);">Menu yang ditandai <strong>Best Seller</strong> akan tampil di bagian paling atas halaman menu pelanggan.</p>
     <input type="text" id="search-bestseller-modal" placeholder="Cari nama menu..." oninput="renderDaftarBestSeller()">
     <div id="bestseller-list-container" class="stock-list-scroll"></div>
     <div class="stock-modal-footer">
-      <button type="button" class="reset-stock-btn" onclick="resetSemuaBestSeller()">↺ Hapus Semua Best Seller</button>
+      <button type="button" class="reset-stock-btn" onclick="resetSemuaBestSeller()">â†º Hapus Semua Best Seller</button>
       <button type="button" class="pay-btn" style="margin-top:0; width:auto; padding:10px 22px;" onclick="tutupModalBestSeller()">Selesai</button>
     </div>
   </div>
@@ -433,7 +433,7 @@
     // Fungsi tampilkan toast hint
     function tampilkanHintSearch() {
       if (!searchInput.value) {
-        tampilkanToast('💡 Ketik nama minuman (contoh: kopi, teh, nasi) untuk mencari');
+        tampilkanToast('ðŸ’¡ Ketik nama minuman (contoh: kopi, teh, nasi) untuk mencari');
       }
     }
     
@@ -458,15 +458,15 @@
 <!-- Panduan Penggunaan Search (akan tampil sebagai toast) -->
 <div id="search-hint-toast" class="toast-notice" style="display: none; top: 80px; z-index: 100; min-width: 280px;">
   <div style="padding: 10px 14px; font-size: 0.82rem; color: var(--espresso-600);">
-    💡 <strong>Cara Mencari:</strong> Ketik nama minuman/minuman: <em>kopi, teh, nasi</em><br>
-    Tekan <span style="color: var(--accent-primary);">✕</span> untuk bersihkan pencarian. Hasil akan muncul otomatis.
+    ðŸ’¡ <strong>Cara Mencari:</strong> Ketik nama minuman/minuman: <em>kopi, teh, nasi</em><br>
+    Tekan <span style="color: var(--accent-primary);">âœ•</span> untuk bersihkan pencarian. Hasil akan muncul otomatis.
   </div>
 </div>
 
 <!-- Modal Konfirmasi Peringatan (Hapus Pesanan & Habiskan Stok) -->
 <div id="confirm-action-modal" class="modal-backdrop confirm-modal-backdrop">
   <div class="confirm-modal-card">
-    <div id="confirm-action-icon" class="confirm-icon-circle">⚠️</div>
+    <div id="confirm-action-icon" class="confirm-icon-circle">âš ï¸</div>
     <h3 id="confirm-action-title" style="margin:0 0 6px; font-family:'EB Garamond',Georgia,serif; font-size:1.2rem; color:var(--espresso-900);">Konfirmasi Tindakan</h3>
     <p id="confirm-action-msg" style="margin:0; font-size:0.86rem; color:var(--espresso-600); line-height:1.45;"></p>
     <div id="confirm-action-detail" class="confirm-detail-box" style="display:none;"></div>
@@ -482,13 +482,13 @@
 <!-- Modal PopUp Notifikasi Pesanan Baru Masuk -->
 <div id="new-order-popup-modal" class="modal-backdrop new-order-backdrop">
   <div class="new-order-card">
-    <div class="new-order-bell">🔔</div>
+    <div class="new-order-bell">ðŸ””</div>
     <h3 id="new-order-popup-title" style="margin:0 0 4px; font-family:'EB Garamond',Georgia,serif; font-size:1.25rem; color:var(--espresso-900);">Pesanan Baru Masuk!</h3>
     <p id="new-order-popup-sub" style="margin:0; font-size:0.84rem; color:var(--espresso-600); line-height:1.4;">Pelanggan baru saja mengirim pesanan ke kasir.</p>
     <div id="new-order-popup-list" class="new-order-list"></div>
     <div class="new-order-actions">
       <button type="button" class="btn-new-order-later" onclick="tutupPopupPesananBaru()">Nanti Saja</button>
-      <button type="button" class="btn-new-order-open" onclick="bukaPesananBaruDariPopup()">🔍 Tinjau &amp; Konfirmasi</button>
+      <button type="button" class="btn-new-order-open" onclick="bukaPesananBaruDariPopup()">ðŸ” Tinjau &amp; Konfirmasi</button>
     </div>
   </div>
 </div>
@@ -531,11 +531,11 @@
   <div class="klc-modal-card">
     <div class="klc-top-bar">
       <div class="klc-top-title">
-        <span>💬 Live Chat Pelanggan</span>
+        <span>ðŸ’¬ Live Chat Pelanggan</span>
       </div>
       <div class="klc-top-actions">
-        <button type="button" class="klc-refresh-btn" onclick="sinkronChatDariServer()">↻ Segarkan</button>
-        <button type="button" class="close-modal-btn" onclick="tutupModalLiveChat()">✕</button>
+        <button type="button" class="klc-refresh-btn" onclick="sinkronChatDariServer()">â†» Segarkan</button>
+        <button type="button" class="close-modal-btn" onclick="tutupModalLiveChat()">âœ•</button>
       </div>
     </div>
     <div id="klc-body" class="klc-body">
@@ -548,22 +548,22 @@
       <div class="klc-thread-pane">
         <div id="klc-thread-head" class="klc-thread-head" style="display:none;">
           <div style="display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;gap:8px;">
-            <button type="button" class="klc-back-btn" onclick="kembaliKeDaftarChat()">← Daftar</button>
+            <button type="button" class="klc-back-btn" onclick="kembaliKeDaftarChat()">â† Daftar</button>
             <div>
               <div id="klc-active-name" style="font-size:0.9rem;font-weight:800;color:#2b1810;">Pelanggan</div>
               <div id="klc-active-meja" style="font-size:0.74rem;color:#6d4c41;">Meja -</div>
             </div>
           </div>
-          <button type="button" id="klc-del-session-btn" class="klc-del-btn" style="display:none;" onclick="konfirmasiHapusSesiChat()">🗑️ Hapus Sesi</button>
+          <button type="button" id="klc-del-session-btn" class="klc-del-btn" style="display:none;" onclick="konfirmasiHapusSesiChat()">ðŸ—‘ï¸ Hapus Sesi</button>
         </div>
         <div id="klc-messages" class="klc-messages">
           <div class="klc-empty">Pilih percakapan pelanggan di sebelah kiri untuk membalas.</div>
         </div>
         <div id="klc-quick-bar" class="klc-quick-bar" style="display:none;">
-          <button type="button" class="klc-quick-chip" onclick="kirimCepatBalasanKasir('Siap Kak, pesanan sedang kami proses ya ☕')">Sedang diproses</button>
+          <button type="button" class="klc-quick-chip" onclick="kirimCepatBalasanKasir('Siap Kak, pesanan sedang kami proses ya â˜•')">Sedang diproses</button>
           <button type="button" class="klc-quick-chip" onclick="kirimCepatBalasanKasir('Menu tersebut masih ready Kak, silakan dipesan!')">Menu ready</button>
           <button type="button" class="klc-quick-chip" onclick="kirimCepatBalasanKasir('Baik Kak, tim kami segera menuju meja Anda.')">Segera ke meja</button>
-          <button type="button" class="klc-quick-chip" onclick="kirimCepatBalasanKasir('Terima kasih banyak Kak! 🙏')">Terima kasih</button>
+          <button type="button" class="klc-quick-chip" onclick="kirimCepatBalasanKasir('Terima kasih banyak Kak! ðŸ™')">Terima kasih</button>
         </div>
         <div id="klc-input-bar" class="klc-input-bar" style="display:none;">
           <input type="text" id="klc-reply-input" placeholder="Ketik balasan untuk pelanggan..." onkeydown="if(event.keyCode===13){kirimBalasanKasir();}">
@@ -577,8 +577,8 @@
 <div id="pos-section" class="container">
   <div class="menu-section">
     <div id="active-queue-banner" class="active-queue-bar">
-      <div class="queue-bar-left"><span id="active-queue-text">🔔 Ada pesanan menunggu ditinjau</span></div>
-      <button type="button" class="queue-jump-btn" onclick="scrollKeBagian('riwayat')">Tinjau &amp; Proses Pesanan ↓</button>
+      <div class="queue-bar-left"><span id="active-queue-text">ðŸ”” Ada pesanan menunggu ditinjau</span></div>
+      <button type="button" class="queue-jump-btn" onclick="scrollKeBagian('riwayat')">Tinjau &amp; Proses Pesanan â†“</button>
     </div>
 
     <div class="menu-toolbar">
@@ -586,8 +586,8 @@
         <span class="search-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.8"/><path d="M16.1 16.1L20.5 20.5"/><path d="M8.5 8.8c.7-.8 1.6-1.2 2.6-1.2" opacity="0.55"/></svg></span>
         <input type="text" 
   id="search-menu" 
-  placeholder="⌘ Cari menu..."
-  title="Ketik nama minuman/minuman: kopi, teh, nasi, dll. Tekan ✕ untuk bersihkan"
+  placeholder="âŒ˜ Cari menu..."
+  title="Ketik nama minuman/minuman: kopi, teh, nasi, dll. Tekan âœ• untuk bersihkan"
   oninput="filterCariMenu()"
   autocomplete="off">
         <button type="button" id="clear-search" class="clear-search-btn" onclick="resetPencarian()" aria-label="Hapus pencarian"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
@@ -601,9 +601,9 @@
           <button class="cat-btn" onclick="pilihKategori('Makanan Ringan', this)"><svg class="cat-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h20"/><path d="M4 18a8 8 0 0 1 16 0"/><path d="M12 6v4"/><path d="M10 6h4"/></svg><span>Makanan Ringan</span></button>
         </div>
         <div class="toolbar-actions-group">
-          <button type="button" class="toolbar-best-btn" onclick="bukaModalBestSeller()"><span class="tb-icon" aria-hidden="true"><svg class="ui-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span class="tb-label">Atur Best Seller</span><span class="tb-chev" aria-hidden="true">›</span></button>
-          <button type="button" class="toolbar-stock-btn" onclick="bukaModalStok()"><span class="tb-icon" aria-hidden="true"><svg class="ui-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></span><span class="tb-label">Atur Stok Habis</span><span class="tb-chev" aria-hidden="true">›</span></button>
-          <button type="button" class="toolbar-boardgame-btn" onclick="bukaModalBoardGame()"><span class="tb-icon" aria-hidden="true"><svg class="ui-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></span><span class="tb-label">Atur Board Game</span><span class="tb-chev" aria-hidden="true">›</span></button>
+          <button type="button" class="toolbar-best-btn" onclick="bukaModalBestSeller()"><span class="tb-icon" aria-hidden="true"><svg class="ui-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span class="tb-label">Atur Best Seller</span><span class="tb-chev" aria-hidden="true">â€º</span></button>
+          <button type="button" class="toolbar-stock-btn" onclick="bukaModalStok()"><span class="tb-icon" aria-hidden="true"><svg class="ui-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></span><span class="tb-label">Atur Stok Habis</span><span class="tb-chev" aria-hidden="true">â€º</span></button>
+          <button type="button" class="toolbar-boardgame-btn" onclick="bukaModalBoardGame()"><span class="tb-icon" aria-hidden="true"><svg class="ui-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></span><span class="tb-label">Atur Board Game</span><span class="tb-chev" aria-hidden="true">â€º</span></button>
         </div>
       </div>
     </div>
@@ -620,7 +620,7 @@
     <div class="table-box">
       <div class="table-box-header"><label class="field-label" for="cust-name-kasir" style="margin-bottom:0;"><svg class="ui-svg" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;margin-right:5px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Atas Nama &amp; Nomor Meja <span style="color:var(--danger-text);">* (Wajib)</span>:</label><span id="table-preview-pill" class="table-badge-preview">Belum lengkap</span></div>
       <input type="text" id="cust-name-kasir" placeholder="Masukkan atas nama pemesan (wajib) *..." style="margin-bottom:8px;" oninput="sinkronInputMeja()">
-      <input type="text" id="table-number" placeholder="Ketik angka meja (1–6 atau Bungkus) *..." oninput="sinkronInputMeja()">
+      <input type="text" id="table-number" placeholder="Ketik angka meja (1â€“6 atau Bungkus) *..." oninput="sinkronInputMeja()">
       <div class="quick-table-grid">
         <button type="button" class="table-chip pos-table-chip" data-meja="1" onclick="pilihMejaCepat('1')">Meja 1</button>
         <button type="button" class="table-chip pos-table-chip" data-meja="2" onclick="pilihMejaCepat('2')">Meja 2</button>
@@ -633,10 +633,10 @@
     </div>
 
     <div id="cart-temp-shortcut" class="temp-shortcut-bar">
-      <span class="temp-shortcut-label">⚡ Semua Minuman:</span>
+      <span class="temp-shortcut-label">âš¡ Semua Minuman:</span>
       <div class="temp-shortcut-btns">
-        <button type="button" id="cart-all-hot-btn" class="temp-shortcut-btn hot" onclick="aturSemuaSuhuKeranjang('HOT')">🔥 Semua HOT</button>
-        <button type="button" id="cart-all-ice-btn" class="temp-shortcut-btn ice" onclick="aturSemuaSuhuKeranjang('ICE')">🧊 Semua ICE</button>
+        <button type="button" id="cart-all-hot-btn" class="temp-shortcut-btn hot" onclick="aturSemuaSuhuKeranjang('HOT')">ðŸ”¥ Semua HOT</button>
+        <button type="button" id="cart-all-ice-btn" class="temp-shortcut-btn ice" onclick="aturSemuaSuhuKeranjang('ICE')">ðŸ§Š Semua ICE</button>
       </div>
     </div>
 
@@ -650,8 +650,8 @@
       </div>
       <button type="button" id="apply-voucher-btn" class="voucher-apply-btn" onclick="cekVoucherKasir()">Cek &amp; Pakai Voucher</button>
       <div id="voucher-applied-pill" class="voucher-applied-pill">
-        <span id="voucher-applied-text">✓ Voucher aktif</span>
-        <button type="button" onclick="hapusVoucherKasir()" style="background:none; border:none; color:var(--danger-text); font-weight:800; cursor:pointer;">✕ Hapus</button>
+        <span id="voucher-applied-text">âœ“ Voucher aktif</span>
+        <button type="button" onclick="hapusVoucherKasir()" style="background:none; border:none; color:var(--danger-text); font-weight:800; cursor:pointer;">âœ• Hapus</button>
       </div>
     </div>
 
@@ -659,8 +659,8 @@
 
     <label class="field-label">Status Pembayaran:</label>
     <div class="pay-status-pills">
-      <button type="button" class="pay-status-pill paid active" data-kpaid="Sudah Dibayar" onclick="pilihStatusBayarKasir('Sudah Dibayar')">✅ Sudah Dibayar</button>
-      <button type="button" class="pay-status-pill unpaid" data-kpaid="Belum Dibayar" onclick="pilihStatusBayarKasir('Belum Dibayar')">⏳ Belum Dibayar</button>
+      <button type="button" class="pay-status-pill paid active" data-kpaid="Sudah Dibayar" onclick="pilihStatusBayarKasir('Sudah Dibayar')">âœ… Sudah Dibayar</button>
+      <button type="button" class="pay-status-pill unpaid" data-kpaid="Belum Dibayar" onclick="pilihStatusBayarKasir('Belum Dibayar')">â³ Belum Dibayar</button>
     </div>
 
     <label class="field-label" for="payment-method">Metode Pembayaran:</label>
@@ -698,7 +698,7 @@
     <div id="kasir-bank-preview" class="qris-bank-preview" style="display:none;">
       <div class="bank-card-mini">
         <div style="font-size:0.75rem; color:var(--espresso-600); font-weight:700;">Tujuan Transfer Bank:</div>
-        <div style="font-size:0.95rem; font-weight:800;">Bank JAGO • <span style="color:var(--accent-primary);">1087 7020 0105</span></div>
+        <div style="font-size:0.95rem; font-weight:800;">Bank JAGO â€¢ <span style="color:var(--accent-primary);">1087 7020 0105</span></div>
         <div style="font-size:0.74rem; color:var(--espresso-700);">a.n. MUHAMMAD ABDUL YAHYA</div>
       </div>
     </div>
@@ -716,8 +716,8 @@
       <div id="kasir-proof-preview" class="kasir-proof-preview">
         <img id="kasir-proof-img" alt="Preview Bukti Transfer">
         <div class="kasir-proof-meta">
-          <span>✓ Foto bukti siap disimpan</span>
-          <button type="button" class="proof-clear-btn" onclick="hapusBuktiKasir('pos')">✕ Hapus</button>
+          <span>âœ“ Foto bukti siap disimpan</span>
+          <button type="button" class="proof-clear-btn" onclick="hapusBuktiKasir('pos')">âœ• Hapus</button>
         </div>
       </div>
     </div>
@@ -735,7 +735,7 @@
         <p style="margin:0; font-size:0.85rem; color:var(--espresso-600);">Pantau dan <strong>Edit Pesanan</strong> dari pelanggan maupun kasir pada tahap <strong>Sedang Ditinjau</strong>, <strong>Sedang Diproses</strong>, atau <strong>Selesai</strong>.</p>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="toolbar-stock-btn" onclick="sinkronPesananDariServer()">↻ Segarkan Antrean</button>
+        <button type="button" class="toolbar-stock-btn" onclick="sinkronPesananDariServer()">â†» Segarkan Antrean</button>
         <button type="button" id="clear-completed-btn" class="clear-done-btn" onclick="hapusPesananSelesai()" style="display:none;"><svg class="ui-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2.5px;margin-right:6px;"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Bersihkan yang Selesai</button>
       </div>
     </div>
@@ -746,7 +746,7 @@
           <span class="ss-dot" aria-hidden="true"></span>
           <div class="ss-main-text">
             <span id="ss-live-title" class="ss-title">Toko BUKA (Sesuai Jadwal)</span>
-            <span id="ss-live-sub" class="ss-sub">Jadwal otomatis: 17:00 – 23:30 WIB</span>
+            <span id="ss-live-sub" class="ss-sub">Jadwal otomatis: 17:00 â€“ 23:30 WIB</span>
           </div>
         </div>
         <button type="button" class="ss-toggle-btn">
@@ -1002,7 +1002,7 @@
       <div class="table-map-head">
         <span class="table-map-title">
           <svg class="ui-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#E5C687" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-          Peta Meja Aktif (Meja 1–6 &amp; Bungkus)
+          Peta Meja Aktif (Meja 1â€“6 &amp; Bungkus)
         </span>
         <button type="button" id="table-map-clear-btn" class="table-map-clear-btn" onclick="pilihFilterPetaMeja('')">Tampilkan Semua Meja</button>
       </div>
@@ -1016,7 +1016,7 @@
         <button type="button" class="status-tab" onclick="filterStatusRiwayat('Sedang Diproses', this)"><svg class="ui-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2.5px;margin-right:6px;"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Diproses (<span id="count-diproses">0</span>)</button>
         <button type="button" class="status-tab" onclick="filterStatusRiwayat('Selesai', this)"><svg class="ui-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2.5px;margin-right:6px;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Selesai (<span id="count-selesai">0</span>)</button>
         <button type="button" class="status-tab" onclick="filterStatusRiwayat('Belum Dibayar', this)"><svg class="ui-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2.5px;margin-right:6px;"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>Belum Dibayar (<span id="count-belum-bayar">0</span>)</button>
-        <button type="button" class="status-tab" onclick="filterStatusRiwayat('Sudah Dibayar', this)">✅ Sudah Dibayar (<span id="count-sudah-bayar">0</span>)</button>
+        <button type="button" class="status-tab" onclick="filterStatusRiwayat('Sudah Dibayar', this)">âœ… Sudah Dibayar (<span id="count-sudah-bayar">0</span>)</button>
       </div>
       <div style="min-width:220px;"><input type="text" id="search-history" placeholder="Cari nama pelanggan, meja, atau menu..." oninput="renderRiwayatPesanan()"></div>
     </div>
@@ -1225,7 +1225,7 @@ function renderDaftarBoardGameKasir() {
   }).length;
   var tersedia = total - dipakai;
   if (strip) {
-    strip.innerHTML = "<span class=\"bg-sum-pill\">Total: " + total + "</span><span class=\"bg-sum-pill ok\">✅ Tersedia: " + tersedia + "</span><span class=\"bg-sum-pill busy\">⏳ Dipakai: " + dipakai + "</span>";
+    strip.innerHTML = "<span class=\"bg-sum-pill\">Total: " + total + "</span><span class=\"bg-sum-pill ok\">âœ… Tersedia: " + tersedia + "</span><span class=\"bg-sum-pill busy\">â³ Dipakai: " + dipakai + "</span>";
   }
   var kw = (document.getElementById("search-boardgame-modal").value || "").trim().toLowerCase();
   var filtered = daftarBoardGame.filter(function (b) {
@@ -1240,12 +1240,12 @@ function renderDaftarBoardGameKasir() {
     var sedangDipakai = String(bg.status || "").toLowerCase().indexOf("pakai") !== -1;
     var row = document.createElement("div");
     row.className = "bg-row-card";
-    var statusBadge = sedangDipakai ? "<span class=\"bg-status-pill dipakai\">⏳ Sedang Dipakai" + (bg.meja ? " • " + bgKasirEscape(bg.meja) : "") + "</span>" : "<span class=\"bg-status-pill tersedia\">✅ Tersedia</span>";
-    var pemainMeta = bg.pemain ? "<small style=\"display:block; color:var(--espresso-600); margin-top:2px;\">👥 " + bgKasirEscape(bg.pemain) + "</small>" : "";
+    var statusBadge = sedangDipakai ? "<span class=\"bg-status-pill dipakai\">â³ Sedang Dipakai" + (bg.meja ? " â€¢ " + bgKasirEscape(bg.meja) : "") + "</span>" : "<span class=\"bg-status-pill tersedia\">âœ… Tersedia</span>";
+    var pemainMeta = bg.pemain ? "<small style=\"display:block; color:var(--espresso-600); margin-top:2px;\">ðŸ‘¥ " + bgKasirEscape(bg.pemain) + "</small>" : "";
     var mejaInputHtml = !sedangDipakai ? "<input type=\"text\" class=\"bg-meja-input\" data-bg-meja=\"" + bgKasirEscape(bg.id) + "\" placeholder=\"Meja (opsional)\">" : "";
     var toggleBtnClass = sedangDipakai ? "stock-switch-btn tersedia" : "stock-switch-btn habis";
-    var toggleBtnLabel = sedangDipakai ? "✅ Tandai Tersedia" : "⏳ Tandai Dipakai";
-    row.innerHTML = "<div class=\"bg-row-top\"><div><strong>🎲 " + bgKasirEscape(bg.nama) + "</strong>" + statusBadge + pemainMeta + "</div><button type=\"button\" class=\"btn-order-delete\" data-bg-del=\"" + bgKasirEscape(bg.id) + "\" title=\"Hapus Board Game\" style=\"padding:5px 8px; font-size:0.75rem;\">🗑️</button></div><div class=\"bg-row-actions\">" + mejaInputHtml + "<button type=\"button\" class=\"" + toggleBtnClass + "\" data-bg-toggle=\"" + bgKasirEscape(bg.id) + "\">" + toggleBtnLabel + "</button></div>";
+    var toggleBtnLabel = sedangDipakai ? "âœ… Tandai Tersedia" : "â³ Tandai Dipakai";
+    row.innerHTML = "<div class=\"bg-row-top\"><div><strong>ðŸŽ² " + bgKasirEscape(bg.nama) + "</strong>" + statusBadge + pemainMeta + "</div><button type=\"button\" class=\"btn-order-delete\" data-bg-del=\"" + bgKasirEscape(bg.id) + "\" title=\"Hapus Board Game\" style=\"padding:5px 8px; font-size:0.75rem;\">ðŸ—‘ï¸</button></div><div class=\"bg-row-actions\">" + mejaInputHtml + "<button type=\"button\" class=\"" + toggleBtnClass + "\" data-bg-toggle=\"" + bgKasirEscape(bg.id) + "\">" + toggleBtnLabel + "</button></div>";
     row.querySelector("[data-bg-toggle]").addEventListener("click", function () {
       var mejaInput = row.querySelector("[data-bg-meja]");
       var mejaVal = mejaInput ? mejaInput.value.trim() : "";
@@ -1265,7 +1265,7 @@ function tambahBoardGameKasir() {
   var nama = nameEl ? nameEl.value.trim() : "";
   var pemain = playersEl ? playersEl.value.trim() : "";
   if (!nama) {
-    tampilkanToast("🎲 Masukkan nama board game terlebih dahulu.");
+    tampilkanToast("ðŸŽ² Masukkan nama board game terlebih dahulu.");
     if (nameEl) nameEl.focus();
     return;
   }
@@ -1273,7 +1273,7 @@ function tambahBoardGameKasir() {
     return String(b.nama || "").trim().toLowerCase() === nama.toLowerCase();
   });
   if (sudahAda) {
-    tampilkanToast("⚠️ Board game \"" + nama + "\" sudah ada di daftar.");
+    tampilkanToast("âš ï¸ Board game \"" + nama + "\" sudah ada di daftar.");
     return;
   }
   var tempId = "BG-" + Date.now();
@@ -1308,10 +1308,10 @@ function tambahBoardGameKasir() {
         perbaruiBadgeBoardGame();
         renderDaftarBoardGameKasir();
       }
-      tampilkanToast("✓ Board game \"" + nama + "\" berhasil ditambahkan!");
+      tampilkanToast("âœ“ Board game \"" + nama + "\" berhasil ditambahkan!");
     }).catch(function () {
       if (btn) btn.disabled = false;
-      tampilkanToast("✓ \"" + nama + "\" ditambahkan (tersimpan lokal).");
+      tampilkanToast("âœ“ \"" + nama + "\" ditambahkan (tersimpan lokal).");
     });
   } catch (e) {
     if (btn) btn.disabled = false;
@@ -1348,7 +1348,7 @@ function toggleStatusBoardGameKasir(id, statusBaru, mejaVal) {
       }
     }).catch(function () {});
   } catch (e) {}
-  tampilkanToast(statusBaru === "Sedang Dipakai" ? "⏳ " + target.nama + " ditandai SEDANG DIPAKAI" + (target.meja ? " (" + target.meja + ")" : "") : "✅ " + target.nama + " kembali TERSEDIA");
+  tampilkanToast(statusBaru === "Sedang Dipakai" ? "â³ " + target.nama + " ditandai SEDANG DIPAKAI" + (target.meja ? " (" + target.meja + ")" : "") : "âœ… " + target.nama + " kembali TERSEDIA");
 }
 function eksekusiHapusBoardGame(target) {
   daftarBoardGame = daftarBoardGame.filter(function (b) {
@@ -1376,7 +1376,7 @@ function eksekusiHapusBoardGame(target) {
       }
     }).catch(function () {});
   } catch (e) {}
-  tampilkanToast("🗑️ Board game \"" + target.nama + "\" dihapus.");
+  tampilkanToast("ðŸ—‘ï¸ Board game \"" + target.nama + "\" dihapus.");
 }
 function hapusBoardGameKasir(id) {
   var target = daftarBoardGame.find(function (b) {
@@ -1384,11 +1384,11 @@ function hapusBoardGameKasir(id) {
   });
   if (!target) return;
   if (!isKepalaAdmin()) {
-    tampilkanToast("🔒 Hanya Kepala Admin yang dapat menghapus Board Game.");
+    tampilkanToast("ðŸ”’ Hanya Kepala Admin yang dapat menghapus Board Game.");
     return;
   }
   bukaModalKonfirmasi({
-    icon: "🎲",
+    icon: "ðŸŽ²",
     variant: "danger",
     title: "Hapus Board Game?",
     msg: "Board game ini akan dihapus dari daftar kasir dan halaman pelanggan.",
@@ -1424,11 +1424,11 @@ function eksekusiResetSemuaBoardGame() {
       }
     }).catch(function () {});
   } catch (e) {}
-  tampilkanToast("✅ Semua board game diubah ke status TERSEDIA.");
+  tampilkanToast("âœ… Semua board game diubah ke status TERSEDIA.");
 }
 function resetSemuaBoardGameKasir() {
   if (!isKepalaAdmin()) {
-    tampilkanToast("🔒 Hanya Kepala Admin yang dapat mereset status Board Game.");
+    tampilkanToast("ðŸ”’ Hanya Kepala Admin yang dapat mereset status Board Game.");
     return;
   }
   var dipakaiCount = daftarBoardGame.filter(function (b) {
@@ -1439,7 +1439,7 @@ function resetSemuaBoardGameKasir() {
     return;
   }
   bukaModalKonfirmasi({
-    icon: "🎲",
+    icon: "ðŸŽ²",
     variant: "warn",
     title: "Tandai Semua Tersedia?",
     msg: "Seluruh board game yang sedang dipakai akan dikembalikan ke status Tersedia.",
@@ -1833,7 +1833,7 @@ function prosesUploadBuktiKasir(event, target) {
         document.getElementById("kasir-proof-preview").style.display = "block";
         document.getElementById("kasir-proof-box").classList.add("has-file");
       }
-      tampilkanToast("✓ Foto bukti transfer berhasil diambil!");
+      tampilkanToast("âœ“ Foto bukti transfer berhasil diambil!");
     };
     img.src = e.target.result;
   };
@@ -1895,7 +1895,7 @@ function simpanBestSellerLokal() {
   } catch (e) {}
 }
 function bersihkanNamaMenu(n) {
-  return String(n || "").replace(/\s*[\(\[]\s*(stok\s*)?(habis|kosong)\s*[\)\]]/gi, "").replace(/\s*[\(\[]\s*best\s*seller\s*[\)\]]/gi, "").replace(/⭐/g, "").trim();
+  return String(n || "").replace(/\s*[\(\[]\s*(stok\s*)?(habis|kosong)\s*[\)\]]/gi, "").replace(/\s*[\(\[]\s*best\s*seller\s*[\)\]]/gi, "").replace(/â­/g, "").trim();
 }
 function apakahStokHabis(item) {
   var nb = bersihkanNamaMenu(item.nama);
@@ -1910,7 +1910,7 @@ function apakahBestSeller(item) {
   var nb = bersihkanNamaMenu(item.nama);
   if (bestSellerMap[nb] === true) return true;
   if (bestSellerMap[nb] === false) return false;
-  return item.bestSeller === true || /best\s*seller|⭐/i.test(String(item.nama || ""));
+  return item.bestSeller === true || /best\s*seller|â­/i.test(String(item.nama || ""));
 }
 function tampilkanToast(pesan) {
   var t = document.getElementById("toast-notice");
@@ -1947,7 +1947,7 @@ function bukaModalKonfirmasi(opts) {
   var detailEl = document.getElementById("confirm-action-detail");
   var okBtn = document.getElementById("confirm-action-ok-btn");
   var isWarn = opts && opts.variant === "warn";
-  iconEl.innerText = opts && opts.icon || "⚠️";
+  iconEl.innerText = opts && opts.icon || "âš ï¸";
   iconEl.className = "confirm-icon-circle" + (isWarn ? " warn" : "");
   titleEl.innerText = opts && opts.title || "Konfirmasi Tindakan";
   msgEl.innerText = opts && opts.msg || "";
@@ -1994,7 +1994,7 @@ function eksekusiToggleStatusStok(nb, baru) {
   renderMenuTerkelompok();
   renderDaftarPengaturanStok();
   perbaruiBadgeStokHabis();
-  tampilkanToast(baru ? "🚫 " + nb + " ditandai STOK HABIS" : "✓ " + nb + " kembali TERSEDIA");
+  tampilkanToast(baru ? "ðŸš« " + nb + " ditandai STOK HABIS" : "âœ“ " + nb + " kembali TERSEDIA");
 }
 function toggleStatusStokItem(nb) {
   var item = daftarMenu.find(function (m) {
@@ -2002,17 +2002,17 @@ function toggleStatusStokItem(nb) {
   });
   if (!item) return;
   if (!isKepalaAdmin()) {
-    tampilkanToast("🔒 Hanya Kepala Admin yang dapat mengubah status stok.");
+    tampilkanToast("ðŸ”’ Hanya Kepala Admin yang dapat mengubah status stok.");
     return;
   }
   var baru = !apakahStokHabis(item);
   if (baru) {
     bukaModalKonfirmasi({
-      icon: "📦",
+      icon: "ðŸ“¦",
       variant: "warn",
       title: "Habiskan Stok Menu?",
       msg: "Menu ini akan ditandai STOK HABIS dan tidak dapat dipesan pelanggan sampai diaktifkan kembali.",
-      detailHtml: "<strong>Menu:</strong> " + nb + "<br><strong>Kategori:</strong> " + (item.kategori || "-") + " • Rp " + Number(item.harga || 0).toLocaleString("id-ID"),
+      detailHtml: "<strong>Menu:</strong> " + nb + "<br><strong>Kategori:</strong> " + (item.kategori || "-") + " â€¢ Rp " + Number(item.harga || 0).toLocaleString("id-ID"),
       okText: "Ya, Habiskan Stok",
       onConfirm: function onConfirm() {
         eksekusiToggleStatusStok(nb, true);
@@ -2043,7 +2043,7 @@ function eksekusiToggleBestSeller(nb, baru) {
   renderMenuTerkelompok();
   renderDaftarBestSeller();
   perbaruiBadgeBestSeller();
-  tampilkanToast(baru ? "⭐ " + nb + " ditambahkan ke Menu Best Seller" : "☆ " + nb + " dihapus dari Best Seller");
+  tampilkanToast(baru ? "â­ " + nb + " ditambahkan ke Menu Best Seller" : "â˜† " + nb + " dihapus dari Best Seller");
 }
 function toggleBestSellerItem(nb) {
   var item = daftarMenu.find(function (m) {
@@ -2051,14 +2051,14 @@ function toggleBestSellerItem(nb) {
   });
   if (!item) return;
   if (!isKepalaAdmin()) {
-    tampilkanToast("🔒 Hanya Kepala Admin yang dapat mengelola Best Seller.");
+    tampilkanToast("ðŸ”’ Hanya Kepala Admin yang dapat mengelola Best Seller.");
     return;
   }
   var baru = !apakahBestSeller(item);
-  var detailStr = "<strong>Menu:</strong> " + nb + "<br><strong>Kategori:</strong> " + (item.kategori || "-") + " • Rp " + Number(item.harga || 0).toLocaleString("id-ID");
+  var detailStr = "<strong>Menu:</strong> " + nb + "<br><strong>Kategori:</strong> " + (item.kategori || "-") + " â€¢ Rp " + Number(item.harga || 0).toLocaleString("id-ID");
   if (baru) {
     bukaModalKonfirmasi({
-      icon: "⭐",
+      icon: "â­",
       variant: "warn",
       title: "Jadikan Menu Best Seller?",
       msg: "Menu ini akan tampil di bagian paling atas halaman menu pelanggan sebagai Best Seller.",
@@ -2070,7 +2070,7 @@ function toggleBestSellerItem(nb) {
     });
   } else {
     bukaModalKonfirmasi({
-      icon: "☆",
+      icon: "â˜†",
       variant: "danger",
       title: "Hapus dari Best Seller?",
       msg: "Tanda Best Seller pada menu ini akan dicabut dari halaman menu pelanggan.",
@@ -2102,11 +2102,11 @@ function eksekusiResetSemuaBestSeller() {
   renderMenuTerkelompok();
   renderDaftarBestSeller();
   perbaruiBadgeBestSeller();
-  tampilkanToast("✓ Semua tanda Best Seller direset");
+  tampilkanToast("âœ“ Semua tanda Best Seller direset");
 }
 function resetSemuaBestSeller() {
   if (!isKepalaAdmin()) {
-    tampilkanToast("🔒 Hanya Kepala Admin yang dapat mereset semua Best Seller.");
+    tampilkanToast("ðŸ”’ Hanya Kepala Admin yang dapat mereset semua Best Seller.");
     return;
   }
   var aktifCount = daftarMenu.filter(function (i) {
@@ -2117,7 +2117,7 @@ function resetSemuaBestSeller() {
     return;
   }
   bukaModalKonfirmasi({
-    icon: "⚠️",
+    icon: "âš ï¸",
     variant: "danger",
     title: "Hapus Semua Best Seller?",
     msg: "Seluruh tanda Best Seller pada semua menu akan dihapus dari kasir dan halaman menu pelanggan.",
@@ -2147,7 +2147,7 @@ function renderDaftarBestSeller() {
       bs = apakahBestSeller(item),
       row = document.createElement("div");
     row.className = "stock-item-row";
-    row.innerHTML = "<div><strong>".concat(nb, "</strong><small style=\"display:block; color:var(--espresso-600);\">").concat(item.kategori, " \u2022 Rp ").concat(Number(item.harga).toLocaleString("id-ID"), "</small></div><button type=\"button\" class=\"stock-switch-btn ").concat(bs ? 'bestseller-on' : 'bestseller-off', "\">").concat(bs ? '⭐ Best Seller (Aktif)' : '☆ Jadikan Best Seller', "</button>");
+    row.innerHTML = "<div><strong>".concat(nb, "</strong><small style=\"display:block; color:var(--espresso-600);\">").concat(item.kategori, " \u2022 Rp ").concat(Number(item.harga).toLocaleString("id-ID"), "</small></div><button type=\"button\" class=\"stock-switch-btn ").concat(bs ? 'bestseller-on' : 'bestseller-off', "\">").concat(bs ? 'â­ Best Seller (Aktif)' : 'â˜† Jadikan Best Seller', "</button>");
     row.querySelector("button").addEventListener("click", function () {
       return toggleBestSellerItem(nb);
     });
@@ -2202,7 +2202,7 @@ function resetSemuaStokTersedia() {
       });
     });
   } catch (e) {}
-  tampilkanToast("✓ Semua menu aktif & disinkronkan ke Spreadsheet");
+  tampilkanToast("âœ“ Semua menu aktif & disinkronkan ke Spreadsheet");
 }
 function bukaModalStok() {
   renderDaftarPengaturanStok();
@@ -2222,7 +2222,7 @@ function renderDaftarPengaturanStok() {
       h = apakahStokHabis(item),
       row = document.createElement("div");
     row.className = "stock-item-row";
-    row.innerHTML = "<div><strong>".concat(nb, "</strong><small style=\"display:block; color:var(--espresso-600);\">").concat(item.kategori, " \u2022 Rp ").concat(Number(item.harga).toLocaleString("id-ID"), "</small></div><button type=\"button\" class=\"stock-switch-btn ").concat(h ? 'habis' : 'tersedia', "\">").concat(h ? '🚫 Stok Habis (Aktifkan)' : '✓ Tersedia (Habiskan)', "</button>");
+    row.innerHTML = "<div><strong>".concat(nb, "</strong><small style=\"display:block; color:var(--espresso-600);\">").concat(item.kategori, " \u2022 Rp ").concat(Number(item.harga).toLocaleString("id-ID"), "</small></div><button type=\"button\" class=\"stock-switch-btn ").concat(h ? 'habis' : 'tersedia', "\">").concat(h ? 'ðŸš« Stok Habis (Aktifkan)' : 'âœ“ Tersedia (Habiskan)', "</button>");
     row.querySelector("button").addEventListener("click", function () {
       return toggleStatusStokItem(nb);
     });
@@ -2459,9 +2459,9 @@ function toggleSuaraNotifikasi() {
   if (notifSuaraAktif) {
     aktifkanAudioNotifikasi();
     putarSuaraNotifikasiPesanan();
-    tampilkanToast("🔔 Suara notifikasi pesanan diaktifkan (tes bunyi diputar).");
+    tampilkanToast("ðŸ”” Suara notifikasi pesanan diaktifkan (tes bunyi diputar).");
   } else {
-    tampilkanToast("🔕 Suara notifikasi pesanan dimatikan.");
+    tampilkanToast("ðŸ”• Suara notifikasi pesanan dimatikan.");
   }
 }
 function escapeNotifHtml(str) {
@@ -2500,7 +2500,7 @@ function tampilkanPopupPesananBaru(ordersBaru) {
       var stBayar = escapeNotifHtml(o.statusBayar || "Belum Dibayar");
       var totalNum = Number(o.total || 0);
       var totalFmt = "Rp " + totalNum.toLocaleString("id-ID");
-      cardsHtml += "<div class='new-order-item'>" + "<div class='new-order-item-top'>" + "<span class='new-order-customer'>👤 " + nama + "</span>" + "<span class='new-order-meja'>🪑 " + meja + "</span>" + "</div>" + "<div class='new-order-items-txt'>" + items + "</div>" + "<div class='new-order-total-row'>" + "<span>" + metode + " • " + stBayar + "</span>" + "<span>" + totalFmt + "</span>" + "</div>" + "</div>";
+      cardsHtml += "<div class='new-order-item'>" + "<div class='new-order-item-top'>" + "<span class='new-order-customer'>ðŸ‘¤ " + nama + "</span>" + "<span class='new-order-meja'>ðŸª‘ " + meja + "</span>" + "</div>" + "<div class='new-order-items-txt'>" + items + "</div>" + "<div class='new-order-total-row'>" + "<span>" + metode + " â€¢ " + stBayar + "</span>" + "<span>" + totalFmt + "</span>" + "</div>" + "</div>";
     }
     listEl.innerHTML = cardsHtml;
   }
@@ -2730,7 +2730,7 @@ function muatMenu(silent) {
         m.forEach(function (item) {
           var nb = bersihkanNamaMenu(item.nama);
           freshStok[nb] = cekStokHabisDariServer(item);
-          freshBest[nb] = item.bestSeller === true || /best\s*seller|⭐/i.test(String(item.nama || ""));
+          freshBest[nb] = item.bestSeller === true || /best\s*seller|â­/i.test(String(item.nama || ""));
         });
         stokHabisMap = freshStok;
         bestSellerMap = freshBest;
@@ -2778,7 +2778,7 @@ function sinkronInputMeja() {
   var v = mejaEl.value.trim();
   if (nama) namaEl.classList.remove("input-error");
   if (v) mejaEl.classList.remove("input-error");
-  var labelMeja = !v ? "Meja belum diisi" : v.toLowerCase() === "bungkus" ? "🛍️ Bungkus" : "\uD83E\uDE91 Meja ".concat(v);
+  var labelMeja = !v ? "Meja belum diisi" : v.toLowerCase() === "bungkus" ? "ðŸ›ï¸ Bungkus" : "\uD83E\uDE91 Meja ".concat(v);
   document.getElementById("table-preview-pill").innerText = nama && v ? "\uD83D\uDC64 ".concat(nama, " \u2022 ").concat(labelMeja) : !nama && !v ? "Belum lengkap" : !nama ? "Nama belum diisi \u2022 ".concat(labelMeja) : "\uD83D\uDC64 ".concat(nama, " \u2022 Meja belum diisi");
   document.querySelectorAll(".pos-table-chip").forEach(function (c) {
     return c.classList.toggle("active", c.getAttribute("data-meja").toLowerCase() === v.toLowerCase());
@@ -2868,7 +2868,7 @@ function renderMenuTerkelompok() {
         orderControlHTML = "<button type=\"button\" class=\"card-add-icon\" aria-label=\"Tambah item\">+</button>";
       }
       var stockQuickBtnHTML = habis ? "<button type=\"button\" class=\"card-stock-quick-btn restore\" data-toggle-stok=\"".concat(nb, "\">\u21BA Aktifkan Stok</button>") : "<button type=\"button\" class=\"card-stock-quick-btn\" data-toggle-stok=\"".concat(nb, "\">Habiskan</button>");
-      div.innerHTML = "<div class=\"card-top\"><div>".concat(bestLabel, "<h3>").concat(nb, "</h3></div>").concat(habis ? "<span class=\"soldout-badge\">\uD83D\uDEAB HABIS</span>" : qty > 0 ? "<span class=\"card-qty-badge\">".concat(qty, "x</span>") : "", "</div><div class=\"card-price-row\"><div class=\"price\">Rp ").concat(Number(item.harga).toLocaleString("id-ID"), "</div>").concat(orderControlHTML, "</div><div class=\"card-admin-bar\"><button type=\"button\" class=\"card-best-quick-btn ").concat(best ? 'active' : '', "\" data-toggle-best=\"").concat(nb, "\" title=\"Toggle Best Seller\">").concat(best ? '⭐' : '☆', "</button>").concat(stockQuickBtnHTML, "</div>");
+      div.innerHTML = "<div class=\"card-top\"><div>".concat(bestLabel, "<h3>").concat(nb, "</h3></div>").concat(habis ? "<span class=\"soldout-badge\">\uD83D\uDEAB HABIS</span>" : qty > 0 ? "<span class=\"card-qty-badge\">".concat(qty, "x</span>") : "", "</div><div class=\"card-price-row\"><div class=\"price\">Rp ").concat(Number(item.harga).toLocaleString("id-ID"), "</div>").concat(orderControlHTML, "</div><div class=\"card-admin-bar\"><button type=\"button\" class=\"card-best-quick-btn ").concat(best ? 'active' : '', "\" data-toggle-best=\"").concat(nb, "\" title=\"Toggle Best Seller\">").concat(best ? 'â­' : 'â˜†', "</button>").concat(stockQuickBtnHTML, "</div>");
       div.querySelector("[data-toggle-best]").addEventListener("click", function (e) {
         e.stopPropagation();
         toggleBestSellerItem(nb);
@@ -2974,7 +2974,7 @@ function aturSemuaSuhuKeranjang(suhuBaru) {
   keranjang = hasil;
   renderKeranjang();
   renderMenuTerkelompok();
-  tampilkanToast(suhuBaru === "ICE" ? "🧊 Semua minuman diatur ke ICE" : "🔥 Semua minuman diatur ke HOT");
+  tampilkanToast(suhuBaru === "ICE" ? "ðŸ§Š Semua minuman diatur ke ICE" : "ðŸ”¥ Semua minuman diatur ke HOT");
 }
 function pilihSuhuKeranjang(cIdx, suhuBaru) {
   var item = keranjang[cIdx];
@@ -3107,7 +3107,7 @@ function renderKeranjang() {
       document.getElementById("cart-all-ice-btn").classList.toggle("active", minumanCart.every(function (i) {
         return i.suhu === "ICE";
       }));
-      document.getElementById("cart-all-ice-btn").innerText = adaIceBerbayarCart ? "🧊 Semua ICE (Mineral +2rb)" : "🧊 Semua ICE (Gratis)";
+      document.getElementById("cart-all-ice-btn").innerText = adaIceBerbayarCart ? "ðŸ§Š Semua ICE (Mineral +2rb)" : "ðŸ§Š Semua ICE (Gratis)";
     } else {
       cartShortcut.classList.remove("show");
     }
@@ -3137,7 +3137,7 @@ function renderKeranjang() {
       if (item.suhu === "HOT") labelSuhu = " <span style=\"color:#d84315; font-size:0.76rem; font-weight:800;\">[\uD83D\uDD25 HOT]</span>";else if (item.suhu === "ICE") labelSuhu = " <span style=\"color:#0277bd; font-size:0.76rem; font-weight:800;\">[\uD83E\uDDCA ICE]</span>";else labelSuhu = " <span style=\"color:var(--danger-text); font-size:0.74rem; font-weight:800;\">(Pilih HOT / ICE *)</span>";
     } else if (indomie) {
       if (jmlTelur > 0) {
-        labelSuhu = " <span style=\"color:#9c6200; font-size:0.76rem; font-weight:800;\">[Double Telur (2 Telur)" + (item.qty > 1 ? " × " + jmlTelur : "") + "]</span>";
+        labelSuhu = " <span style=\"color:#9c6200; font-size:0.76rem; font-weight:800;\">[Double Telur (2 Telur)" + (item.qty > 1 ? " Ã— " + jmlTelur : "") + "]</span>";
       } else {
         labelSuhu = " <span style=\"color:#6d5a47; font-size:0.73rem; font-weight:600;\">(Sudah 1 Telur)</span>";
       }
@@ -3147,7 +3147,7 @@ function renderKeranjang() {
     if (indomie) {
       if (item.qty <= 1) {
         eggHTML = "<div class=\"kasir-egg-addons\">" +
-          "<span class=\"egg-req-label\">Sudah 1 telur · Upgrade:</span>" +
+          "<span class=\"egg-req-label\">Sudah 1 telur Â· Upgrade:</span>" +
           "<button type=\"button\" class=\"kasir-egg-btn " + (jmlTelur === 1 ? "selected-egg" : "") + "\" onclick=\"ubahTelurKeranjang(" + idx + ", " + (jmlTelur === 1 ? -1 : 1) + ")\">" + (jmlTelur === 1 ? "\u2713 Double Telur (2 Telur)" : "Double Telur / 2 Telur (+3rb)") + "</button>" +
           "</div>";
       } else {
@@ -3308,7 +3308,7 @@ function bukaModalEditPesanan(idPesanan) {
   });
   if (!order) return;
   if (normStatus(order.status) === "Selesai" && !isKepalaAdmin()) {
-    tampilkanToast("🔒 Hanya Kepala Admin yang dapat mengedit pesanan berstatus Selesai.");
+    tampilkanToast("ðŸ”’ Hanya Kepala Admin yang dapat mengedit pesanan berstatus Selesai.");
     return;
   }
   pesananSedangDiedit = order;
@@ -3316,7 +3316,7 @@ function bukaModalEditPesanan(idPesanan) {
   document.getElementById("edit-order-id-label").innerText = "".concat(order.id, " \u2022 ").concat(order.waktu || "-");
   var srcBadge = document.getElementById("edit-order-source-badge");
   srcBadge.className = "order-source-pill " + (dariKasir ? "kasir" : "pelanggan");
-  srcBadge.innerText = dariKasir ? "🖥️ Dibuat oleh Kasir" : "📱 Dibuat oleh Pelanggan";
+  srcBadge.innerText = dariKasir ? "ðŸ–¥ï¸ Dibuat oleh Kasir" : "ðŸ“± Dibuat oleh Pelanggan";
   document.getElementById("edit-order-name").value = order.atasNama || "";
   var rawMeja = String(order.mejaLabel || "").replace(/^meja\s+/i, "").trim();
   document.getElementById("edit-order-table").value = rawMeja === "Tanpa Meja" ? "" : rawMeja;
@@ -3449,7 +3449,7 @@ function aturSemuaSuhuEdit(suhuBaru) {
   });
   keranjangEdit = hasil;
   renderDaftarItemEdit();
-  tampilkanToast(suhuBaru === "ICE" ? "🧊 Semua minuman diubah ke ICE" : "🔥 Semua minuman diubah ke HOT");
+  tampilkanToast(suhuBaru === "ICE" ? "ðŸ§Š Semua minuman diubah ke ICE" : "ðŸ”¥ Semua minuman diubah ke HOT");
 }
 function ubahSuhuItemEdit(idx, suhuBaru) {
   var item = keranjangEdit[idx];
@@ -3501,7 +3501,7 @@ function renderDaftarItemEdit() {
       document.getElementById("edit-all-ice-btn").classList.toggle("active", minumanEdit.every(function (i) {
         return i.suhu === "ICE";
       }));
-      document.getElementById("edit-all-ice-btn").innerText = adaIceBerbayarEdit ? "🧊 Semua ICE (Mineral +2rb)" : "🧊 Semua ICE (Gratis)";
+      document.getElementById("edit-all-ice-btn").innerText = adaIceBerbayarEdit ? "ðŸ§Š Semua ICE (Mineral +2rb)" : "ðŸ§Š Semua ICE (Gratis)";
     } else {
       editShortcut.classList.remove("show");
     }
@@ -3558,7 +3558,7 @@ function renderDaftarItemEdit() {
 function simpanPerubahanEditPesanan() {
   if (!pesananSedangDiedit) return;
   if (normStatus(pesananSedangDiedit.status) === "Selesai" && !isKepalaAdmin()) {
-    tampilkanToast("🔒 Hanya Kepala Admin yang dapat mengedit pesanan berstatus Selesai.");
+    tampilkanToast("ðŸ”’ Hanya Kepala Admin yang dapat mengedit pesanan berstatus Selesai.");
     return;
   }
   if (keranjangEdit.length === 0) {
@@ -3572,14 +3572,14 @@ function simpanPerubahanEditPesanan() {
   if (!atasNamaBaru) {
     nameInputEdit.classList.add("input-error");
     nameInputEdit.focus();
-    tampilkanToast("👤 Wajib isi Atas Nama Pemesan terlebih dahulu!");
+    tampilkanToast("ðŸ‘¤ Wajib isi Atas Nama Pemesan terlebih dahulu!");
     return;
   }
   nameInputEdit.classList.remove("input-error");
   if (!rawMeja) {
     tableInputEdit.classList.add("input-error");
     tableInputEdit.focus();
-    tampilkanToast("🪑 Wajib isi Nomor Meja atau pilih Bungkus!");
+    tampilkanToast("ðŸª‘ Wajib isi Nomor Meja atau pilih Bungkus!");
     return;
   }
   tableInputEdit.classList.remove("input-error");
@@ -3627,7 +3627,7 @@ function simpanPerubahanEditPesanan() {
     simpanRiwayatKeStorage();
     renderRiwayatPesanan();
     btn.disabled = false;
-    btn.innerText = "💾 Simpan Perubahan";
+    btn.innerText = "ðŸ’¾ Simpan Perubahan";
     tutupModalEditPesanan();
     tampilkanToast("\u2713 Pesanan ".concat(atasNamaBaru, " (").concat(mejaBaru, ") berhasil diperbarui!"));
   };
@@ -3808,11 +3808,11 @@ function konfirmasiPesananKeProses() {
       return res.json();
     }).then(function (data) {
       btn.disabled = false;
-      btn.innerText = "✓ Konfirmasi & Masuk Sedang Diproses";
+      btn.innerText = "âœ“ Konfirmasi & Masuk Sedang Diproses";
       selesaikanLokal(data && data.noTrx || "TRX-" + Date.now().toString().slice(-6));
     }).catch(function () {
       btn.disabled = false;
-      btn.innerText = "✓ Konfirmasi & Masuk Sedang Diproses";
+      btn.innerText = "âœ“ Konfirmasi & Masuk Sedang Diproses";
       selesaikanLokal("TRX-" + Date.now().toString().slice(-6));
     });
   } catch (e) {}
@@ -3822,7 +3822,7 @@ function ubahStatusPesanan(id, statusBaru) {
     return p.id === id;
   });
   if (idx !== -1 && normStatus(riwayatPesanan[idx].status) === "Selesai" && !isKepalaAdmin()) {
-    tampilkanToast("🔒 Hanya Kepala Admin yang dapat mengembalikan pesanan Selesai ke Diproses.");
+    tampilkanToast("ðŸ”’ Hanya Kepala Admin yang dapat mengembalikan pesanan Selesai ke Diproses.");
     return;
   }
   if (idx !== -1) {
@@ -3844,7 +3844,7 @@ function ubahStatusPesanan(id, statusBaru) {
 }
 function tandaiSudahDibayar(id) {
   if (!isKepalaAdmin()) {
-    tampilkanToast("🔒 Hanya Kepala Admin yang dapat mengonfirmasi pembayaran.");
+    tampilkanToast("ðŸ”’ Hanya Kepala Admin yang dapat mengonfirmasi pembayaran.");
     return;
   }
   var idx = riwayatPesanan.findIndex(function (p) {
@@ -3869,7 +3869,7 @@ function tandaiSudahDibayar(id) {
       kasir: kasir
     })
   }).catch(function () {});
-  tampilkanToast("✅ Uang masuk dikonfirmasi (Sudah Dibayar)");
+  tampilkanToast("âœ… Uang masuk dikonfirmasi (Sudah Dibayar)");
 }
 function eksekusiHapusSatuPesanan(id) {
   tambahHiddenIds([id]);
@@ -3892,15 +3892,15 @@ function eksekusiHapusSatuPesanan(id) {
       if (d && d.success) {
         setTimeout(sinkronPesananDariServer, 400);
       } else if (d && d.message) {
-        tampilkanToast("⚠️ " + d.message);
+        tampilkanToast("âš ï¸ " + d.message);
         setTimeout(sinkronPesananDariServer, 400);
       }
     }).catch(function () {});
   } catch (e) {}
   if (isKepalaAdmin()) {
-    tampilkanToast("🗑️ Pesanan dihapus oleh Kepala Admin.");
+    tampilkanToast("ðŸ—‘ï¸ Pesanan dihapus oleh Kepala Admin.");
   } else {
-    tampilkanToast("🗑️ Pesanan dihapus dari antrean & Spreadsheet.");
+    tampilkanToast("ðŸ—‘ï¸ Pesanan dihapus dari antrean & Spreadsheet.");
   }
 }
 function hapusSatuPesanan(id) {
@@ -3908,12 +3908,12 @@ function hapusSatuPesanan(id) {
     return p.id === id;
   });
   if (order && normStatus(order.status) === "Selesai" && !isKepalaAdmin()) {
-    tampilkanToast("🔒 Hanya Kepala Admin yang dapat menghapus pesanan berstatus Selesai.");
+    tampilkanToast("ðŸ”’ Hanya Kepala Admin yang dapat menghapus pesanan berstatus Selesai.");
     return;
   }
   var detailStr = order ? "<strong>Atas Nama:</strong> " + (order.atasNama || "Pelanggan") + " (" + (order.mejaLabel || "-") + ")<br><strong>Pesanan:</strong> " + (order.detailItems || "-") + "<br><strong>Total:</strong> Rp " + Number(order.total || 0).toLocaleString("id-ID") : "";
   bukaModalKonfirmasi({
-    icon: "🗑️",
+    icon: "ðŸ—‘ï¸",
     variant: "danger",
     title: "Hapus Pesanan Ini?",
     msg: "Pesanan yang dihapus akan hilang dari daftar antrean. Pastikan Anda tidak salah tekan.",
@@ -3975,11 +3975,11 @@ function eksekusiHapusPesananSelesai(idsSelesai) {
       hapusPesananBerurutanFallback(idsSelesai, 0);
     });
   } catch (e) {}
-  tampilkanToast("🗑️ " + idsSelesai.length + " pesanan selesai dibersihkan oleh Kepala Admin.");
+  tampilkanToast("ðŸ—‘ï¸ " + idsSelesai.length + " pesanan selesai dibersihkan oleh Kepala Admin.");
 }
 function hapusPesananSelesai() {
   if (!isKepalaAdmin()) {
-    tampilkanToast("🔒 Hanya Kepala Admin yang dapat menghapus pesanan Selesai.");
+    tampilkanToast("ðŸ”’ Hanya Kepala Admin yang dapat menghapus pesanan Selesai.");
     return;
   }
   var idsSelesai = riwayatPesanan.filter(function (p) {
@@ -3989,7 +3989,7 @@ function hapusPesananSelesai() {
   });
   if (idsSelesai.length === 0) return;
   bukaModalKonfirmasi({
-    icon: "🗑️",
+    icon: "ðŸ—‘ï¸",
     variant: "danger",
     title: "Bersihkan Semua Pesanan Selesai?",
     msg: "Seluruh pesanan berstatus Selesai akan dihapus dari antrean kasir dan Spreadsheet. Pastikan Anda tidak salah tekan.",
@@ -4009,7 +4009,7 @@ function filterStatusRiwayat(st, b) {
   renderRiwayatPesanan();
 }
 function tampilkanModalStruk(o) {
-  document.getElementById("receipt-icon").innerText = "✓";
+  document.getElementById("receipt-icon").innerText = "âœ“";
   document.getElementById("receipt-title").innerText = o.judul;
   document.getElementById("receipt-subtitle").innerText = o.subjudul;
   document.getElementById("receipt-body").innerHTML = o.html;
@@ -4092,7 +4092,7 @@ function renderRiwayatPesanan() {
     var st = normStatus(order.status),
       sb = normStatusBayar(order.statusBayar);
     var dariKasir = apakahPesananDariKasir(order);
-    var sourceBadge = "<span class=\"order-source-pill ".concat(dariKasir ? 'kasir' : 'pelanggan', "\">").concat(dariKasir ? '🖥️ Kasir' : '📱 Pelanggan', "</span>");
+    var sourceBadge = "<span class=\"order-source-pill ".concat(dariKasir ? 'kasir' : 'pelanggan', "\">").concat(dariKasir ? 'ðŸ–¥ï¸ Kasir' : 'ðŸ“± Pelanggan', "</span>");
     var card = document.createElement("div");
     card.className = "order-card ".concat(st === "Sedang Ditinjau" ? "stage-ditinjau" : st === "Selesai" ? "stage-selesai" : "stage-diproses");
     var badgeHTML = "<span class=\"order-status-badge diproses\">\u23F3 Sedang Diproses</span>";
@@ -4112,7 +4112,7 @@ function renderRiwayatPesanan() {
     var deleteBtnHTML = bolehEditDanHapus ? "<button type=\"button\" class=\"btn-order-delete\" data-action=\"hapus\" title=\"Hapus Pesanan\">\uD83D\uDDD1\uFE0F</button>" : "";
     var voucherTag = order.kodeVoucher ? "<div style=\"font-size:0.75rem; color:var(--success-text); font-weight:700; margin-top:4px;\">\uD83C\uDF9F\uFE0F Voucher ".concat(order.kodeVoucher, " (-Rp ").concat(Number(order.diskon || 0).toLocaleString("id-ID"), ")</div>") : "";
     var proofBtnHTML = order.buktiTransfer ? "<div><button type=\"button\" class=\"btn-view-proof\" data-action=\"bukti\">\uD83D\uDDBC\uFE0F Lihat Bukti Bayar</button></div>" : "";
-    card.innerHTML = "\n        <div>\n          <div class=\"order-card-head\">\n            <div>\n              <div><span class=\"table-pill\">".concat((order.mejaLabel || "").toLowerCase().includes("bungkus") ? "🛍️" : "🪑", " ").concat(order.mejaLabel, "</span>").concat(sourceBadge, "</div>\n              <div class=\"order-cust-name\">\uD83D\uDC64 ").concat(order.atasNama || "Pelanggan", "</div>\n              <div class=\"order-id-time\">").concat(order.id, " \u2022 ").concat(order.waktu, "</div>\n            </div>\n            <div class=\"order-badges-col\">").concat(badgeHTML).concat(payBadgeHTML, "</div>\n          </div>\n          <div class=\"order-items-box\" style=\"margin-top:10px;\">").concat(typeof renderOrderItemsListHTML === "function" ? renderOrderItemsListHTML(order.detailItems, order.total) : order.detailItems).concat(voucherTag).concat(proofBtnHTML, "</div>\n        </div>\n        <div>\n          <div class=\"order-pay-info\"><span>Metode: <strong>").concat(order.metode && order.metode !== "-" ? order.metode : "Belum dipilih", "</strong></span><span class=\"order-pay-total\">Rp ").concat(Number(order.total).toLocaleString("id-ID"), "</span></div>\n          <div class=\"order-actions\">").concat(actionBtnHTML).concat(markPaidBtnHTML).concat(splitBtnHTML).concat(editBtnHTML, "<button type=\"button\" class=\"btn-order-secondary\" data-action=\"struk\" title=\"Lihat Struk\">\uD83E\uDDFE</button>").concat(deleteBtnHTML, "</div>\n        </div>\n      ");
+    card.innerHTML = "\n        <div>\n          <div class=\"order-card-head\">\n            <div>\n              <div><span class=\"table-pill\">".concat((order.mejaLabel || "").toLowerCase().includes("bungkus") ? "ðŸ›ï¸" : "ðŸª‘", " ").concat(order.mejaLabel, "</span>").concat(sourceBadge, "</div>\n              <div class=\"order-cust-name\">\uD83D\uDC64 ").concat(order.atasNama || "Pelanggan", "</div>\n              <div class=\"order-id-time\">").concat(order.id, " \u2022 ").concat(order.waktu, "</div>\n            </div>\n            <div class=\"order-badges-col\">").concat(badgeHTML).concat(payBadgeHTML, "</div>\n          </div>\n          <div class=\"order-items-box\" style=\"margin-top:10px;\">").concat(typeof renderOrderItemsListHTML === "function" ? renderOrderItemsListHTML(order.detailItems, order.total) : order.detailItems).concat(voucherTag).concat(proofBtnHTML, "</div>\n        </div>\n        <div>\n          <div class=\"order-pay-info\"><span>Metode: <strong>").concat(order.metode && order.metode !== "-" ? order.metode : "Belum dipilih", "</strong></span><span class=\"order-pay-total\">Rp ").concat(Number(order.total).toLocaleString("id-ID"), "</span></div>\n          <div class=\"order-actions\">").concat(actionBtnHTML).concat(markPaidBtnHTML).concat(splitBtnHTML).concat(editBtnHTML, "<button type=\"button\" class=\"btn-order-secondary\" data-action=\"struk\" title=\"Lihat Struk\">\uD83E\uDDFE</button>").concat(deleteBtnHTML, "</div>\n        </div>\n      ");
     var tinjauBtn = card.querySelector('[data-action="tinjau"]');
     if (tinjauBtn) tinjauBtn.addEventListener("click", function () {
       return bukaModalTinjau(order.id);
@@ -4161,14 +4161,14 @@ function prosesBayar() {
   if (!atasNama) {
     namaEl.classList.add("input-error");
     namaEl.focus();
-    tampilkanToast("👤 Wajib isi Atas Nama Pemesan terlebih dahulu!");
+    tampilkanToast("ðŸ‘¤ Wajib isi Atas Nama Pemesan terlebih dahulu!");
     return;
   }
   namaEl.classList.remove("input-error");
   if (!rawMeja) {
     mejaEl.classList.add("input-error");
     mejaEl.focus();
-    tampilkanToast("🪑 Wajib isi Nomor Meja atau pilih Bungkus terlebih dahulu!");
+    tampilkanToast("ðŸª‘ Wajib isi Nomor Meja atau pilih Bungkus terlebih dahulu!");
     return;
   }
   mejaEl.classList.remove("input-error");
@@ -4226,7 +4226,7 @@ function prosesBayar() {
       return res.json();
     }).then(function (data) {
       if (!data || !data.success) {
-        tampilkanToast("⚠️ Gagal menyimpan ke server: " + (data && data.message || ""));
+        tampilkanToast("âš ï¸ Gagal menyimpan ke server: " + (data && data.message || ""));
         btn.innerText = "Simpan & Proses Pesanan";
         btn.disabled = false;
         return;
@@ -4460,7 +4460,7 @@ function sinkronChatDariServer() {
           var sudahLogin = !loginOverlay || loginOverlay.style.display === "none";
           if (sudahLogin) {
             putarSuaraNotifikasiChat();
-            tampilkanToastChatKasir("💬 Pesan baru dari " + newCustomerMsg.nama + " (" + newCustomerMsg.meja + ") — Klik untuk balas", newCustomerMsg.sessionId);
+            tampilkanToastChatKasir("ðŸ’¬ Pesan baru dari " + newCustomerMsg.nama + " (" + newCustomerMsg.meja + ") â€” Klik untuk balas", newCustomerMsg.sessionId);
           }
         }
       }
@@ -4536,7 +4536,7 @@ function renderThreadChatAktif(scrollBottom) {
   var nameEl = document.getElementById("klc-active-name");
   var mejaEl = document.getElementById("klc-active-meja");
   if (nameEl) nameEl.innerText = s.nama || "Pelanggan";
-  if (mejaEl) mejaEl.innerText = "🪑 " + (s.meja || "-");
+  if (mejaEl) mejaEl.innerText = "ðŸª‘ " + (s.meja || "-");
   var msgs = s.messages || [];
   var html = "";
   for (var i = 0; i < msgs.length; i++) {
@@ -4544,7 +4544,7 @@ function renderThreadChatAktif(scrollBottom) {
     var isKasir = m.pengirim === "Kasir";
     var cls = isKasir ? "kasir" : "pelanggan";
     var label = isKasir ? m.nama || "Kasir" : m.nama || s.nama || "Pelanggan";
-    html += '<div class="klc-msg-row ' + cls + '"><div class="klc-bubble">' + klcEscapeHtml(m.pesan).replace(/\n/g, "<br>") + '<div class="klc-bubble-meta">' + klcEscapeHtml(label) + ' • ' + klcEscapeHtml(klcFormatJam(m.waktu)) + '</div>' + '</div></div>';
+    html += '<div class="klc-msg-row ' + cls + '"><div class="klc-bubble">' + klcEscapeHtml(m.pesan).replace(/\n/g, "<br>") + '<div class="klc-bubble-meta">' + klcEscapeHtml(label) + ' â€¢ ' + klcEscapeHtml(klcFormatJam(m.waktu)) + '</div>' + '</div></div>';
   }
   if (msgBox) {
     msgBox.innerHTML = html || '<div class="klc-empty">Belum ada pesan.</div>';
@@ -4652,7 +4652,7 @@ function konfirmasiHapusSesiChat() {
   };
   if (typeof bukaModalKonfirmasi === "function") {
     bukaModalKonfirmasi({
-      icon: "🗑️",
+      icon: "ðŸ—‘ï¸",
       title: "Hapus Sesi Live Chat?",
       msg: "Riwayat chat dengan " + namaTarget + " akan dihapus permanen dari Spreadsheet.",
       okText: "Ya, Hapus Chat",
@@ -4670,15 +4670,15 @@ function konfirmasiHapusSesiChat() {
 <div id="ios-install-modal" class="modal-backdrop" onclick="if(event.target===this){tutupModalInstallIOS();}">
   <div class="stock-modal-card" style="max-width:410px; text-align:center;">
     <div class="modal-header-row">
-      <h3>📲 Pasang Kasir di Layar Utama iOS</h3>
-      <button type="button" class="close-modal-btn" onclick="tutupModalInstallIOS()">✕</button>
+      <h3>ðŸ“² Pasang Kasir di Layar Utama iOS</h3>
+      <button type="button" class="close-modal-btn" onclick="tutupModalInstallIOS()">âœ•</button>
     </div>
     <p style="margin:0; font-size:0.85rem; color:var(--espresso-600); line-height:1.45;">Pasang aplikasi Kasir di iPhone/iPad agar tampil full-screen dan bisa menerima Push Notification Firebase (iOS 16.4+):</p>
     <div class="ios-guide-steps">
       1. Pastikan dibuka menggunakan browser <strong>Safari</strong>.<br>
-      2. Ketuk ikon <strong>Share</strong> (kotak panah ke atas ⬆️) di Safari.<br>
+      2. Ketuk ikon <strong>Share</strong> (kotak panah ke atas â¬†ï¸) di Safari.<br>
       3. Pilih <strong>Add to Home Screen</strong> (Tambahkan ke Layar Utama).<br>
-      4. Buka aplikasi <strong>Kasir AmanLahLek</strong> dari Layar Utama lalu ketuk tombol <strong>🔔 Push</strong>.
+      4. Buka aplikasi <strong>Kasir AmanLahLek</strong> dari Layar Utama lalu ketuk tombol <strong>ðŸ”” Push</strong>.
     </div>
     <button type="button" class="pay-btn" style="margin-top:0;" onclick="tutupModalInstallIOS()">Mengerti</button>
   </div>
@@ -4759,7 +4759,7 @@ window.addEventListener("DOMContentLoaded", function () {
 </script>
 
 <script>
-/* === PARTICLE TEXT EFFECT — KASIR HEADER (RAZOR-SHARP HYBRID MICRO-PARTICLE + CRISP SETTLED PASS, PURE ES5) === */
+/* === PARTICLE TEXT EFFECT â€” KASIR HEADER (RAZOR-SHARP HYBRID MICRO-PARTICLE + CRISP SETTLED PASS, PURE ES5) === */
 (function () {
   var SLIDES = [
     { text: "KASIR AMANLAHLEK", color: { r: 255, g: 248, b: 232 } },
@@ -5141,7 +5141,7 @@ window.addEventListener("DOMContentLoaded", function () {
 
 
 <script>
-/* === ITEMIZED ORDER RENDERER + SPLIT BILL (PISAH BAYAR) — PURE ES5 === */
+/* === ITEMIZED ORDER RENDERER + SPLIT BILL (PISAH BAYAR) â€” PURE ES5 === */
 (function() {
   var splitOrderAktif = null;
   var splitItemsState = [];
@@ -5264,7 +5264,7 @@ window.addEventListener("DOMContentLoaded", function () {
     }
     var patunganMatch = String(detailStr || "").match(/\[Sudah Patungan[^\]]*\]/gi);
     if (patunganMatch && patunganMatch.length) {
-      html += '<div class="order-item-note-row">✓ ' + escHtmlSplit(patunganMatch.join(" • ")) + '</div>';
+      html += '<div class="order-item-note-row">âœ“ ' + escHtmlSplit(patunganMatch.join(" â€¢ ")) + '</div>';
     }
     html += '</div>';
     return html;
@@ -5350,9 +5350,9 @@ window.addEventListener("DOMContentLoaded", function () {
       if (calc.payNow <= 0) {
         btn.innerText = "Pilih item untuk dibayar";
       } else if (calc.allPaid) {
-        btn.innerText = "✓ Lunasi Semua (Rp " + calc.payNow.toLocaleString("id-ID") + ")";
+        btn.innerText = "âœ“ Lunasi Semua (Rp " + calc.payNow.toLocaleString("id-ID") + ")";
       } else {
-        btn.innerText = "✓ Bayar Bagian Ini (Rp " + calc.payNow.toLocaleString("id-ID") + ")";
+        btn.innerText = "âœ“ Bayar Bagian Ini (Rp " + calc.payNow.toLocaleString("id-ID") + ")";
       }
     }
     hitungKembalianSplit();
@@ -5380,7 +5380,7 @@ window.addEventListener("DOMContentLoaded", function () {
 
     var subEl = document.getElementById("split-modal-sub");
     if (subEl) {
-      subEl.innerText = (order.mejaLabel || "-") + " • " + (order.atasNama || "Pelanggan") + " • Total Rp " + Number(order.total || 0).toLocaleString("id-ID");
+      subEl.innerText = (order.mejaLabel || "-") + " â€¢ " + (order.atasNama || "Pelanggan") + " â€¢ Total Rp " + Number(order.total || 0).toLocaleString("id-ID");
     }
     var nameInput = document.getElementById("split-buyer-name");
     if (nameInput) nameInput.value = (order.atasNama || "Pelanggan") + " (Split)";
@@ -5560,7 +5560,7 @@ window.addEventListener("DOMContentLoaded", function () {
         if (typeof simpanRiwayatKeStorage === "function") simpanRiwayatKeStorage();
         renderRiwayatPesanan();
         tutupModalSplitBill();
-        tampilkanToast("✅ Sisa tagihan " + order.mejaLabel + " lunas (Rp " + calc.payNow.toLocaleString("id-ID") + ")!");
+        tampilkanToast("âœ… Sisa tagihan " + order.mejaLabel + " lunas (Rp " + calc.payNow.toLocaleString("id-ID") + ")!");
         if (typeof tampilkanStrukSplitBill === "function") tampilkanStrukSplitBill(order, order.detailItems, calc.payNow, 0, splitMetode);
       });
       return;
@@ -5667,7 +5667,7 @@ window.addEventListener("DOMContentLoaded", function () {
         if (typeof simpanRiwayatKeStorage === "function") simpanRiwayatKeStorage();
         renderRiwayatPesanan();
         tutupModalSplitBill();
-        tampilkanToast("✅ Split bayar Rp " + calc.payNow.toLocaleString("id-ID") + " lunas! Sisa meja: Rp " + calc.remain.toLocaleString("id-ID"));
+        tampilkanToast("âœ… Split bayar Rp " + calc.payNow.toLocaleString("id-ID") + " lunas! Sisa meja: Rp " + calc.remain.toLocaleString("id-ID"));
         if (typeof tampilkanStrukSplitBill === "function") tampilkanStrukSplitBill(order, paidDetailStr, calc.payNow, calc.remain, splitMetode);
       });
     });
@@ -5836,7 +5836,7 @@ window.addEventListener("DOMContentLoaded", function () {
     }
     if (k.selisih === 0) {
       if (selEl) { selEl.innerText = "Pas / Cocok (Rp 0)"; selEl.style.color = "#86EFAC"; }
-      if (pillEl) { pillEl.className = "cash-drawer-pill ok"; pillEl.innerText = "Pas · Rp 0"; }
+      if (pillEl) { pillEl.className = "cash-drawer-pill ok"; pillEl.innerText = "Pas Â· Rp 0"; }
     } else if (k.selisih > 0) {
       var lblOver = "Lebih +Rp " + k.selisih.toLocaleString("id-ID");
       if (selEl) { selEl.innerText = lblOver; selEl.style.color = "#FCD34D"; }
@@ -5849,7 +5849,7 @@ window.addEventListener("DOMContentLoaded", function () {
   };
   window.resetKasLaci = function() {
     if (!isKepalaAdmin()) {
-      if (typeof tampilkanToast === "function") tampilkanToast("🔒 Hanya Kepala Admin yang dapat mereset Kas Laci.");
+      if (typeof tampilkanToast === "function") tampilkanToast("ðŸ”’ Hanya Kepala Admin yang dapat mereset Kas Laci.");
       return;
     }
     var ids = ["kas-modal-awal", "kas-pengeluaran", "kas-uang-fisik"];
@@ -5872,12 +5872,12 @@ window.addEventListener("DOMContentLoaded", function () {
     var jam = now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
     var s = lastShiftSummary;
     var lines = [
-      "*REKAP SHIFT — ANGKRINGAN AMANLAHLEK*",
-      tgl + " • " + jam,
+      "*REKAP SHIFT â€” ANGKRINGAN AMANLAHLEK*",
+      tgl + " â€¢ " + jam,
       "--------------------------------",
-      "• Tunai (Cash) : Rp " + s.tunai.toLocaleString("id-ID") + " (" + s.cTunai + " trx)",
-      "• QRIS         : Rp " + s.qris.toLocaleString("id-ID") + " (" + s.cQris + " trx)",
-      "• Bank JAGO    : Rp " + s.jago.toLocaleString("id-ID") + " (" + s.cJago + " trx)",
+      "â€¢ Tunai (Cash) : Rp " + s.tunai.toLocaleString("id-ID") + " (" + s.cTunai + " trx)",
+      "â€¢ QRIS         : Rp " + s.qris.toLocaleString("id-ID") + " (" + s.cQris + " trx)",
+      "â€¢ Bank JAGO    : Rp " + s.jago.toLocaleString("id-ID") + " (" + s.cJago + " trx)",
       "--------------------------------",
       "*Total Omzet Lunas: Rp " + s.omzet.toLocaleString("id-ID") + "*",
       "Pesanan Selesai: " + s.selesai + " | Belum Dibayar: " + s.belumBayar
@@ -5886,16 +5886,16 @@ window.addEventListener("DOMContentLoaded", function () {
     if (k.modalAwal > 0 || k.pengeluaran > 0 || k.adaFisik) {
       lines.push("--------------------------------");
       lines.push("*HITUNG KAS LACI (TUNAI)*");
-      lines.push("• Modal Awal      : Rp " + k.modalAwal.toLocaleString("id-ID"));
-      lines.push("• Penjualan Tunai : Rp " + k.tunaiShift.toLocaleString("id-ID"));
+      lines.push("â€¢ Modal Awal      : Rp " + k.modalAwal.toLocaleString("id-ID"));
+      lines.push("â€¢ Penjualan Tunai : Rp " + k.tunaiShift.toLocaleString("id-ID"));
       if (k.pengeluaran > 0) {
-        lines.push("• Pengeluaran Kas : -Rp " + k.pengeluaran.toLocaleString("id-ID"));
+        lines.push("â€¢ Pengeluaran Kas : -Rp " + k.pengeluaran.toLocaleString("id-ID"));
       }
-      lines.push("• Seharusnya      : " + (k.seharusnya < 0 ? "-Rp " : "Rp ") + Math.abs(k.seharusnya).toLocaleString("id-ID"));
+      lines.push("â€¢ Seharusnya      : " + (k.seharusnya < 0 ? "-Rp " : "Rp ") + Math.abs(k.seharusnya).toLocaleString("id-ID"));
       if (k.adaFisik) {
-        lines.push("• Uang Fisik      : Rp " + k.uangFisik.toLocaleString("id-ID"));
+        lines.push("â€¢ Uang Fisik      : Rp " + k.uangFisik.toLocaleString("id-ID"));
         var statusSel = k.selisih === 0 ? "Pas (Rp 0)" : (k.selisih > 0 ? "Lebih +Rp " + k.selisih.toLocaleString("id-ID") : "Kurang -Rp " + Math.abs(k.selisih).toLocaleString("id-ID"));
-        lines.push("*• Selisih Kas    : " + statusSel + "*");
+        lines.push("*â€¢ Selisih Kas    : " + statusSel + "*");
       }
     }
     copyTextFallback(lines.join("\n"), "Rekap shift & kas laci tersalin! Siap ditempel ke WhatsApp.");
@@ -5990,7 +5990,7 @@ window.addEventListener("DOMContentLoaded", function () {
       : '<div class="receipt-row"><span>Status Meja</span><strong style="color:#15803d;">Lunas Seluruhnya</strong></div>';
     tampilkanModalStruk({
       judul: "Struk Pisah Bayar (Split Bill)",
-      subjudul: (order.mejaLabel || "Meja") + " • " + waktuStr + " • " + (metode || "Tunai"),
+      subjudul: (order.mejaLabel || "Meja") + " â€¢ " + waktuStr + " â€¢ " + (metode || "Tunai"),
       html:
         '<div class="receipt-row"><span>Atas Nama Meja</span><strong>' + (order.atasNama || "Pelanggan") + '</strong></div>' +
         '<div class="receipt-row"><span>Nomor Meja</span><strong>' + (order.mejaLabel || "-") + '</strong></div>' +
@@ -6064,7 +6064,7 @@ window.addEventListener("DOMContentLoaded", function () {
     if (clearBtn) {
       if (window.filterMejaPetaAktif) {
         clearBtn.className = "table-map-clear-btn show";
-        clearBtn.innerText = "Filter: " + window.filterMejaPetaAktif + " · Tampilkan Semua";
+        clearBtn.innerText = "Filter: " + window.filterMejaPetaAktif + " Â· Tampilkan Semua";
       } else {
         clearBtn.className = "table-map-clear-btn";
       }
@@ -6118,7 +6118,7 @@ window.addEventListener("DOMContentLoaded", function () {
     var a = h < 10 ? "0" + h : String(h);
     var next = (h + 1) % 24;
     var b = next < 10 ? "0" + next : String(next);
-    return a + ":00 – " + b + ":00";
+    return a + ":00 â€“ " + b + ":00";
   }
 
   window.toggleAdminPerfBox = function () {
@@ -6326,7 +6326,7 @@ window.addEventListener("DOMContentLoaded", function () {
     }
     return {
       isOpen: isOpen,
-      reason: isOpen ? "Sesuai Jadwal (" + openStr + " – " + closeStr + " WIB)" : "Di Luar Jam Buka (" + openStr + " – " + closeStr + " WIB)",
+      reason: isOpen ? "Sesuai Jadwal (" + openStr + " â€“ " + closeStr + " WIB)" : "Di Luar Jam Buka (" + openStr + " â€“ " + closeStr + " WIB)",
       openTime: openStr,
       closeTime: closeStr,
       mode: "auto",
@@ -6376,7 +6376,7 @@ window.addEventListener("DOMContentLoaded", function () {
       titleEl.innerText = ev.isOpen ? "Toko BUKA" : "Toko TUTUP";
     }
     if (subEl) {
-      subEl.innerText = ev.reason + (ev.note && !ev.isOpen ? " · " + ev.note : "");
+      subEl.innerText = ev.reason + (ev.note && !ev.isOpen ? " Â· " + ev.note : "");
     }
   }
 
@@ -6387,7 +6387,7 @@ window.addEventListener("DOMContentLoaded", function () {
 
   window.pilihModeStatusToko = function (mode) {
     if (!cekKepalaAdmin()) {
-      if (typeof tampilkanToast === "function") tampilkanToast("🔒 Hanya Kepala Admin yang dapat mengubah mode status toko.");
+      if (typeof tampilkanToast === "function") tampilkanToast("ðŸ”’ Hanya Kepala Admin yang dapat mengubah mode status toko.");
       syncFormAndUI(); // reset UI to actual state
       return;
     }
@@ -6397,7 +6397,7 @@ window.addEventListener("DOMContentLoaded", function () {
 
   window.simpanStatusTokoKasir = function () {
     if (!cekKepalaAdmin()) {
-      if (typeof tampilkanToast === "function") tampilkanToast("🔒 Hanya Kepala Admin yang dapat menyimpan pengaturan status toko.");
+      if (typeof tampilkanToast === "function") tampilkanToast("ðŸ”’ Hanya Kepala Admin yang dapat menyimpan pengaturan status toko.");
       return;
     }
     var oEl = document.getElementById("ss-open-time");
@@ -6598,7 +6598,7 @@ window.addEventListener("DOMContentLoaded", function () {
 
   window.setCollabAktifAdmin = function (isOn) {
     if (!cekKepalaAdmin()) {
-      if (typeof tampilkanToast === "function") tampilkanToast("🔒 Hanya Kepala Admin yang dapat mengubah status Popup Kolaborasi.");
+      if (typeof tampilkanToast === "function") tampilkanToast("ðŸ”’ Hanya Kepala Admin yang dapat mengubah status Popup Kolaborasi.");
       renderFormCollab(); // reset UI to actual state
       return;
     }
@@ -6820,3 +6820,4 @@ window.addEventListener("DOMContentLoaded", function () {
 <!--COLLAB-ADMIN-JS-END-->
 </body>
 </html>
+

@@ -1464,3 +1464,96 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 }
 
 }
+
+/* ==========================================================================
+   6. ORDER HISTORY CARD POLISH — rapi, konsisten, touch target ≥44px
+   ========================================================================== */
+
+/* Kartu utama: padding lebih besar, shadow halus, tinggi konsisten */
+.order-card {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--espresso-200) !important;
+  border-radius: 18px !important;
+  padding: 16px 18px !important;
+  box-shadow: 0 8px 20px rgba(28,15,10,0.06) !important;
+  gap: 14px !important;
+  min-height: 380px !important;
+}
+
+/* Header kartu: tabel + source badge di kiri, status badge di kanan sejajar */
+.order-card-head {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding-bottom: 12px !important;
+  border-bottom: 1px dashed var(--espresso-200) !important;
+  margin-bottom: 12px !important;
+}
+
+/* Nama pelanggan & id/waktu */
+.order-cust-name { font-size: 0.98rem !important; color: var(--espresso-900) !important; font-weight: 800 !important; }
+.order-id-time { font-size: 0.8rem !important; color: var(--espresso-600) !important; font-weight: 600 !important; }
+
+/* Badges di pojok kanan: stack vertikal, tidak meluas */
+.order-badges-col { display: flex !important; flex-direction: column !important; align-items: flex-end !important; gap: 6px !important; }
+
+/* Status & pembayaran pill: touch target ≥44px */
+.order-status-badge, .pay-badge-paid, .pay-badge-check, .pay-badge-unpaid {
+  min-height: 44px !important; padding: 6px 14px !important; font-size: 0.8rem !important;
+  font-weight: 700 !important; border-radius: 999px !important; display: inline-flex !important;
+  align-items: center !important; justify-content: center !important; text-align: center !important;
+}
+
+/* Kotak item: background bersih, padding lebih nyaman */
+.order-items-box {
+  background: #fff !important; border: 1px solid var(--espresso-200) !important; border-radius: 12px !important;
+  padding: 12px 14px !important; font-size: 0.86rem !important; line-height: 1.5 !important;
+}
+
+/* Setiap baris item: label kiri, harga kanan */
+.order-item-row { display: flex !important; justify-content: space-between !important; align-items: center !important; gap: 10px !important; padding: 6px 0 !important; border-bottom: 1px solid #f2ece1 !important; }
+
+/* Tombol aksi: semua ≥44px, rata, tidak ada orphan di baris baru */
+.order-actions {
+  display: flex !important; flex-wrap: wrap !important; gap: 8px !important;
+  padding-top: 12px !important; border-top: 1px solid var(--espresso-200) !important;
+  margin-top: 10px !important; align-items: center !important; justify-content: flex-start !important;
+}
+
+/* Semua tombol dalam order-actions: min-height 44px */
+.order-actions button {
+  min-height: 44px !important; padding: 8px 14px !important; font-size: 0.82rem !important;
+  font-weight: 700 !important; border-radius: 10px !important; border: none !important;
+  cursor: pointer !important; display: inline-flex !important; align-items: center !important;
+  justify-content: center !important; white-space: nowrap !important;
+}
+
+/* Ikon-only tombol (struk, hapus): ukuran konsisten, tidak terlalu kecil */
+.order-actions button.btn-order-secondary,
+.order-actions button.btn-order-delete {
+  min-width: 44px !important; padding: 8px !important; font-size: 1rem !important;
+}
+
+/* Disabled tombol: opacity konsisten, tidak patah */
+.order-actions button[disabled] { opacity: 0.55 !important; filter: grayscale(40%) !important; cursor: not-allowed !important; }
+
+/* Footer pembayaran: metode kiri, total kanan, sejajar */
+.order-pay-info {
+  display: flex !important; justify-content: space-between !important; align-items: baseline !important;
+  gap: 12px !important; font-size: 0.85rem !important; padding-top: 8px !important;
+}
+.order-pay-total { font-size: 1.05rem !important; color: var(--accent-primary) !important; font-weight: 800 !important; white-space: nowrap !important; }
+
+/* Table & source pill: touch target ≥44px */
+.table-pill, .order-source-pill { min-height: 44px !important; padding: 6px 12px !important; font-size: 0.78rem !important; font-weight: 800 !important; border-radius: 999px !important; display: inline-flex !important; align-items: center !important; gap: 6px !important; }
+
+/* Mobile: tombol aksi stack penuh lebar, tidak ada orphan */
+@media (max-width: 900px) {
+  .order-card { min-height: auto !important; padding: 14px 16px !important; }
+  .order-card-head { flex-direction: column !important; align-items: flex-start !important; gap: 8px !important; }
+  .order-badges-col { align-items: flex-start !important; flex-direction: row !important; gap: 8px !important; flex-wrap: wrap !important; }
+  .order-actions { flex-direction: column !important; align-items: stretch !important; gap: 6px !important; }
+  .order-actions button { width: 100% !important; justify-content: center !important; }
+}
