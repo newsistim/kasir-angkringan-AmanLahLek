@@ -56,16 +56,18 @@
     </div>
     <h2 id="login-special-title" aria-label="Login Kasir Admin">Login Kasir Admin</h2>
     <p class="login-editorial-sub">AmanLahLek Coffee Angkringan &middot; POS System</p>
-    <div class="form-group"><label class="field-label" for="admin-user">Username Kasir</label><input type="text" id="admin-user" placeholder="Masukkan Username..." autocomplete="username"></div>
+    <div class="form-group"><label class="field-label" for="admin-user">Username Kasir</label><input type="text" id="admin-user" placeholder="Masukkan Username..." autocomplete="username" autofocus></div>
     <div class="form-group">
       <label class="field-label" for="admin-pass">Password</label>
       <div class="pass-wrapper">
         <input type="password" id="admin-pass" placeholder="Masukkan Password..." autocomplete="current-password" onkeyup="if(event.key==='Enter'||event.keyCode===13) prosesLogin()">
-        <button type="button" class="toggle-pass-btn" onclick="togglePasswordVisibility()" id="toggle-pass-label">Lihat</button>
+        <button type="button" class="toggle-pass-btn" onclick="togglePasswordVisibility()" id="toggle-pass-label" aria-label="Lihat Password">👁️</button>
       </div>
     </div>
-    <button id="login-btn" class="pay-btn" onclick="prosesLogin()">Masuk ke Kasir</button>
-    <p id="login-error"></p>
+    <button id="login-btn" class="pay-btn" onclick="prosesLogin()">
+      <span class="btn-text">Masuk ke Kasir</span>
+    </button>
+    <div id="login-error" style="display:none;"></div>
     <div class="back-link-wrap"><button type="button" class="back-link-btn" onclick="kembaliKeMenuPelanggan()">← Kembali ke Menu Pelanggan</button></div>
   </div>
 </div>
@@ -2638,13 +2640,13 @@ function prosesLogin() {
   var u = String(document.getElementById("admin-user").value || "").trim().replace(/[<>&"]/g, "");
   var p = String(document.getElementById("admin-pass").value || "").trim();
   var btn = document.getElementById("login-btn"),
+    btnText = btn.querySelector('.btn-text'),
     err = document.getElementById("login-error");
   if (!u || !p) {
-    err.innerText = "Username dan Password wajib diisi.";
-    err.style.display = "block";
+    tampilkanToast("Username dan Password wajib diisi.", "error");
     return;
   }
-  btn.innerText = "Memeriksa akun...";
+  btnText.innerText = "Memeriksa...";
   btn.disabled = true;
   err.style.display = "none";
   try {
@@ -2664,18 +2666,19 @@ function prosesLogin() {
         simpanSession("adminAngkringanRole", role);
         bukaHalamanKasir(u, role);
       } else {
-        err.innerText = "Username atau Password salah!";
-        err.style.display = "block";
-        btn.innerText = "Masuk ke Kasir";
+        tampilkanToast("Username atau Password salah!", "error");
+        btnText.innerText = "Masuk ke Kasir";
         btn.disabled = false;
       }
     }).catch(function () {
-      err.innerText = "Gagal terhubung ke server.";
-      err.style.display = "block";
-      btn.innerText = "Masuk ke Kasir";
+      tampilkanToast("Gagal terhubung ke server.", "error");
+      btnText.innerText = "Masuk ke Kasir";
       btn.disabled = false;
     });
-  } catch (e) {}
+  } catch (e) {
+    btnText.innerText = "Masuk ke Kasir";
+    btn.disabled = false;
+  }
 }
 function bukaHalamanKasir(u, role) {
   roleAdminAktif = role || ambilSession("adminAngkringanRole") || "Admin Biasa";
