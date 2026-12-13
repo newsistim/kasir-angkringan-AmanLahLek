@@ -2659,7 +2659,7 @@ function prosesLogin() {
   var timer = setTimeout(function() {
     if (!finished) {
       finished = true;
-      tampilkanToast("Server tidak merespons. Pastikan Google Apps Script sudah di-deploy sebagai 'New Version'.", "error");
+      tampilkanToast("Server tidak merespons. Silakan coba lagi.", "error");
       btnText.innerText = "Masuk ke Kasir";
       btn.disabled = false;
     }
@@ -2670,19 +2670,17 @@ function prosesLogin() {
   try {
     fetch(API_URL, {
       method: "POST",
-      mode: "cors",
-      redirect: "follow",
       headers: {
-        "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+        "Content-Type": "text/plain;charset=utf-8"
       },
-      body: new URLSearchParams({
+      body: JSON.stringify({
         action: "login",
         username: u,
         password: p
-      }).toString()
+      })
     })
     .then(function(res) {
-      console.log("Respons API diterima, status:", res.status, "Redirected:", res.redirected);
+      console.log("Respons API diterima, status:", res.status);
       if (finished) return null;
       return res.json();
     })
@@ -2690,13 +2688,14 @@ function prosesLogin() {
       if (finished || !data) return;
       finished = true;
       clearTimeout(timer);
-      console.log("Data Login:", data);
-      if (data.success) {
+      console.log("Data Login dari Server:", data);
+      if (data && data.success) {
         simpanSession("adminAngkringan", u);
         simpanSession("adminAngkringanRole", data.role || "Admin Biasa");
         bukaHalamanKasir(u, data.role);
       } else {
-        tampilkanToast("Username atau Password salah!", "error");
+        var msg = (data && data.message) ? data.message : "Username atau Password salah!";
+        tampilkanToast(msg, "error");
         btnText.innerText = "Masuk ke Kasir";
         btn.disabled = false;
       }
@@ -2706,13 +2705,18 @@ function prosesLogin() {
       finished = true;
       clearTimeout(timer);
       console.error("Fetch error:", e);
-      tampilkanToast("Gagal terhubung: " + e.message, "error");
+      tampilkanToast("Gagal terhubung ke server.", "error");
       btnText.innerText = "Masuk ke Kasir";
       btn.disabled = false;
     });
   } catch (e) {
     if (finished) return;
     finished = true;
+    clearTimeout(timer);
+    btnText.innerText = "Masuk ke Kasir";
+    btn.disabled = false;
+  }
+}
     clearTimeout(timer);
     btnText.innerText = "Masuk ke Kasir";
     btn.disabled = false;
