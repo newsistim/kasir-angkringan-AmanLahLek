@@ -35,7 +35,7 @@
 
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/kasir.css">
-  <link rel="stylesheet" href="assets/menu-polish.css?v=3.11">
+  <link rel="stylesheet" href="assets/menu-polish.css?v=3.12">
 </head>
 <body>
 <a href="#pos-section" class="taste-skip-link">Langsung ke kasir POS</a>
@@ -2630,7 +2630,7 @@ function togglePasswordVisibility() {
   var i = document.getElementById("admin-pass"),
     l = document.getElementById("toggle-pass-label");
   i.type = i.type === "password" ? "text" : "password";
-  l.innerText = i.type === "password" ? "Lihat" : "Sembunyikan";
+  l.innerHTML = i.type === "password" ? "👁️" : "🙈";
 }
 function kembaliKeMenuPelanggan() {
   window.location.href = "https://newsistim.github.io/kasir-angkringan-AmanLahLek/index.html";
