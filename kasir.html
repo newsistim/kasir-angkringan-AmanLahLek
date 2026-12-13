@@ -2668,24 +2668,21 @@ function prosesLogin() {
     }).then(function (res) {
       return res.json();
     }).then(function (data) {
+      console.log("Login API Response:", data);
       if (data.success) {
         var role = String(data.role || "Admin Biasa").replace(/[<>&"]/g, "");
         simpanSession("adminAngkringan", u);
         simpanSession("adminAngkringanRole", role);
+        console.log("Login berhasil, membuka kasir...");
         bukaHalamanKasir(u, role);
       } else {
+        console.warn("Login gagal (success: false)");
         tampilkanToast("Username atau Password salah!", "error");
         btnText.innerText = "Masuk ke Kasir";
         btn.disabled = false;
       }
     }).catch(function (e) {
-      if (e.name === "AbortError") {
-        tampilkanToast("Login terlalu lama, coba lagi.", "error");
-      } else {
-        tampilkanToast("Gagal terhubung ke server.", "error");
-      }
-      btnText.innerText = "Masuk ke Kasir";
-      btn.disabled = false;
+      console.error("Login Fetch Exception:", e);
     }).finally(function () {
       clearTimeout(timer);
     });
