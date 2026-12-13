@@ -2655,30 +2655,37 @@ function prosesLogin() {
   btn.disabled = true;
   err.style.display = "none";
   
-  var ctrl = new AbortController();
-  var timer = setTimeout(function () { 
-    ctrl.abort(); 
-    btnText.innerText = "Masuk ke Kasir";
-    btn.disabled = false;
-    tampilkanToast("Koneksi ke server terlalu lama.", "error");
-  }, 9000);
+  var finished = false;
+  var timer = setTimeout(function () {
+    if (!finished) {
+      finished = true;
+      tampilkanToast("Koneksi ke server terlalu lama.", "error");
+      btnText.innerText = "Masuk ke Kasir";
+      btn.disabled = false;
+    }
+  }, 10000);
 
   try {
     fetch(API_URL, {
       method: "POST",
-      redirect: 'follow',
-      signal: ctrl.signal,
+      mode: "cors",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
       body: JSON.stringify({
         action: "login",
         username: u,
         password: p
       })
     }).then(function (res) {
-      clearTimeout(timer);
+      if (finished) return null;
       return res.json();
     }).then(function (data) {
+      if (finished || !data) return;
+      finished = true;
+      clearTimeout(timer);
       console.log("Login API Response:", data);
-      if (data && data.success) {
+      if (data.success) {
         var role = String(data.role || "Admin Biasa").replace(/[<>&"]/g, "");
         simpanSession("adminAngkringan", u);
         simpanSession("adminAngkringanRole", role);
@@ -2689,6 +2696,8 @@ function prosesLogin() {
         btn.disabled = false;
       }
     }).catch(function (e) {
+      if (finished) return;
+      finished = true;
       clearTimeout(timer);
       console.error("Login Fetch Exception:", e);
       tampilkanToast("Gagal terhubung ke server.", "error");
@@ -2696,6 +2705,8 @@ function prosesLogin() {
       btn.disabled = false;
     });
   } catch (e) {
+    if (finished) return;
+    finished = true;
     clearTimeout(timer);
     tampilkanToast("Terjadi kesalahan sistem.", "error");
     btnText.innerText = "Masuk ke Kasir";
