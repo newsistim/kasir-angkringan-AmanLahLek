@@ -2645,8 +2645,7 @@ function prosesLogin() {
   var u = String(document.getElementById("admin-user").value || "").trim().replace(/[<>&"]/g, "");
   var p = String(document.getElementById("admin-pass").value || "").trim();
   var btn = document.getElementById("login-btn"),
-      btnText = btn.querySelector('.btn-text'),
-      err = document.getElementById("login-error");
+      btnText = btn.querySelector('.btn-text');
 
   if (!u || !p) {
     tampilkanToast("Username dan Password wajib diisi.", "error");
@@ -2655,16 +2654,16 @@ function prosesLogin() {
 
   btnText.innerText = "Memeriksa...";
   btn.disabled = true;
-  var finished = false;
 
+  var finished = false;
   var timer = setTimeout(function() {
     if (!finished) {
       finished = true;
-      tampilkanToast("Koneksi lambat, silakan coba lagi.", "error");
+      tampilkanToast("Server tidak merespons. Pastikan Google Apps Script sudah di-deploy sebagai 'New Version'.", "error");
       btnText.innerText = "Masuk ke Kasir";
       btn.disabled = false;
     }
-  }, 12000);
+  }, 15000);
 
   console.log("Mencoba login untuk:", u);
 
@@ -2672,14 +2671,15 @@ function prosesLogin() {
     fetch(API_URL, {
       method: "POST",
       mode: "cors",
+      redirect: "follow",
       headers: {
-        "Content-Type": "text/plain;charset=UTF-8"
+        "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
       },
-      body: JSON.stringify({
+      body: new URLSearchParams({
         action: "login",
         username: u,
         password: p
-      })
+      }).toString()
     })
     .then(function(res) {
       console.log("Respons API diterima, status:", res.status, "Redirected:", res.redirected);
@@ -2706,7 +2706,7 @@ function prosesLogin() {
       finished = true;
       clearTimeout(timer);
       console.error("Fetch error:", e);
-      tampilkanToast("Gagal terhubung ke server: " + e.message, "error");
+      tampilkanToast("Gagal terhubung: " + e.message, "error");
       btnText.innerText = "Masuk ke Kasir";
       btn.disabled = false;
     });
