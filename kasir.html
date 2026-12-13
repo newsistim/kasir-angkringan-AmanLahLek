@@ -2672,15 +2672,14 @@ function prosesLogin() {
     fetch(API_URL, {
       method: "POST",
       mode: "cors",
-      redirect: "follow",
       headers: {
-        "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+        "Content-Type": "text/plain;charset=UTF-8"
       },
-      body: new URLSearchParams({
+      body: JSON.stringify({
         action: "login",
         username: u,
         password: p
-      }).toString()
+      })
     })
     .then(function(res) {
       console.log("Respons API diterima, status:", res.status, "Redirected:", res.redirected);
