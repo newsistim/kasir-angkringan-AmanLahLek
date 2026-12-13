@@ -35,7 +35,7 @@
 
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/kasir.css">
-  <link rel="stylesheet" href="assets/menu-polish.css?v=3.14">
+  <link rel="stylesheet" href="assets/menu-polish.css?v=3.15">
 </head>
 <body>
 <a href="#pos-section" class="taste-skip-link">Langsung ke kasir POS</a>
@@ -2654,11 +2654,19 @@ function prosesLogin() {
   btnText.innerText = "Memeriksa...";
   btn.disabled = true;
   err.style.display = "none";
+  
   var ctrl = new AbortController();
-  var timer = setTimeout(function () { ctrl.abort(); }, 15000);
+  var timer = setTimeout(function () { 
+    ctrl.abort(); 
+    btnText.innerText = "Masuk ke Kasir";
+    btn.disabled = false;
+    tampilkanToast("Koneksi ke server terlalu lama.", "error");
+  }, 9000);
+
   try {
     fetch(API_URL, {
       method: "POST",
+      redirect: 'follow',
       signal: ctrl.signal,
       body: JSON.stringify({
         action: "login",
@@ -2666,35 +2674,30 @@ function prosesLogin() {
         password: p
       })
     }).then(function (res) {
+      clearTimeout(timer);
       return res.json();
     }).then(function (data) {
       console.log("Login API Response:", data);
-      if (data.success) {
+      if (data && data.success) {
         var role = String(data.role || "Admin Biasa").replace(/[<>&"]/g, "");
         simpanSession("adminAngkringan", u);
         simpanSession("adminAngkringanRole", role);
-        console.log("Login berhasil, membuka kasir...");
         bukaHalamanKasir(u, role);
       } else {
-        console.warn("Login gagal (success: false)");
         tampilkanToast("Username atau Password salah!", "error");
         btnText.innerText = "Masuk ke Kasir";
         btn.disabled = false;
       }
     }).catch(function (e) {
+      clearTimeout(timer);
       console.error("Login Fetch Exception:", e);
-      if (e.name === "AbortError") {
-        tampilkanToast("Login terlalu lama, coba lagi.", "error");
-      } else {
-        tampilkanToast("Gagal terhubung ke server. Coba lagi.", "error");
-      }
+      tampilkanToast("Gagal terhubung ke server.", "error");
       btnText.innerText = "Masuk ke Kasir";
       btn.disabled = false;
-    }).finally(function () {
-      clearTimeout(timer);
     });
   } catch (e) {
     clearTimeout(timer);
+    tampilkanToast("Terjadi kesalahan sistem.", "error");
     btnText.innerText = "Masuk ke Kasir";
     btn.disabled = false;
   }
@@ -6819,6 +6822,6 @@ window.addEventListener("DOMContentLoaded", function () {
 <!-- Script Login Loading & Touch Target Cek (dinonaktifkan — logika loading ditangani prosesLogin) -->
 <!--COLLAB-ADMIN-JS-END-->
 </body>
-  <script src="assets/js-polish.js" defer></script>
+  <script src="assets/js-polish.js?v=2" defer></script>
 
 </html>
