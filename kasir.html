@@ -2683,6 +2683,13 @@ function prosesLogin() {
       }
     }).catch(function (e) {
       console.error("Login Fetch Exception:", e);
+      if (e.name === "AbortError") {
+        tampilkanToast("Login terlalu lama, coba lagi.", "error");
+      } else {
+        tampilkanToast("Gagal terhubung ke server. Coba lagi.", "error");
+      }
+      btnText.innerText = "Masuk ke Kasir";
+      btn.disabled = false;
     }).finally(function () {
       clearTimeout(timer);
     });
