@@ -2717,11 +2717,6 @@ function prosesLogin() {
     btn.disabled = false;
   }
 }
-    clearTimeout(timer);
-    btnText.innerText = "Masuk ke Kasir";
-    btn.disabled = false;
-  }
-}
 function bukaHalamanKasir(u, role) {
   roleAdminAktif = role || ambilSession("adminAngkringanRole") || "Admin Biasa";
   var kepala = isKepalaAdmin();
