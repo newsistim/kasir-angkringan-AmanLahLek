@@ -50,27 +50,60 @@
 
 <!-- Login Admin -->
 <div id="login-overlay">
-  <div class="login-box" data-taste-enter="1">
-    <div class="login-logo-frame">
-      <img decoding="async" src="https://newsistim.github.io/kasir-angkringan-AmanLahLek/logo.jpg" onerror="this.onerror=null;this.src='./logo.jpg';" alt="Logo AmanLahLek Coffee Angkringan">
-    </div>
-    <h2 id="login-special-title" aria-label="Login Kasir Admin">Login Kasir Admin</h2>
-    <p class="login-editorial-sub">AmanLahLek Coffee Angkringan &middot; POS System</p>
-    <div class="form-group"><label class="field-label" for="admin-user">Username Kasir</label><input type="text" id="admin-user" placeholder="Masukkan Username..." autocomplete="username" autofocus></div>
-    <div class="form-group">
-      <label class="field-label" for="admin-pass">Password</label>
-      <div class="pass-wrapper">
-        <input type="password" id="admin-pass" placeholder="Masukkan Password..." autocomplete="current-password" onkeyup="if(event.key==='Enter'||event.keyCode===13) prosesLogin()">
-        <button type="button" class="toggle-pass-btn" onclick="togglePasswordVisibility()" id="toggle-pass-label" aria-label="Lihat Password" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+  <div class="auth-wrapper">
+    <div class="auth-form-side">
+      <div class="auth-form-container">
+        <div class="auth-header">
+           <img src="https://newsistim.github.io/kasir-angkringan-AmanLahLek/logo.jpg" alt="Logo AmanLahLek" class="auth-logo">
+           <h1>Login Admin</h1>
+           <p>Sistem Kasir Angkringan AmanLahLek</p>
+        </div>
+        <form onsubmit="event.preventDefault(); prosesLogin();" class="auth-form">
+          <div class="form-group">
+            <label for="admin-user">Username</label>
+            <input type="text" id="admin-user" placeholder="Masukkan Username..." autocomplete="username" autofocus required>
+          </div>
+          <div class="form-group">
+            <label for="admin-pass">Password</label>
+            <div class="pass-wrapper">
+              <input type="password" id="admin-pass" placeholder="Password..." autocomplete="current-password" required>
+              <button type="button" class="toggle-pass-btn" onclick="togglePasswordVisibility()" id="toggle-pass-label" aria-label="Lihat Password">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <button type="submit" id="login-btn" class="auth-submit-btn">
+            <span class="btn-text">Masuk ke Kasir</span>
+          </button>
+        </form>
+        <div id="login-error"></div>
+        <button type="button" class="back-link" onclick="kembaliKeMenuPelanggan()">← Kembali ke Menu Pelanggan</button>
       </div>
     </div>
-    <button id="login-btn" class="pay-btn" onclick="prosesLogin()">
-      <span class="btn-text">Masuk ke Kasir</span>
-    </button>
-    <div id="login-error" style="display:none;"></div>
-    <div class="back-link-wrap"><button type="button" class="back-link-btn" onclick="kembaliKeMenuPelanggan()">← Kembali ke Menu Pelanggan</button></div>
+    <div class="auth-visual-side">
+      <div class="visual-quote-wrap">
+         <blockquote>
+            <p>“<span id="typewriter-quote">Sistem kasir profesional untuk angkringan Anda.</span>”</p>
+            <cite>— AmanLahLek POS</cite>
+         </blockquote>
+      </div>
+    </div>
   </div>
 </div>
+<script>
+  // Sederhana typewriter untuk visual
+  const quote = "Sistem kasir profesional untuk angkringan Anda.";
+  const el = document.getElementById('typewriter-quote');
+  let i = 0;
+  function type() {
+    if (i < quote.length) {
+      el.innerText = quote.substring(0, i + 1);
+      i++;
+      setTimeout(type, 60);
+    }
+  }
+  setTimeout(type, 1000);
+</script>
 
 
 <!-- Modal Pisah Bayar (Split Bill Per Item & Bagi Rata) -->
