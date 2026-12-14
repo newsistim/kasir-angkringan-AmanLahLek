@@ -2720,7 +2720,7 @@ function prosesLogin() {
 function bukaHalamanKasir(u, role) {
   roleAdminAktif = role || ambilSession("adminAngkringanRole") || "Admin Biasa";
   var kepala = isKepalaAdmin();
-  document.getElementById("login-overlay").style.display = "none";
+  document.getElementById("login-overlay").style.setProperty("display", "none", "important");
   document.getElementById("admin-info").innerHTML = "Kasir aktif: <strong>".concat(u, "</strong> <span class=\"role-badge ").concat(kepala ? 'kepala' : 'biasa', "\">").concat(kepala ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h20L20 7l-5 4-3-6-3 6-5-4-2 11z"/></svg><span>Kepala Admin</span>' : '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Admin Biasa</span>', "</span>");
   aktifkanAudioNotifikasi();
   initialOrderSyncDone = false;
@@ -2746,7 +2746,9 @@ function logoutAdmin() {
   hapusSession("adminAngkringanRole");
   roleAdminAktif = "Admin Biasa";
   if (pollTimer) clearInterval(pollTimer);
-  document.getElementById("login-overlay").style.display = "flex";
+  document.getElementById("login-overlay").style.setProperty("display", "flex", "important");
+  var loginBtn = document.getElementById("login-btn");
+  if (loginBtn) { loginBtn.disabled = false; var loginBtnText = loginBtn.querySelector(".btn-text"); if (loginBtnText) loginBtnText.innerText = "Masuk ke Kasir"; }
 }
 function cekStokHabisDariServer(item) {
   var raw = String(item.nama || "").toLowerCase();

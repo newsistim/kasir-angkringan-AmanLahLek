@@ -1926,7 +1926,7 @@ button { overflow: hidden; position: relative; }
   z-index: 100000 !important; padding: 24px !important; overflow-y: auto !important;
 }
 .login-box {
-  position: relative !important; z-index: 2 !important;
+  position: relative !important; z-index: 100000 !important;
   background: rgba(255,255,255,0.06) !important;
   border: 1px solid rgba(251,230,178,0.4) !important;
   border-top: 1px solid rgba(251,230,178,0.65) !important;
