@@ -35,7 +35,10 @@
 
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/kasir.css">
-  <link rel="stylesheet" href="assets/menu-polish.css?v=3.15">
+  <link rel="stylesheet" href="assets/menu-polish.css?v=3.20">
+  
+  
+  <script crossorigin src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 </head>
 <body>
 <a href="#pos-section" class="taste-skip-link">Langsung ke kasir POS</a>
@@ -52,9 +55,9 @@
 <div id="login-overlay">
   <div class="auth-wrapper">
     <div class="auth-form-side">
-      <div class="auth-form-container">
+      <div class="auth-card">
         <div class="auth-header">
-           <img src="https://newsistim.github.io/kasir-angkringan-AmanLahLek/logo.jpg" alt="Logo AmanLahLek" class="auth-logo">
+           <div class="auth-logo-wrapper"><img src="logo.jpg" alt="Logo AmanLahLek" class="auth-logo"></div>
            <h1>Login Admin</h1>
            <p>Sistem Kasir Angkringan AmanLahLek</p>
         </div>
@@ -73,25 +76,24 @@
             </div>
           </div>
           <button type="submit" id="login-btn" class="auth-submit-btn">
-            <span class="btn-text">Masuk ke Kasir</span>
+            <span class="btn-text">Masuk ke Kasir</span><span class="btn-shine"></span>
           </button>
         </form>
         <div id="login-error"></div>
-        <button type="button" class="back-link" onclick="kembaliKeMenuPelanggan()">← Kembali ke Menu Pelanggan</button>
+        <div class="auth-footer"><button type="button" class="back-link" onclick="kembaliKeMenuPelanggan()">&#8592; Kembali ke Menu Pelanggan</button></div>
       </div>
     </div>
     <div class="auth-visual-side">
       <div class="visual-quote-wrap">
          <blockquote>
-            <p>“<span id="typewriter-quote">Sistem kasir profesional untuk angkringan Anda.</span>”</p>
-            <cite>— AmanLahLek POS</cite>
+            <p>&ldquo;<span id="typewriter-quote">Sistem kasir profesional untuk angkringan Anda.</span>&rdquo;</p>
+            <cite>&mdash; AmanLahLek POS</cite>
          </blockquote>
       </div>
     </div>
   </div>
 </div>
 <script>
-  // Sederhana typewriter untuk visual
   const quote = "Sistem kasir profesional untuk angkringan Anda.";
   const el = document.getElementById('typewriter-quote');
   let i = 0;
@@ -104,7 +106,6 @@
   }
   setTimeout(type, 1000);
 </script>
-
 
 <!-- Modal Pisah Bayar (Split Bill Per Item & Bagi Rata) -->
 <div id="split-bill-modal" class="modal-backdrop">
@@ -2925,7 +2926,7 @@ function renderMenuTerkelompok() {
     delete grup[km];
     var sec = document.createElement("div");
     sec.className = "category-section";
-    sec.innerHTML = "<div class=\"category-header\"><div class=\"category-title\"><span class=\"cat-icon-medallion\" aria-hidden=\"true\">".concat(ikonMap[kat] || "<svg class=\"cat-svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>", "</span><span class=\"cat-title-text\">").concat(km, "</span></div><span class=\"category-count\">").concat(items.length, " menu</span></div>");
+    sec.innerHTML = "<div class=\"category-header premium-header\"><div class=\"category-title\"><span class=\"cat-icon-medallion\" aria-hidden=\"true\">".concat(ikonMap[kat] || "<svg class=\"cat-svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>", "</span><span class=\"cat-title-text\">").concat(km, "</span></div><span class=\"category-count\">").concat(items.length, " menu</span></div>");
     var grid = document.createElement("div");
     grid.className = "grid";
     items.forEach(function (item) {
@@ -6878,3 +6879,54 @@ window.addEventListener("DOMContentLoaded", function () {
 
 </html>
 
+
+
+<style id="premium-category-fix">
+  .category-header.premium-header-applied {
+    border-bottom: none !important;
+    margin-bottom: 22px !important;
+    padding-bottom: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+  .category-header.premium-header-applied .category-title {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    font-family: 'Instrument Serif', Georgia, serif !important;
+    font-size: 1.8rem !important;
+    color: #241c13 !important;
+    letter-spacing: -0.01em !important;
+  }
+  .category-header.premium-header-applied .cat-icon-medallion {
+    width: 38px !important;
+    height: 38px !important;
+    background: linear-gradient(135deg, #f7dfac, #d4a146) !important;
+    color: #2a2016 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 12px rgba(212, 161, 70, 0.25) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .category-header.premium-header-applied .category-count {
+    font-size: 0.72rem !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.1em !important;
+    background: #efeae3 !important;
+    color: #6b563f !important;
+    border: 1px solid rgba(199, 163, 93, 0.25) !important;
+    border-radius: 999px !important;
+    padding: 5px 14px !important;
+    box-shadow: inset 0 1px 2px rgba(255,255,255,0.6) !important;
+  }
+</style>
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(function(registrations) {
+      for(let registration of registrations) { registration.unregister(); }
+    });
+  }
+</script>
