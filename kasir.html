@@ -2746,7 +2746,9 @@ function logoutAdmin() {
   hapusSession("adminAngkringanRole");
   roleAdminAktif = "Admin Biasa";
   if (pollTimer) clearInterval(pollTimer);
+  // Reset login state: tampilkan overlay login kembali dan aktifkan tombol login
   document.getElementById("login-overlay").style.setProperty("display", "flex", "important");
+  document.getElementById("login-btn").disabled = false;
   var loginBtn = document.getElementById("login-btn");
   if (loginBtn) { loginBtn.disabled = false; var loginBtnText = loginBtn.querySelector(".btn-text"); if (loginBtnText) loginBtnText.innerText = "Masuk ke Kasir"; }
 }
@@ -6842,3 +6844,4 @@ window.addEventListener("DOMContentLoaded", function () {
   <script src="assets/js-polish.js?v=2" defer></script>
 
 </html>
+

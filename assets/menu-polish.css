@@ -1944,6 +1944,7 @@ button { overflow: hidden; position: relative; }
   border-radius: 28px !important; padding: 1px !important;
   background: linear-gradient(135deg, #fbe6b2 0%, #d49a35 40%, #c84b17 100%) !important;
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
   -webkit-mask-composite: xor !important; mask-composite: exclude !important;
   pointer-events: none !important;
   opacity: 0.95 !important;
