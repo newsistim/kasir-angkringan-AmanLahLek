@@ -1923,7 +1923,7 @@ button { overflow: hidden; position: relative; }
   display: -webkit-flex !important; display: flex !important;
   -webkit-align-items: center !important; align-items: center !important;
   -webkit-justify-content: center !important; justify-content: center !important;
-  z-index: 9999 !important; padding: 24px !important; overflow-y: auto !important;
+  z-index: 100000 !important; padding: 24px !important; overflow-y: auto !important;
 }
 .login-box {
   position: relative !important; z-index: 2 !important;
