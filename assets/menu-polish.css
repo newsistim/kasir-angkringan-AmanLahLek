@@ -1195,6 +1195,11 @@ header {
   100% { background-position: 0% 0%; }
 }
 
+.grid .card {
+  position: relative !important;
+  overflow: visible !important;
+}
+
 .grid .card::after {
   content: "" !important;
   position: absolute !important;
