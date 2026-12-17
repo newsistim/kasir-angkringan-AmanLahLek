@@ -1263,6 +1263,21 @@ header {
 }
 
 /* ==========================================================================
+   MENU GRID — FLEXBOX CENTERING
+   Menengahkan kartu menu di tengah halaman (bukan rata kiri seperti Grid auto-fill).
+   ========================================================================== */
+
+.grid {
+  display: -webkit-flex !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  -webkit-justify-content: center !important;
+  justify-content: center !important;
+  gap: 15px !important;
+  grid-template-columns: none !important;
+}
+
+/* ==========================================================================
    BOTTOM BAR — FLEXBOX LAYOUT (ESTIMATOR + LIVE CHAT FAB)
    Mencegah overlap di iPhone Safari & Android, dengan safe area support.
    ========================================================================== */
