@@ -1261,6 +1261,8 @@ header {
 .toolbar-boardgame-btn:hover {
   background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%) !important;
 }
+}
+}
 
 /* ==========================================================================
    LIVE CHAT FAB vs ESTIMATOR BAR — HINDARI OVERLAP
