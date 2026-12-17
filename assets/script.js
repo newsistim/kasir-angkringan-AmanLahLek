@@ -474,7 +474,16 @@ function formatItemOrderText(i, tagSuhu) {
       return i.nama + " [Double Telur (2 Telur)]" + tagCat + " (" + jmlTelur + "x)";
     }
   }
-  return "".concat(i.nama).concat(tagSuhu, tagCat, " (").concat(i.qty, "x)");
+  var suhuBadge = "";
+  if (tagSuhu && tagSuhu.startsWith(" [")) {
+    var suhuValue = tagSuhu.substring(2, tagSuhu.length - 1);
+    if (suhuValue === "HOT") {
+      suhuBadge = ' <span class="est-badge-suhu hot">HOT</span>';
+    } else if (suhuValue === "ICE") {
+      suhuBadge = ' <span class="est-badge-suhu ice">ICE</span>';
+    }
+  }
+  return "".concat(i.nama).concat(suhuBadge).concat(tagCat, " (").concat(i.qty, "x)");
 }
 function toggleDownloadQris() {
   var drawer = document.getElementById("qris-download-drawer");
