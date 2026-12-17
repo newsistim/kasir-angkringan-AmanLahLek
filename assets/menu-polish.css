@@ -1213,11 +1213,7 @@ header {
   background-size: 300% 300% !important;
   animation: shine-border-sweep 3s linear infinite !important;
   pointer-events: none !important;
-  z-index: -1 !important;
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
-  mask-composite: exclude !important;
-  -webkit-mask-composite: xor !important;
+  z-index: 1 !important;
   opacity: 0.85 !important;
   box-sizing: border-box !important;
 }
