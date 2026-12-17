@@ -302,7 +302,7 @@ body {
   flex-direction: column !important;
   justify-content: space-between !important;
   position: relative !important;
-  overflow: hidden !important;
+  overflow: visible !important;
   cursor: pointer !important;
   box-sizing: border-box !important;
 }
@@ -1198,24 +1198,25 @@ header {
 .grid .card::after {
   content: "" !important;
   position: absolute !important;
-  inset: 0 !important;
+  inset: -2px !important;
   border-radius: inherit !important;
-  padding: 1.5px !important;
-  background: radial-gradient(
-    circle at 50% 50%,
+  background: conic-gradient(
+    from 0deg,
     transparent 0%,
-    transparent 40%,
-    rgba(212, 161, 70, 0.7) 50%,
-    transparent 60%,
+    transparent 15%,
+    rgba(212, 161, 70, 0.9) 25%,
+    rgba(200, 75, 23, 0.8) 35%,
+    rgba(212, 161, 70, 0.9) 45%,
+    transparent 55%,
     transparent 100%
   ) !important;
   background-size: 300% 300% !important;
   animation: shine-border-sweep 3s linear infinite !important;
   pointer-events: none !important;
-  z-index: 10 !important;
+  z-index: -1 !important;
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
-  mask-composite: exclude !important;
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
+  mask-composite: exclude !important;
   -webkit-mask-composite: xor !important;
   opacity: 0.85 !important;
   box-sizing: border-box !important;
@@ -1229,12 +1230,14 @@ header {
 .grid .card.out-of-stock::after {
   animation: none !important;
   opacity: 0.3 !important;
-  background: radial-gradient(
-    circle at 50% 50%,
+  background: conic-gradient(
+    from 0deg,
     transparent 0%,
-    transparent 40%,
-    rgba(199, 163, 93, 0.2) 50%,
-    transparent 60%,
+    transparent 15%,
+    rgba(199, 163, 93, 0.3) 25%,
+    rgba(199, 163, 93, 0.2) 35%,
+    rgba(199, 163, 93, 0.3) 45%,
+    transparent 55%,
     transparent 100%
   ) !important;
 }
