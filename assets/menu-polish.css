@@ -1261,18 +1261,13 @@ header {
 .toolbar-boardgame-btn:hover {
   background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%) !important;
 }
-}
-}
 
 /* ==========================================================================
    LIVE CHAT FAB vs ESTIMATOR BAR — HINDARI OVERLAP
-   Memberikan ruang kanan pada estimator-bar agar tidak menutupi tombol
-   Live Chat FAB di pojok kanan bawah.
    ========================================================================== */
-
 .estimator-bar {
   left: 16px !important;
-  right: 170px !important;
+  right: 110px !important;
   transform: none !important;
   width: auto !important;
   max-width: none !important;
@@ -1282,30 +1277,6 @@ header {
 @media (max-width: 600px) {
   .estimator-bar {
     left: 12px !important;
-    right: 140px !important;
+    right: 95px !important;
   }
 }
-}
-
-/* ==========================================================================
-   LIVE CHAT FAB vs ESTIMATOR BAR � HINDARI OVERLAP
-   Memberikan ruang kanan pada estimator-bar agar tidak menutupi tombol
-   Live Chat FAB di pojok kanan bawah.
-   ========================================================================== */
-
-.estimator-bar {
-  left: 16px !important;
-  right: 170px !important;
-  transform: none !important;
-  width: auto !important;
-  max-width: none !important;
-  box-sizing: border-box !important;
-}
-
-@media (max-width: 600px) {
-  .estimator-bar {
-    left: 12px !important;
-    right: 140px !important;
-  }
-}
-
