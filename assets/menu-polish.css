@@ -1076,6 +1076,13 @@ header {
   color: #0277bd !important;
   border-color: #b3e5fc !important;
 }
+/* Label teks dengan emoji untuk kontras lebih jelas */
+.temp-label-text {
+  font-weight: 900 !important;
+  font-size: 0.82rem !important;
+  letter-spacing: 0.02em !important;
+  vertical-align: middle !important;
+}
 
 /* --- Empty Cart State --- */
 .empty-cart-medallion {
@@ -1253,6 +1260,18 @@ header {
 }
 .toolbar-boardgame-btn:hover {
   background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%) !important;
+
+/* --- Hindari overlap Live Chat FAB dengan Estimator Bar --- */
+.estimator-bar {
+  padding-right: 120px !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 600px) {
+  .estimator-bar {
+    padding-right: 90px !important;
+  }
+}
   color: #fff !important;
   border-color: #1d4ed8 !important;
   transform: translateY(-2px) !important;
