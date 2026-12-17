@@ -1329,14 +1329,16 @@ header {
 /* ==========================================================================
    MENU CARD — SHINE BORDER (CSS murni, tanpa React)
    Memberikan efek borolan menyala di setiap kartu menu.
+   Proyek ini menggunakan class `.card` (bukan `.menu-card`) untuk
+   kartu menu yang di-render oleh JS.
    ========================================================================== */
 
-.menu-card {
+.grid .card {
   position: relative !important;
   overflow: hidden !important;
 }
 
-.menu-card::before {
+.grid .card::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -1366,8 +1368,39 @@ header {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .menu-card::before {
+  .grid .card::before {
     animation: none;
     background-position: 30% 30%;
   }
+}
+
+/* Pastikan shine border tidak menumpuk di kartu board game (class .bg-card) */
+.boardgame-section .bg-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.boardgame-section .bg-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  padding: 1px;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  background-image: radial-gradient(
+    circle at 30% 30%,
+    transparent,
+    transparent,
+    color-mix(in oklch, var(--espresso-900) 50%, transparent),
+    transparent,
+    transparent
+  );
+  background-size: 300% 300%;
+  animation: shine-border 12s linear infinite;
+  z-index: 1;
+  opacity: 0.8; /* Kurangi opacity untuk board game agar tidak terlaju */
 }
