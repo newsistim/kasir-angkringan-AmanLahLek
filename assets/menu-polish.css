@@ -1269,7 +1269,7 @@ header {
   position: fixed !important;
   bottom: calc(16px + env(safe-area-inset-bottom,0px)) !important;
   left: 16px !important;
-  right: 110px !important;
+  right: 200px !important;
   transform: none !important;
   width: auto !important;
   max-width: none !important;
@@ -1279,7 +1279,7 @@ header {
 @media (max-width: 600px) {
   .estimator-bar {
     left: 12px !important;
-    right: 95px !important;
+    right: 180px !important;
     bottom: calc(12px + env(safe-area-inset-bottom,0px)) !important;
   }
 }
