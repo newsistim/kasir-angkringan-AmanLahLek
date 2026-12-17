@@ -1263,38 +1263,50 @@ header {
 }
 
 /* ==========================================================================
-   LIVE CHAT FAB vs ESTIMATOR BAR — HINDARI OVERLAP
+   BOTTOM BAR — FLEXBOX LAYOUT (ESTIMATOR + LIVE CHAT FAB)
+   Mencegah overlap di iPhone Safari & Android, dengan safe area support.
    ========================================================================== */
-.estimator-bar {
+
+#bottom-bar-wrapper {
   position: fixed !important;
-  bottom: calc(16px + env(safe-area-inset-bottom,0px)) !important;
-  left: 16px !important;
-  right: 200px !important;
-  transform: none !important;
-  width: auto !important;
-  max-width: none !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  display: -webkit-flex !important;
+  display: flex !important;
+  -webkit-justify-content: space-between !important;
+  justify-content: space-between !important;
+  -webkit-align-items: flex-end !important;
+  align-items: flex-end !important;
+  padding: 16px !important;
+  padding-bottom: calc(16px + env(safe-area-inset-bottom,0px)) !important;
+  gap: 16px !important;
+  z-index: 1000 !important;
   box-sizing: border-box !important;
 }
 
-@media (max-width: 600px) {
-  .estimator-bar {
-    left: 12px !important;
-    right: 180px !important;
-    bottom: calc(12px + env(safe-area-inset-bottom,0px)) !important;
-  }
+#bottom-bar-wrapper .estimator-bar {
+  position: static !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  transform: none !important;
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
 }
 
-/* ==========================================================================
-   LIVE CHAT FAB — IPHONE SAFARI SAFE AREA
-   Mencegah tombol Live Chat FAB tertutup navigasi bawah Safari di iPhone.
-   ========================================================================== */
-
-.livechat-fab {
-  bottom: calc(18px + env(safe-area-inset-bottom,0px)) !important;
+#bottom-bar-wrapper .livechat-fab {
+  position: static !important;
+  bottom: auto !important;
+  right: auto !important;
+  margin: 0 !important;
 }
 
 @media (max-width: 600px) {
-  .livechat-fab {
-    bottom: calc(14px + env(safe-area-inset-bottom,0px)) !important;
+  #bottom-bar-wrapper {
+    padding: 12px !important;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom,0px)) !important;
+    gap: 12px !important;
   }
 }
