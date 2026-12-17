@@ -1205,42 +1205,47 @@ header {
   position: absolute !important;
   inset: -2px !important;
   border-radius: inherit !important;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0%,
-    transparent 15%,
-    rgba(212, 161, 70, 0.9) 25%,
-    rgba(200, 75, 23, 0.8) 35%,
-    rgba(212, 161, 70, 0.9) 45%,
-    transparent 55%,
-    transparent 100%
+  background: linear-gradient(
+    45deg,
+    #d4a146 0%,
+    #fbe6b2 25%,
+    #d4a146 50%,
+    #fbe6b2 75%,
+    #d4a146 100%
   ) !important;
-  background-size: 300% 300% !important;
+  background-size: 200% 200% !important;
   animation: shine-border-sweep 3s linear infinite !important;
   pointer-events: none !important;
   z-index: 1 !important;
-  opacity: 0.85 !important;
+  opacity: 0.9 !important;
   box-sizing: border-box !important;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0) border-box !important;
+  -webkit-mask-composite: destination-out !important;
+  mask-composite: exclude !important;
 }
 
 .grid .card:hover:not(.out-of-stock)::after {
-  animation-duration: 2s !important;
+  animation-duration: 1.5s !important;
   opacity: 1 !important;
 }
 
 .grid .card.out-of-stock::after {
   animation: none !important;
-  opacity: 0.3 !important;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0%,
-    transparent 15%,
-    rgba(199, 163, 93, 0.3) 25%,
-    rgba(199, 163, 93, 0.2) 35%,
-    rgba(199, 163, 93, 0.3) 45%,
-    transparent 55%,
-    transparent 100%
+  opacity: 0.2 !important;
+  background: linear-gradient(
+    45deg,
+    rgba(199, 163, 93, 0.3) 0%,
+    rgba(199, 163, 93, 0.1) 25%,
+    rgba(199, 163, 93, 0.3) 50%,
+    rgba(199, 163, 93, 0.1) 75%,
+    rgba(199, 163, 93, 0.3) 100%
   ) !important;
+}
+
+@keyframes shine-border-sweep {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+  100% { background-position: 0% 0%; }
 }
 
 /* ==========================================================================
