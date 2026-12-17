@@ -1325,3 +1325,49 @@ header {
     gap: 12px !important;
   }
 }
+
+/* ==========================================================================
+   MENU CARD — SHINE BORDER (CSS murni, tanpa React)
+   Memberikan efek borolan menyala di setiap kartu menu.
+   ========================================================================== */
+
+.menu-card {
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.menu-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  padding: 1px;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  background-image: radial-gradient(
+    circle at 30% 30%,
+    transparent,
+    transparent,
+    color-mix(in oklch, var(--espresso-900) 50%, transparent),
+    transparent,
+    transparent
+  );
+  background-size: 300% 300%;
+  animation: shine-border 12s linear infinite;
+  z-index: 1;
+}
+
+@keyframes shine-border {
+  0%, 100% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-card::before {
+    animation: none;
+    background-position: 30% 30%;
+  }
+}
