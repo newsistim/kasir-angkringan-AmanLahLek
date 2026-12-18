@@ -1189,63 +1189,41 @@ header {
    Pure CSS using ::after with mask composites + radial gradient animation
    ========================================================================== */
 
-@keyframes shine-border-sweep {
-  0% { background-position: 0% 0%; }
-  50% { background-position: 100% 100%; }
-  100% { background-position: 0% 0%; }
-}
-
-.grid .card {
+.grid > .card {
   position: relative !important;
   overflow: visible !important;
 }
 
-.grid .card::after {
+.grid > .card::after {
   content: "" !important;
+  display: block !important;
   position: absolute !important;
-  inset: -2px !important;
+  inset: -3px !important;
   border-radius: inherit !important;
-  background: linear-gradient(
-    45deg,
-    #d4a146 0%,
-    #fbe6b2 25%,
-    #d4a146 50%,
-    #fbe6b2 75%,
-    #d4a146 100%
-  ) !important;
-  background-size: 200% 200% !important;
-  animation: shine-border-sweep 3s linear infinite !important;
+  border: 3px solid #d4a146 !important;
+  z-index: 10 !important;
+  animation: shine-border-sweep 2s linear infinite !important;
+  opacity: 0.85 !important;
   pointer-events: none !important;
-  z-index: 1 !important;
-  opacity: 0.9 !important;
   box-sizing: border-box !important;
-  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0) border-box !important;
-  -webkit-mask-composite: destination-out !important;
-  mask-composite: exclude !important;
 }
 
-.grid .card:hover:not(.out-of-stock)::after {
-  animation-duration: 1.5s !important;
+.grid > .card:hover:not(.out-of-stock)::after {
+  animation-duration: 1.2s !important;
   opacity: 1 !important;
+  border-color: #fbe6b2 !important;
 }
 
-.grid .card.out-of-stock::after {
+.grid > .card.out-of-stock::after {
   animation: none !important;
-  opacity: 0.2 !important;
-  background: linear-gradient(
-    45deg,
-    rgba(199, 163, 93, 0.3) 0%,
-    rgba(199, 163, 93, 0.1) 25%,
-    rgba(199, 163, 93, 0.3) 50%,
-    rgba(199, 163, 93, 0.1) 75%,
-    rgba(199, 163, 93, 0.3) 100%
-  ) !important;
+  opacity: 0.3 !important;
+  border-color: rgba(199, 163, 93, 0.4) !important;
 }
 
 @keyframes shine-border-sweep {
-  0% { background-position: 0% 0%; }
-  50% { background-position: 100% 100%; }
-  100% { background-position: 0% 0%; }
+  0% { opacity: 0.5; border-color: #d4a146; }
+  50% { opacity: 1; border-color: #fbe6b2; }
+  100% { opacity: 0.5; border-color: #d4a146; }
 }
 
 /* ==========================================================================
