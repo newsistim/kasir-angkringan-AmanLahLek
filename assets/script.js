@@ -752,25 +752,11 @@ window.addEventListener("DOMContentLoaded", function () {
     
     scrollY = window.pageYOffset || document.documentElement.scrollTop;
     
-    // Layer 1: Main background glow (slow - 0.15x)
+    // Layer 2 & 3: Pseudoelements are styled via CSS rules; parallax applied via CSS variables or container
     var bgLayer = document.querySelector('#hero-parallax-bg');
     if (bgLayer) {
       var bgSpeed = 0.15;
       bgLayer.style.transform = 'translateY(' + (scrollY * bgSpeed) + 'px)';
-    }
-    
-    // Layer 2: Decorative circle (medium - 0.3x)
-    var decLayer = document.querySelector('#hero-parallax-bg::before');
-    if (decLayer) {
-      var decSpeed = 0.3;
-      decLayer.style.transform = 'translateY(' + (scrollY * decSpeed) + 'px) translateX(' + (scrollY * 0.1) + 'px)';
-    }
-    
-    // Layer 3: Pattern overlay (fast - 0.5x)
-    var patLayer = document.querySelector('#hero-parallax-bg::after');
-    if (patLayer) {
-      var patSpeed = 0.5;
-      patLayer.style.transform = 'translateY(' + (scrollY * patSpeed) + 'px)';
     }
     
     // Subtle tilt on header for desktop only

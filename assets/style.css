@@ -9901,10 +9901,7 @@ input[type="password"] * {
   margin: 0 auto 8px;
 }
 
-.login-btn.loading {
-  pointer-events: none;
-  opacity: 0.8;
-}
+.login-btn.loading { pointer-events: none; opacity: 0.8; }
 
 /* 3-layer Parallax — fixed syntax */
 #hero-parallax-bg {
