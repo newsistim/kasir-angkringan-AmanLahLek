@@ -27,27 +27,69 @@ body {
   box-sizing: border-box !important;
 }
 
-/* --- Section Headers --- */
-.bestseller-header, .category-header {
+/* ==========================================================================
+   CATEGORY HEADER POLISH (PRO MAX UI)
+   Clean, Modern, Sans-Serif High-End Bistro Typography
+   ========================================================================== */
+
+.category-header {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
-  margin-bottom: 16px !important;
-  padding-bottom: 10px !important;
-  border-bottom: 1.5px dashed rgba(199, 163, 93, 0.3) !important;
+  margin: 40px 0 20px !important;
+  padding-bottom: 12px !important;
+  border-bottom: 1.5px solid rgba(199, 163, 93, 0.4) !important;
+  background: transparent !important;
 }
 
-.bestseller-title, .category-title, .category-section h2, .bestseller-section h2 {
-  font-family: 'Instrument Serif', 'EB Garamond', Georgia, serif !important;
-  font-size: clamp(1.45rem, 2.4vw, 1.85rem) !important;
-  font-weight: 400 !important;
-  color: #1F160F !important;
+.category-title, .category-section h2, .cat-title-text {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 1.2rem !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1.5px !important;
+  color: #241C13 !important; /* Solid dark espresso to ensure high visibility */
+  -webkit-text-fill-color: #241C13 !important;
+  background: none !important;
+  text-shadow: none !important;
   display: flex !important;
   align-items: center !important;
   gap: 12px !important;
-  letter-spacing: -0.02em !important;
-  margin: 0 !important;
-  line-height: 1.15 !important;
+  line-height: 1.2 !important;
+}
+
+.category-title .cat-icon-medallion {
+  color: #b87a24 !important; /* Richer, darker gold/amber for high contrast */
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(212, 161, 70, 0.22) !important;
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 12px !important;
+  border: 1.5px solid rgba(184, 122, 36, 0.5) !important;
+  box-shadow: 0 2px 8px rgba(184, 122, 36, 0.15) !important;
+}
+
+.category-title .cat-icon-medallion svg,
+.category-title .cat-icon-medallion .cat-svg {
+  stroke: #b87a24 !important;
+  stroke-width: 2.2px !important;
+  width: 20px !important;
+  height: 20px !important;
+}
+
+.category-count {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.8px !important;
+  color: #5D4037 !important;
+  background: rgba(245, 236, 224, 0.95) !important;
+  padding: 6px 14px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(199, 163, 93, 0.4) !important;
 }
 
 .cat-icon-medallion {
@@ -1258,6 +1300,150 @@ header {
   0% { opacity: 0.5; border-color: #d4a146; }
   50% { opacity: 1; border-color: #fbe6b2; }
   100% { opacity: 0.5; border-color: #d4a146; }
+}
+
+
+/* ==========================================================================
+   PREMIUM FOOTER (PRO MAX UI) - Seamless Light Luxury Harmony
+   Seamless blending with warm amber/cream background, elegant minimal design
+   ========================================================================== */
+
+.premium-footer {
+  position: relative !important;
+  background: transparent !important;
+  padding: 48px 20px 40px !important;
+  text-align: center !important;
+  border-top: 1px solid rgba(199, 163, 93, 0.28) !important;
+  overflow: visible !important;
+  margin: 40px auto 0 !important;
+  max-width: 900px !important;
+}
+
+.premium-footer::before {
+  display: none !important;
+}
+
+.premium-footer > * {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+.premium-footer .footer-brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  margin-bottom: 14px !important;
+}
+
+.premium-footer .brand-logo-wrapper {
+  padding: 2px !important;
+  background: #FFFDF9 !important;
+  border: 1.5px solid rgba(199, 163, 93, 0.45) !important;
+  border-radius: 50% !important;
+  box-shadow: 0 4px 14px rgba(42, 32, 22, 0.08) !important;
+  display: flex !important;
+}
+
+.premium-footer .footer-brand img {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 50% !important;
+  border: none !important;
+  object-fit: cover !important;
+}
+
+.premium-footer .brand-name {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 0.98rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.6px !important;
+  text-transform: uppercase !important;
+  color: #241C13 !important;
+  text-shadow: none !important;
+}
+
+.premium-footer .footer-instructions {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 0.92rem !important;
+  color: #241C13 !important;
+  max-width: 580px !important;
+  margin: 0 auto 24px !important;
+  line-height: 1.6 !important;
+  font-weight: 600 !important;
+}
+
+.premium-footer .kasir-link-btn {
+  background: #FFFDF9 !important;
+  border: 1.5px solid rgba(199, 163, 93, 0.38) !important;
+  padding: 10px 22px !important;
+  border-radius: 999px !important;
+  color: #241C13 !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 0.88rem !important;
+  letter-spacing: 0.2px !important;
+  transition: all 0.25s cubic-bezier(0.2, 0, 0, 1) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  cursor: pointer !important;
+  box-shadow: 0 4px 16px rgba(42, 32, 22, 0.06) !important;
+}
+
+.premium-footer .kasir-link-btn:hover {
+  background: #241C13 !important;
+  color: #F7DFAC !important;
+  border-color: #241C13 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 24px rgba(36, 28, 19, 0.18) !important;
+}
+
+.premium-footer .kasir-lock-badge {
+  background: rgba(199, 163, 93, 0.18) !important;
+  color: #9C712B !important;
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.25s ease !important;
+}
+
+.premium-footer .kasir-link-btn:hover .kasir-lock-badge {
+  background: rgba(247, 223, 172, 0.2) !important;
+  color: #F7DFAC !important;
+}
+
+.premium-footer .kasir-lock-svg {
+  stroke: currentColor !important;
+}
+
+.premium-footer .kasir-arrow-svg {
+  transition: transform 0.25s ease !important;
+  stroke: currentColor !important;
+  opacity: 0.7 !important;
+}
+
+.premium-footer .kasir-link-btn:hover .kasir-arrow-svg {
+  transform: translateX(3px) !important;
+  opacity: 1 !important;
+}
+
+@media (max-width: 640px) {
+  .premium-footer {
+    padding: 36px 16px 28px !important;
+    margin-top: 24px !important;
+  }
+  
+  .premium-footer .brand-name {
+    font-size: 0.92rem !important;
+  }
+  
+  .premium-footer .footer-instructions {
+    font-size: 0.82rem !important;
+  }
 }
 
 /* ==========================================================================

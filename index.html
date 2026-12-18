@@ -37,7 +37,7 @@
 
   
 <link rel="stylesheet" href="assets/style.css">
-  <link rel="stylesheet" href="assets/menu-polish.css?v=4.0-shine">
+  <link rel="stylesheet" href="assets/menu-polish.css?v=4.7-text-contrast">
 </head>
 <body>
 <a href="#menu-container" class="taste-skip-link">Langsung ke daftar menu</a>
@@ -427,13 +427,26 @@
   </div>
 </div>
 
-<footer>
+<footer class="premium-footer">
   <div class="footer-brand">
-    <img decoding="async" src="https://newsistim.github.io/kasir-angkringan-AmanLahLek/logo.jpg" onerror="this.onerror=null;this.src='./logo.jpg';" alt="Logo AmanLahLek">
-    <span>AmanLahLek Coffee Angkringan</span>
+    <div class="brand-logo-wrapper">
+      <img decoding="async" src="https://newsistim.github.io/kasir-angkringan-AmanLahLek/logo.jpg" onerror="this.onerror=null;this.src='./logo.jpg';" alt="Logo AmanLahLek">
+    </div>
+    <span class="brand-name">AmanLahLek Coffee Angkringan</span>
   </div>
-  <div>Pilih menu, tentukan HOT / ICE untuk minuman, lalu bayar via QRIS / Bank JAGO atau Tunai di kasir.</div>
-  <button type="button" class="kasir-link-btn" onclick="bukaLoginKasir()"><span class="kasir-lock-badge"><svg class="kasir-lock-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><span>Login Kasir</span><svg class="kasir-arrow-svg" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  <div class="footer-instructions">Pilih menu, tentukan HOT / ICE untuk minuman, lalu bayar via QRIS / Bank JAGO atau Tunai di kasir.</div>
+  <button type="button" class="kasir-link-btn" onclick="bukaLoginKasir()">
+    <span class="kasir-lock-badge">
+      <svg class="kasir-lock-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="11" width="18" height="11" rx="2"/>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </svg>
+    </span>
+    <span>Login Kasir</span>
+    <svg class="kasir-arrow-svg" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M5 12h14M13 6l6 6-6 6"/>
+    </svg>
+  </button>
 </footer>
 
 <script src="assets/script.js" defer></script>
